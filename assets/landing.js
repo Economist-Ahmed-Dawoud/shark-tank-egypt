@@ -160,7 +160,7 @@ if(cv&&P.length){
   var SC=1, OX=0, OY=0, fl0=-1e9;
   var dots=[], sharks=[], rings=[], dpr=1, cw=0, ch=0, cx0=0, cy0=0, bx=0, by=0;
   // the twelve shark dots carry the sharks' photos; in the pitches beat a company logo now and then pops out of a dot
-  var HPH=SHARKS.map(function(n){ var ph=PHOTO[SLUG[n]]; if(!ph) return null; var im=new Image(); im.src=ph.src; return im; });
+  var HPH=SHARKS.map(function(){ return null; });   // the owner wants no photos inside the fin (2026-12-12); the method animation keeps them
   var HLOGO=[], spots=[], spotNext=0;
   fetch('assets/img/credits.json').then(function(r){return r.json();}).then(function(j){ Object.keys(j.logos||{}).forEach(function(k){ var L=j.logos[k]; if(!L||L.onDark||!L.file) return; var im=new Image(); im.src='assets/img/'+L.file; HLOGO.push(im); }); }).catch(function(){});
   function circleImg(im,x,y,r,cover){ if(!(r>0.5)) return; ctx.save(); ctx.beginPath(); ctx.arc(x,y,r,0,6.283); ctx.clip();
@@ -262,7 +262,7 @@ if(cv&&P.length){
     var wy=by+ch*0.035, wa=1-0.85*cur.ring, wph=clock*0.003, gw=Math.sin(clock*0.0009), gl=still?0:gw*cw*0.07*(1-0.85*cur.ring), dirW=Math.cos(clock*0.0009)>=0?-1:1;
     if(wa>0.02){
       var wk, wx0=bx+gl, WL=cw*0.34, tt, wgr, ws;
-      if(!still) for(ws=-1;ws<=1;ws+=2){
+      if(false) for(ws=-1;ws<=1;ws+=2){   // the V wake read as broken blue lines: removed
         wgr=ctx.createLinearGradient(wx0,0,wx0+dirW*WL,0); wgr.addColorStop(0,'rgba(23,80,96,.36)'); wgr.addColorStop(1,'rgba(23,80,96,0)');
         ctx.globalAlpha=wa*Math.min(1,clock/1800); ctx.strokeStyle=wgr; ctx.lineWidth=1.3; ctx.lineCap='round'; ctx.beginPath();
         for(tt=0;tt<=1;tt+=0.05){ x=wx0+dirW*tt*WL; y=by+ch*0.012+ws*tt*WL*0.085+Math.sin(tt*10-clock*0.006)*1.3*tt; if(tt===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
@@ -285,7 +285,8 @@ if(cv&&P.length){
       for(ln=0;ln<3;ln++){
         eg=ctx.createLinearGradient(wx0,0,wx1,0); eg.addColorStop(0,'rgba(23,80,96,0)'); eg.addColorStop(0.18,'rgba(23,80,96,'+LN[ln][2]+')'); eg.addColorStop(0.82,'rgba(23,80,96,'+LN[ln][2]+')'); eg.addColorStop(1,'rgba(23,80,96,0)');
         ctx.globalAlpha=wfade; ctx.strokeStyle=eg; ctx.lineWidth=LN[ln][3]; ctx.lineCap='round'; ctx.beginPath();
-        for(x=wx0;x<=wx1;x+=5){ y=surfY(x,wph2*LN[ln][0]+ln*1.9,LN[ln][1])+ln*5.5; if(x===wx0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+        ctx.lineJoin='round'; var px0=wx0, py0=surfY(wx0,wph2*LN[ln][0]+ln*1.9,LN[ln][1])+ln*5.5; ctx.moveTo(px0,py0);
+        for(x=wx0+4;x<=wx1;x+=4){ y=surfY(x,wph2*LN[ln][0]+ln*1.9,LN[ln][1])+ln*5.5; ctx.quadraticCurveTo(px0,py0,(px0+x)/2,(py0+y)/2); px0=x; py0=y; } ctx.lineTo(px0,py0);
         ctx.stroke();
       }
       // foam: short bright flecks along the surface right at the fin's base, flickering
@@ -332,7 +333,7 @@ if(cv&&P.length){
       ctx.restore();
     }
     // ripple rings where the fin meets the water
-    var rpa=Math.max(fa*0.4,0.1)*(1-cur.ring)*(1-cur.gat);
+    var rpa=0;   // ripple rings removed with the wake: only the smooth water remains
     if(rpa>0.02){ for(var rq=0;rq<3;rq++){ var ru=still?(rq+0.5)/3:((clock*0.0005+rq/3)%1), rrx=SC*gs*(10+30*ru); ctx.globalAlpha=rpa*(1-ru); ctx.strokeStyle='#175060'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.ellipse(bx+gl+SC*gs*5,by+2,rrx,rrx*0.12,0,0,6.283); ctx.stroke(); } }
     // offers: a second ring of tiny dots, one per offer, flying out of the deal dots
     if(cur.ring>0.01){
