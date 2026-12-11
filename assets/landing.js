@@ -356,7 +356,7 @@ if(cv&&P.length){
       var hp=HPH[i]; if(sp>0.2&&hp&&hp.complete&&hp.naturalWidth){ ctx.globalAlpha=clamp((sp-0.2)/0.5); circleImg(hp,d.x,d.y,rad-1.2,true); }
     }
     // a company logo pops out of a dot now and then, in the pitches beat only, never more than two at once
-    if(!still&&beat<=1&&HLOGO.length&&gat<0.05&&cur.ring<0.05&&clock-fl0>1100){
+    if(false&&!still&&beat<=1&&HLOGO.length&&gat<0.05&&cur.ring<0.05&&clock-fl0>1100){
       if(clock>=spotNext&&spots.length<2){ var cand=dots[Math.floor(Math.random()*dots.length)]; spotNext=clock+250;
         if(cand&&!cand.sh){ spots.push({d:cand,im:HLOGO[Math.floor(Math.random()*HLOGO.length)],t0:clock}); spotNext=clock+850; } }
     }
