@@ -232,7 +232,7 @@ if(cv&&P.length){
   var cur={rust:0,dim:0,gs:1,ring:0,gat:0}, from={rust:0,dim:0,gs:1,ring:0,gat:0}, beat=0, beatT=0, morphT=0, clock=0, lastTxt='', swapT=0, shown=-1, started=false;
   function setBeat(i,instant){
     beat=i; beatT=0; morphT=0;
-    if(i===0||i===2) fl0=clock+(clock<1500?1700:600);
+    if(i!==3) fl0=clock+(clock<1500?1200:600);   // the fin flashes on every beat but the sharks', first one about a second after load
     var key; for(key in cur) from[key]=cur[key];
     if(instant){ for(key in cur) cur[key]=BEATS[i].s[key]; morphT=MORPH; }
     tabs.forEach(function(t,j){t.setAttribute('aria-pressed',j===i?'true':'false'); t.classList.toggle('is-done',j<i); fills[j].style.transform=j<i?'scaleX(1)':'scaleX(0)';});
