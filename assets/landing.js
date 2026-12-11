@@ -159,6 +159,13 @@ if(cv&&P.length){
   var FIN_D='M8 36 C13 28 16 12 13 2 C30 6 43 22 47 36 Z', FIN=new Path2D(FIN_D), LEAD=new Path2D('M13 2 C30 6 43 22 47 36'), TRAIL=new Path2D('M8 36 C13 28 16 12 13 2'), FX=8, FY=2, FW=39, FH=34;
   var SC=1, OX=0, OY=0, fl0=-1e9;
   var dots=[], sharks=[], rings=[], dpr=1, cw=0, ch=0, cx0=0, cy0=0, bx=0, by=0;
+  // the twelve shark dots carry the sharks' photos; in the pitches beat a company logo now and then pops out of a dot
+  var HPH=SHARKS.map(function(n){ var ph=PHOTO[SLUG[n]]; if(!ph) return null; var im=new Image(); im.src=ph.src; return im; });
+  var HLOGO=[], spots=[], spotNext=0;
+  fetch('assets/img/credits.json').then(function(r){return r.json();}).then(function(j){ Object.keys(j.logos||{}).forEach(function(k){ var L=j.logos[k]; if(!L||L.onDark||!L.file) return; var im=new Image(); im.src='assets/img/'+L.file; HLOGO.push(im); }); }).catch(function(){});
+  function circleImg(im,x,y,r,cover){ if(!(r>0.5)) return; ctx.save(); ctx.beginPath(); ctx.arc(x,y,r,0,6.283); ctx.clip();
+    var iw=im.naturalWidth||1, ih=im.naturalHeight||1, k=cover?Math.max(2*r/iw,2*r/ih):Math.min(1.45*r/iw,1.0*r/ih), w=iw*k, h=ih*k;
+    ctx.drawImage(im,x-w/2,y-h/2-(cover?h*0.04:0),w,h); ctx.restore(); }
   var unit=null;
   function mk(){
     var probe=doc.createElement('canvas').getContext('2d'), area=0, g=0.25, x, y;
@@ -261,13 +268,30 @@ if(cv&&P.length){
         for(tt=0;tt<=1;tt+=0.05){ x=wx0+dirW*tt*WL; y=by+ch*0.012+ws*tt*WL*0.085+Math.sin(tt*10-clock*0.006)*1.3*tt; if(tt===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
         ctx.stroke();
       }
-      ctx.lineWidth=1.6; ctx.lineCap='round';
-      var WV=[[1,3.2,0.3,'#175060',0],[-1.6,2.4,0.18,'#8e3b1d',7],[0.7,3.6,0.13,'#175060',14]];
-      for(var w=0;w<3;w++){
-        ctx.globalAlpha=WV[w][2]*wa*(still?1:Math.min(1,clock/1800)); ctx.strokeStyle=WV[w][3]; ctx.beginPath();
-        for(x=cw*0.06;x<=cw*0.94;x+=6){ y=wy+WV[w][4]+Math.sin(x*0.034+wph*WV[w][0]+w)*WV[w][1]+Math.sin(x*0.011+wph*0.6*WV[w][0])*2; if(x<=cw*0.06+1) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+      // natural water: several incommensurate swells (never repeating), a faint depth under the surface, edges that fade away,
+      // the surface lifting slightly where the fin cuts it, and a little foam at its base
+      var wx0=cw*0.03, wx1=cw*0.97, fxw=bx+gl, wph2=still?0:clock*0.00105, wfade=wa*(still?1:Math.min(1,clock/1600));
+      var surfY=function(x,ph,sc){ var dd=(x-fxw)/(cw*0.1), bump=-2.4*Math.exp(-dd*dd);
+        return wy+(Math.sin(x*0.0195+ph)*1.5+Math.sin(x*0.043-ph*1.37+1.7)*0.75+Math.sin(x*0.0081+ph*0.43+0.6)*2.1+Math.sin(x*0.071+ph*2.1+2.3)*0.35)*sc+bump*sc; };
+      var taper=function(x){ var u=(x-wx0)/(wx1-wx0); return Math.pow(Math.max(0,Math.sin(Math.PI*u)),0.7); };
+      // depth: a soft body of water under the surface, thinning toward the edges
+      var dg=ctx.createLinearGradient(0,wy-3,0,wy+ch*0.08); dg.addColorStop(0,'rgba(23,80,96,0.16)'); dg.addColorStop(1,'rgba(23,80,96,0)');
+      ctx.globalAlpha=wfade; ctx.fillStyle=dg; ctx.beginPath();
+      for(x=wx0;x<=wx1;x+=5){ y=surfY(x,wph2,1); if(x===wx0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+      for(x=wx1;x>=wx0;x-=10) ctx.lineTo(x,wy+ch*0.08*taper(x)+0.5);
+      ctx.closePath(); ctx.fill();
+      // the surface line and two fainter swells behind it, all fading out at both ends
+      var LN=[[1,1,0.72,1.4],[0.62,0.7,0.32,1.0],[0.38,0.5,0.16,0.9]], ln, eg;
+      for(ln=0;ln<3;ln++){
+        eg=ctx.createLinearGradient(wx0,0,wx1,0); eg.addColorStop(0,'rgba(23,80,96,0)'); eg.addColorStop(0.18,'rgba(23,80,96,'+LN[ln][2]+')'); eg.addColorStop(0.82,'rgba(23,80,96,'+LN[ln][2]+')'); eg.addColorStop(1,'rgba(23,80,96,0)');
+        ctx.globalAlpha=wfade; ctx.strokeStyle=eg; ctx.lineWidth=LN[ln][3]; ctx.lineCap='round'; ctx.beginPath();
+        for(x=wx0;x<=wx1;x+=5){ y=surfY(x,wph2*LN[ln][0]+ln*1.9,LN[ln][1])+ln*5.5; if(x===wx0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
         ctx.stroke();
       }
+      // foam: short bright flecks along the surface right at the fin's base, flickering
+      if(!still){ ctx.strokeStyle='rgba(255,255,255,0.9)'; ctx.lineWidth=1.2;
+        for(var fo=0;fo<7;fo++){ var fxo=fxw+(fo-3)*SC*7+Math.sin(clock*0.004+fo*1.7)*3, fl=3+2.5*Math.abs(Math.sin(clock*0.003+fo)); 
+          ctx.globalAlpha=wfade*(0.35+0.35*Math.sin(clock*0.006+fo*2.1)); ctx.beginPath(); var fy=surfY(fxo,wph2,1)-0.6; ctx.moveTo(fxo-fl,fy); ctx.lineTo(fxo+fl,fy); ctx.stroke(); } }
     }
     var sway=still?0:Math.sin(clock*0.0014)*0.04, cs=Math.cos(sway), sn=Math.sin(sway), gs=cur.gs, now=clock;
     var gat=cur.gat, dim=cur.dim, rust=cur.rust;
@@ -324,12 +348,23 @@ if(cv&&P.length){
     // sharks: twelve bigger dots, drawn last
     for(i=0;i<sharks.length;i++){
       d=sharks[i]; var ek2=clamp((now-d.del)/1250); if(still) ek2=1; var e2=ease(ek2);
-      var sp=gat, rad=d.r*(1+2.3*sp)*(1-0.0*sp);
+      var sp=gat, big=Math.max(12,Math.min(22,cw*0.042)), rad=d.r*(1-sp)+big*sp;
       if(sp>0.01){ ctx.globalAlpha=sp; ctx.fillStyle='#fdf6f0'; ctx.beginPath(); ctx.arc(d.x,d.y,rad+2.6,0,6.283); ctx.fill(); }
       var a0=d.al*Math.min(1,ek2*3)*(0.35+0.65*e2)*(1-0.12*cur.ring);
       ctx.globalAlpha=a0+(1-a0)*sp; ctx.fillStyle=mix(TEAL,RUST,rust); if(sp>0) ctx.fillStyle=mix(mix(TEAL,RUST,rust),INK,sp);
       ctx.beginPath(); ctx.arc(d.x,d.y,rad,0,6.283); ctx.fill();
+      var hp=HPH[i]; if(sp>0.2&&hp&&hp.complete&&hp.naturalWidth){ ctx.globalAlpha=clamp((sp-0.2)/0.5); circleImg(hp,d.x,d.y,rad-1.2,true); }
     }
+    // a company logo pops out of a dot now and then, in the pitches beat only, never more than two at once
+    if(!still&&beat<=1&&HLOGO.length&&gat<0.05&&cur.ring<0.05&&clock-fl0>1100){
+      if(clock>=spotNext&&spots.length<2){ var cand=dots[Math.floor(Math.random()*dots.length)]; spotNext=clock+250;
+        if(cand&&!cand.sh){ spots.push({d:cand,im:HLOGO[Math.floor(Math.random()*HLOGO.length)],t0:clock}); spotNext=clock+850; } }
+    }
+    spots=spots.filter(function(sq){ return clock-sq.t0<1700; });
+    for(i=0;i<spots.length;i++){ var sq=spots[i], u=(clock-sq.t0)/1700, sk=Math.sin(Math.PI*clamp(u)), lr=Math.max(17,Math.min(27,cw*0.062))*sk;
+      if(lr<4||!sq.im.complete||!sq.im.naturalWidth) continue;
+      ctx.globalAlpha=sk; ctx.fillStyle='#ffffff'; ctx.shadowColor='rgba(23,80,96,.25)'; ctx.shadowBlur=8*sk; ctx.beginPath(); ctx.arc(sq.d.x,sq.d.y,lr,0,6.283); ctx.fill(); ctx.shadowBlur=0;
+      circleImg(sq.im,sq.d.x,sq.d.y,lr-1.5,false); ctx.globalAlpha=sk*0.5; ctx.strokeStyle='#175060'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(sq.d.x,sq.d.y,lr,0,6.283); ctx.stroke(); }
     ctx.globalAlpha=1;
   }
   var run=false, inView=true, last=0;
