@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="g" data-g-manual>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صح ولا غلط؟ · الطلب والعرض</title>
+<meta name="description" content="عشر أفكار جرّبناها على مفاوضات شارك تانك مصر، وإيه اللي اتأكد منها.">
+<script>(function(h){h.classList.add('js');window.addEventListener('error',function(e){h.setAttribute('data-err',(h.getAttribute('data-err')||'')+' | '+e.message);});setTimeout(function(){if(!window.G||!window.G.loaded)h.classList.remove('js');},3000);})(document.documentElement);</script>
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/alexandria/Alexandria-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/readexpro/ReadexPro-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+<style>
+/* ===== المعمل: the page's own styles. Tokens and the base come from assets/system.css ===== */
+/* the old script draws with short names; each one is an alias of a system token. Colour keeps its one job:
+   petrol = founder / ask, rust = shark / offer, ink = measurement, mute = everything that is not the finding. */
+html.g{--bg:var(--g-ground);--card:var(--g-ground);--ink:var(--g-ink);--ink2:var(--g-ink-2);--ink3:var(--g-ink-3);--line:var(--g-hair);
+  --ask:var(--g-ask);--off:var(--g-off);--hl:var(--g-ground-2);--soft:var(--g-ground-2);
+  --yes:var(--g-ink);--no:var(--g-off);--amb:var(--g-ink-3);--unc:var(--g-mute);--seq:var(--g-ink-rgb);--ta-off-rgb:var(--g-off-rgb);--ta-on-mark:var(--g-ground)}
+.err{background:var(--g-off);color:var(--g-ground);padding:10px;direction:ltr;font-size:13px;position:relative;z-index:90}
+
+/* hero: the finding and the one chart that proves it */
+.lb-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--g-6);align-items:center;align-content:center;padding-block:var(--g-8) var(--g-7)}
+@media (min-width:1000px){.lb-hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px}}
+.lb-hero .g-h1{margin-block:0 var(--g-4);max-inline-size:14em}
+.lb-hero .g-lede{max-inline-size:26em;text-wrap:balance}
+.lb-sig{min-inline-size:0}
+@media (max-width:760px){.lb-hero{gap:var(--g-5);padding-block:var(--g-6) var(--g-5)}}
+
+/* the verdict stamp: one mark, three states. Filled = held, dashed half = half held, hollow with a cross = did not hold */
+.stamp,.vtag{display:inline-flex;align-items:center;gap:8px;padding:3px 12px 3px 10px;border:1.5px solid var(--g-ink);font-family:var(--g-f-head);font-weight:600;font-size:15px;line-height:1.6;color:var(--g-ink);white-space:nowrap}
+.stamp svg,.vtag svg{flex:none;display:block}
+.stamp[data-v="survives"],.vtag[data-v="survives"]{background:var(--g-ink);color:var(--g-ground)}
+.stamp[data-v="partial"],.vtag[data-v="partial"]{border-style:dashed}
+.stamp[data-v="fails"],.vtag[data-v="fails"]{background:transparent}
+.stamp--sm,.vtag{font-size:13px;padding:1px 9px 1px 8px;font-weight:500}
+.stamp{transition:opacity 200ms var(--g-out),transform 280ms var(--g-out)}
+.stamp.pre{opacity:0;transform:scale(1.08)}
+.vtag{margin-inline-start:var(--g-2);vertical-align:2px}
+.lb-h4 .vtag{display:flex;inline-size:fit-content;margin:var(--g-2) 0 0}
+
+/* the index: the ten ideas once, quiet. A two-column list on the desktop, a swipe row on the phone */
+.lb-tally{padding-block:var(--g-5) var(--g-7)}
+.lb-count{font-family:var(--g-f-text);font-weight:400;font-size:15px;line-height:1.85;color:var(--g-ink-3);margin-block-end:var(--g-4)}
+.lb-count bdi{color:var(--g-ink);font-weight:500}
+.lb-idx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--g-7);border-block-start:1px solid var(--g-hair)}
+.lb-idx li{border-block-end:1px solid var(--g-hair)}
+.lb-idx a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:center;column-gap:var(--g-3);padding-block:var(--g-2);min-block-size:48px;transition:background-color var(--g-t-hover-out) var(--g-out)}
+.lb-idx .lb-no{font-size:14px}
+.lb-tt{font-size:15px;line-height:1.7;color:var(--g-ink)}
+.lb-iv{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--g-ink-3);white-space:nowrap}
+.lb-iv svg{flex:none;display:block;color:var(--g-ink-2)}
+@media (hover:hover) and (pointer:fine){.lb-idx a:hover{background:rgba(var(--g-ink-rgb),.035)}}
+@media (max-width:900px){.lb-idx{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .lb-idx{display:flex;gap:var(--g-3);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border:0;
+    margin-inline:calc(-1 * var(--g-gutter));padding-inline:var(--g-gutter);scroll-padding-inline:var(--g-gutter);padding-block-end:var(--g-2)}
+  .lb-idx::-webkit-scrollbar{display:none}
+  .lb-idx li{flex:0 0 74%;scroll-snap-align:start;border:0;background:var(--g-ground-2);border-radius:16px}
+  .lb-idx a{grid-template-columns:auto 1fr;grid-template-areas:"no iv" "tt tt";row-gap:var(--g-2);align-content:space-between;padding:var(--g-4);min-block-size:112px;block-size:100%}
+  .lb-idx .lb-no{grid-area:no}.lb-idx .lb-tt{grid-area:tt}.lb-idx .lb-iv{grid-area:iv;justify-self:end}
+}
+.lb-defs{margin-block-start:var(--g-3)}
+.lb-defs summary{font-size:var(--g-fs-small)}
+
+/* one experiment: finding on the start side, chart beside it, the takeaway under the chart */
+.lb-sec{scroll-margin-top:var(--g-nav-h);padding-block:var(--g-8);border-block-start:1px solid var(--g-hair)}
+.lb-sec--compact{padding-block:var(--g-7)}
+.lb-grid{row-gap:var(--g-5)}
+.lb-find{gap:var(--g-3)}
+.lb-card{--lbg:var(--g-ground)}
+.lb-mob{display:none}
+.lb-more.lb-mob-d{display:none}
+.a-hb{transform-box:fill-box;transform-origin:100% 50%;transition:transform 800ms var(--g-out) var(--d,0ms)}
+.pre .a-hb{transform:scaleX(0)}
+.ab{display:none;align-items:center;gap:var(--g-3);margin-block:var(--g-2) var(--g-3)}
+.ab b{font-family:var(--g-f-head);font-weight:600;font-size:var(--g-fs-h3);color:var(--g-ink);direction:ltr}
+.ab span{flex:1;block-size:20px;background:rgba(var(--g-ink-rgb),.08);direction:rtl}
+.ab i{display:block;block-size:100%;background:var(--g-off);transform-origin:right;transition:transform 800ms var(--g-out)}
+.pre .ab i{transform:scaleX(0)}
+/* the second layer: closed by default, one tap */
+.lb-more{margin-block-start:var(--g-6);border-block-start:1px solid var(--g-hair);font-size:var(--g-fs-small)}
+.lb-more summary{display:flex;align-items:center;justify-content:space-between;inline-size:100%;min-block-size:48px;list-style:none;text-decoration:none;font-family:var(--g-f-head);font-weight:500;font-size:15px;color:var(--g-ink)}
+.lb-more summary::-webkit-details-marker{display:none}
+.lb-more summary::after{content:"";inline-size:8px;block-size:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);transition:transform 200ms var(--g-out);flex:none;margin-inline:var(--g-2)}
+.lb-more[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.lb-more__in{display:grid;gap:var(--g-6);padding-block:var(--g-3) var(--g-2)}
+.lb-more__in > *{min-inline-size:0}
+.lb-cap{font-size:var(--g-fs-small);line-height:1.85;color:var(--g-ink-3)}
+/* the phone: every idea is one soft full-bleed card */
+@media (max-width:760px){
+  .lb-sec{padding-block:0 var(--g-4);border:0}
+  .lb-sec > .g-wrap{padding-inline:12px}
+  .lb-card{--lbg:var(--g-ground-2);--card:var(--g-ground-2);background:var(--g-ground-2);border-radius:16px;padding:var(--g-5) var(--g-4) var(--g-3)}
+  .lb-more{margin-block-start:var(--g-5)}
+  .lb-find .g-n{display:none}
+  .lb-card{display:flex;flex-direction:column}
+  .lb-card .lb-grid{flex:1;align-content:start}  .lb-tally{padding-block-end:var(--g-8)}
+}
+.lb-meta{display:flex;align-items:center;gap:var(--g-3);min-block-size:32px}
+.lb-one{color:var(--g-ink-2);max-inline-size:26em}
+.lb-viz{min-inline-size:0}
+.lb-do{max-inline-size:var(--g-measure);padding-block-start:var(--g-4);border-block-start:1px solid var(--g-hair);color:var(--g-ink-2)}
+.lb-do b{font-weight:500;color:var(--g-ink);margin-inline-end:var(--g-2)}
+.lb-do b::after{content:":"}
+@media (min-width:900px){.lb-grid > .lb-do{grid-column:5 / -1}}
+.lb-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:var(--g-2);margin-block-end:var(--g-4)}
+/* a segmented control: one bordered bar, the chosen segment filled */
+.lb-tabs{display:flex;flex-wrap:nowrap;inline-size:fit-content;max-inline-size:100%;gap:0;border:1px solid var(--g-ink);padding:0}
+.lb-tabs .g-btn{flex:1 1 auto;min-inline-size:0;border:0;border-radius:0;padding-inline:var(--g-4);text-align:center;line-height:1.35;font-size:14.5px}
+.lb-tabs .g-btn + .g-btn{border-inline-start:1px solid var(--g-hair)}
+.lb-tabs .g-btn[aria-pressed="true"]{border-color:transparent}
+@media (max-width:520px){.lb-tabs{inline-size:100%}.lb-tabs .g-btn{padding:var(--g-2);font-size:13px;line-height:1.5}}
+/* the glossary: four short lines */
+.lb-gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--g-6);padding-block-start:var(--g-2)}
+.lb-gloss div{padding-block:var(--g-2);border-block-end:1px solid var(--g-hair)}
+.lb-gloss dt{font-family:var(--g-f-head);font-weight:600;font-size:15px;color:var(--g-ink)}
+.lb-gloss dd{font-size:var(--g-fs-small);line-height:1.85;color:var(--g-ink-2)}
+@media (max-width:700px){.lb-gloss{grid-template-columns:minmax(0,1fr)}}
+.lb-g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g-6) var(--g-5);margin-block-start:var(--g-6)}
+@media (max-width:760px){.lb-g2{grid-template-columns:minmax(0,1fr)}}
+.lb-h4{margin-block-end:var(--g-1);font-size:17.5px}
+.lb-h4s{margin-block-end:var(--g-3)}
+.viz{direction:ltr;position:relative}
+.viz svg{inline-size:100%;block-size:auto}
+.viz .g-ring{fill:none;stroke:transparent}
+.scroll{overflow-x:auto}
+
+/* sector table */
+table.heat{border-collapse:separate;border-spacing:3px;inline-size:100%;font-size:13.5px;direction:rtl}
+table.heat th{font-weight:400;color:var(--g-ink-3);font-size:13px;padding:2px 0;vertical-align:bottom;line-height:1.35}
+table.heat th.r{text-align:end;padding-inline-end:8px;white-space:nowrap;font-size:13.5px;color:var(--g-ink)}
+table.heat th.r small{display:block;color:var(--g-ink-3);font-weight:400;font-size:13px}
+table.heat td{text-align:center;padding:8px 1px;min-inline-size:34px;cursor:default;direction:ltr;font-family:var(--g-f-head);font-variant-numeric:tabular-nums;transition:opacity 250ms var(--g-out)}
+table.heat td.s{outline:2px solid var(--g-ink);outline-offset:-2px;font-weight:600}
+table.heat td:focus-visible{outline:2px solid var(--g-ask);outline-offset:1px}
+table.heat.only td:not(.s){opacity:.18}
+.scroll{overflow-x:auto;overscroll-behavior-x:contain}
+.scroll table.heat{min-inline-size:640px}
+
+/* negotiation shapes */
+.archs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g-5) var(--g-4)}
+@media (max-width:1100px){.archs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.archs{gap:var(--g-5) var(--g-3)}.arch .g-small{min-block-size:0}}
+.arch{direction:rtl;cursor:pointer;border-block-start:1px solid var(--g-hair);padding-block:var(--g-3) var(--g-2);min-inline-size:0;transition:opacity 250ms var(--g-out),box-shadow 200ms var(--g-out)}
+.arch h3{font-family:var(--g-f-head);font-weight:600;font-size:16.5px;line-height:1.7;margin-block-end:var(--g-4)}
+.arch h3 small{display:block;font-weight:400;color:var(--g-ink-3);font-size:13px}
+.arch .g-small{margin-block:var(--g-1) var(--g-3);min-block-size:3.4em}
+.arch .st{font-size:var(--g-fs-small);color:var(--g-ink-2);margin-block:0 var(--g-3)}
+.arch.on{box-shadow:inset 0 2px 0 var(--g-ink)}
+.archs.sel .arch:not(.on){opacity:.35}
+.strips{direction:ltr;display:grid;gap:2px}
+.strip{display:flex;gap:1px;block-size:7px}
+.strip i{inline-size:9px;block-size:7px;display:block}
+.g-key .k-ln{block-size:3px;inline-size:20px}
+
+/* chart motion: only transform, opacity and the system's draw-on. A chart carries .pre until it is seen. */
+.a-bar{transform-box:fill-box;transform-origin:50% 100%;transition:transform 500ms var(--g-out) var(--d,0ms)}
+.a-fade{transition:opacity 420ms var(--g-out) var(--d,0ms)}
+.viz svg text{paint-order:stroke;stroke:var(--lbg,var(--g-ground));stroke-width:3.5px;stroke-linejoin:round}
+.a-strip{transform-origin:left center;transition:transform 420ms var(--g-out) var(--d,0ms)}
+.pre .a-bar{transform:scaleY(0)}
+.pre .a-fade{opacity:0}
+.pre .a-strip{transform:scaleX(0)}
+.pt{transition:opacity 300ms var(--g-out)}
+.pt.dim{opacity:.08;pointer-events:none}
+.sg-band{transform-box:fill-box;transform-origin:50% 50%;transition:transform 700ms var(--g-out) var(--d,0ms)}
+.pre .sg-band{transform:scaleX(0)}
+.sg-line,.sg-tip{transform-box:fill-box}
+.g-draw{stroke-linecap:butt}
+@media (max-width:760px){
+  /* the five shapes: a swipe row, one card and a peek of the next */
+  .archs{display:flex;gap:var(--g-3);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1 * var(--g-4));padding-inline:var(--g-4);scroll-padding-inline:var(--g-4);padding-block-end:var(--g-2)}
+  .archs::-webkit-scrollbar{display:none}
+  .arch{flex:0 0 66%;scroll-snap-align:start;background:var(--g-ground);border:0;border-radius:12px;padding:var(--g-3)}
+  .arch .g-small{min-block-size:0}
+  .lb-desk{display:none!important}
+  .lb-mob{display:block}
+  .lb-more.lb-mob-d{display:block}
+  .ab{display:flex}
+}
+@media (prefers-reduced-motion:reduce){.stamp,.a-bar,.a-fade,.a-strip,.pt,.sg-band,.arch{transition-duration:.01ms}}
+</style>
+</head>
+<body>
+<a class="g-skip" href="#main">روح للمحتوى</a>
+<div class="g-read" aria-hidden="true"></div>
+<noscript><p class="g-noscript">الأرقام والرسومات في الصفحة دي بتتحسب من البيانات وقت الفتح، ومحتاجة جافاسكريبت.</p></noscript>
+
+<header class="g-nav">
+  <div class="g-wrap"><div class="g-nav__in">
+    <a class="g-nav__mark" href="index.html"><i aria-hidden="true"></i>الطلب والعرض</a>
+    <nav class="g-nav__links" aria-label="الصفحات">
+      <a href="offer.html">هيعرضوا كام؟</a>
+      <a href="stats.html">بالأرقام</a>
+      <a href="lab.html" aria-current="page">صح ولا غلط؟</a>
+      <a href="mistakes.html">ليه انسحبوا؟</a>
+      <a href="ideas/01_deal_tape.html">المفاوضة لايف</a>
+      <a href="ideas/04_offer_decoder.html">مش بس فلوس</a>
+      <a href="network.html">مين مع مين</a>
+      <a href="who.html">مين بيدخل؟</a>
+    </nav>
+  </div></div>
+</header>
+
+<main id="main" class="g-main" data-ready-slot>
+  <section class="g-wrap lb-hero" aria-labelledby="h1">
+    <div class="lb-hero__txt">
+      <h1 class="g-h1" id="h1" data-g-lines></h1>
+      <p class="g-lede" id="lede" data-g-in style="--g-d:300ms;--g-y:8px"></p>
+    </div>
+    <figure class="lb-sig" data-g-in="fade" style="--g-d:200ms">
+      <div class="viz g-chart" id="caN"></div>
+    </figure>
+  </section>
+  <section class="lb-tally" id="tally" aria-label="ملخص نتايج التجارب"><div class="g-wrap" id="tallyIn"></div></section>
+  <div id="main-body"></div>
+</main>
+
+<footer class="g-footer">
+  <div class="g-wrap">
+    <p class="g-footer__legal">تحليل مستقل، مالوش علاقة بالبرنامج ولا منتجيه. الأرقام بتحكي اللي ظهر في الحلقات بعد المونتاج، مش فرص نجاح، ومش نصيحة استثمار.</p>
+  </div>
+</footer>
+
+<script>window.onerror=function(m,s,l,c){var d=document.createElement('div');d.className='err';d.id='jserr';d.textContent='JS error: '+m+' @'+l+':'+c;document.body.prepend(d)};</script>
+<script src="pitches.js"></script>
+<script src="lab.js"></script>
+<script src="assets/motion.js"></script>
+<script>
+(function(){
+"use strict";
+var G=window.G, L=window.LAB, PT=window.PITCHES||[];
+var $=function(s,r){return (r||document).querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var pc=function(x,d){return (100*x).toFixed(d||0)+'%'};
+var b=function(s){s=String(s);return /[؀-ۿ]/.test(s)?'<span style="unicode-bidi:isolate">'+s+'</span>':'<bdi>'+s+'</bdi>'};
+var f1=function(x){return (Math.round(x*10)/10).toString()}, f2=function(x){return (+x).toFixed(2)};
+var mny=function(v){return v>=1e9?f1(v/1e9)+' مليار':v>=1e6?f1(v/1e6)+' مليون':Math.round(v/1e3)+' ألف'};
+var TOCN={levers:'مبلغ أكبر ولا حصة أقل؟',multiples:'التقييم كام مرة المبيعات',cascade:'انسحاب بيجرّ انسحاب',topics:'أول الأسئلة',sectors:'كل مجال بيتسأل عن إيه',archetypes:'أشكال المفاوضة',drift:'إيه اتغيّر بين المواسم',predict:'أول الأسئلة بتلمّح للعرض الجاي',ladder:'العرض الجديد وحصته',control:'العرض المشترك وحصته'};
+var VL={survives:'اتأكدت',partial:'اتأكدت جزئيًا',fails:'ماتأكدتش'};
+var TP={'product':'المنتج','unit economics':'تكلفة ومكسب القطعة','traction':'المبيعات','valuation':'التقييم','defensibility/IP':'صعوبة التقليد','scalability':'إزاي الشركة تكبر','go-to-market':'الوصول للعميل','cash use':'الفلوس هتروح فين','team':'الفريق','competition':'المنافسة','margins':'نسبة المكسب','pricing':'التسعير','market size':'حجم السوق','founder commitment':'تفرّغ المؤسس','regulation':'التراخيص','CHALLENGE>=2':'اعتراضين أو أكتر (أي موضوع)'};
+var BK={'Food & beverage':'أغذية ومشروبات','Fashion & beauty':'أزياء وتجميل','Fintech':'تقنية مالية','Health':'صحة','Education':'تعليم','Software & platforms':'برمجيات ومنصات','Manufacturing & industrial':'تصنيع وصناعة','Agriculture':'زراعة','Home & furniture':'منزل وأثاث','Logistics & mobility':'لوجستيات وتنقل','Other':'أخرى'};
+var SN=function(s){return /^S\d+$/.test(s||'')?'موسم '+s.slice(1):'موسم مش معروف'};
+var X=function(v,d){return (d==2?f2(v):d==1?f1(v):String(v))+'×'};   /* one multiplier form: number then × */
+var AR={wall:['الباب المقفول','انسحابات ورا بعض قبل أي عرض'],
+        comeback:['القومة بعد الوقعة','انسحاب أو اتنين، وبعدهم العروض'],
+        alliance:['التحالف','أهم عرض فيه أكتر من شارك مع بعض'],
+        haggle:['الفصال الطويل','عروض كتير والحصة بتنزل'],
+        duel:['عرض وردّ','عرض أو اتنين، كل واحد من شارك لوحده']};
+var TB=' tabindex="0"';
+
+/* ---------- the verdict stamp: the same mark everywhere a verdict is shown ---------- */
+var GL={survives:'<circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M4.6 8.2l2.4 2.4 4.4-4.8" fill="none" stroke="var(--g-ink)" stroke-width="1.8"/>',
+  partial:'<circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/>',
+  fails:'<circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.4 5.4l5.2 5.2M10.6 5.4l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="1.6"/>'};
+function mark(v,cls,tag){return '<span class="'+(tag||'stamp')+(cls?' '+cls:'')+'" data-v="'+v+'"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">'+GL[v]+'</svg><span>'+VL[v]+'</span></span>'}
+var stamp=function(v,cls){return mark(v,cls,'stamp')};
+var vtag=function(v){return mark(v,'','vtag')};      /* the small tag on a metric inside one experiment: never counted as an experiment */
+
+/* ---------- tooltip: strings stay HTML-shaped, the shared tooltip shows them as plain text ---------- */
+function tipData(h){var d=document.createElement('div');d.innerHTML=h;var title='',lines=[''],f=d.firstChild;
+  if(f&&f.nodeType===1&&f.tagName==='B'){title=f.textContent;d.removeChild(f)}
+  [].forEach.call(d.childNodes,function(n){if(n.nodeName==='BR'){lines.push('');return}
+    lines[lines.length-1]+=(n.nodeType===1&&n.tagName==='BDI')?'⁦'+n.textContent+'⁩':n.textContent});
+  lines=lines.map(function(s){return s.replace(/^\s*[:：]\s*/,'').trim()}).filter(Boolean);
+  return {title:title,lines:lines}}
+function bindTips(root){[].forEach.call(root.querySelectorAll('[data-tip]'),function(t){
+  var fn=function(){return tipData(t.getAttribute('data-tip'))};
+  if(t.hasAttribute('tabindex')){var d=fn();t.setAttribute('aria-label',[d.title].concat(d.lines).filter(Boolean).join('، '))}
+  G.tip.bind(t,fn)})}
+
+/* ---------- svg helpers ---------- */
+function lin(d0,d1,r0,r1){return function(v){return r0+(v-d0)/(d1-d0)*(r1-r0)}}
+function lg(d0,d1,r0,r1){var a=Math.log(d0),c=Math.log(d1);return function(v){return r0+(Math.log(v)-a)/(c-a)*(r1-r0)}}
+function svg(W,H,inner){return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="group">'+inner+'</svg>'}
+function tx(x,y,s,o){o=o||{};if(/[؀-ۿ]/.test(s))s='‫'+s.replace(/(\d[\d.,]*[%×]?)/g,'⁦$1⁩')+'‬';return '<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||'middle')+'"'+(o.fill?' style="fill:'+o.fill+(o.w?';font-weight:'+o.w:'')+(o.fs?';font-size:'+o.fs+'px':'')+'"':(o.fs||o.w?' style="'+(o.fs?'font-size:'+o.fs+'px;':'')+(o.w?'font-weight:'+o.w:'')+'"':''))+(o.cls?' class="'+o.cls+'"':'')+(o.st?' style="'+o.st+'"':'')+'>'+s+'</text>'}
+function ln(x1,y1,x2,y2,st){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" style="'+(st||'stroke:var(--line)')+'"/>'}
+/* a line that draws on: pathLength 1 and the system's g-draw class; d = delay in ms */
+function dl(x1,y1,x2,y2,st,d){return '<line class="g-draw" pathLength="1" data-d="'+(d||0)+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" style="'+st+'"/>'}
+function dpoly(pts,st,d){return '<polyline class="g-draw" pathLength="1" data-d="'+(d||0)+'" points="'+pts+'" style="fill:none;'+st+'"/>'}
+var fd=function(ms){return ' class="a-fade" style="--d:'+ms+'ms"'};   /* attributes for a mark that fades in */
+
+/* phone chart forms: a ranked list of bars, label above the bar, bars grow from the reading start (right) */
+function hbars(el,W,rows){
+  var m={l:64,r:8,t:4},rh=58,Hh=m.t+rows.length*rh,mx=Math.max.apply(null,rows.map(function(d){return d[1]})),L=W-m.l-m.r,s='';
+  rows.forEach(function(d,i){var y0=m.t+i*rh,len=Math.max(3,d[1]/mx*L),dd=i*140;
+    s+=tx(W-m.r,y0+16,d[0],{a:'end',fill:'var(--ink)',fs:14});
+    s+='<g'+TB+' data-tip="'+esc('<b>'+d[0]+'</b><br>'+d[2])+'"><rect class="a-hb" style="--d:'+dd+'ms;fill:'+d[3]+'" x="'+(W-m.r-len)+'" y="'+(y0+26)+'" width="'+len+'" height="22"/><rect class="g-ring" x="0" y="'+(y0+15)+'" width="'+W+'" height="44"/></g>'+
+    '<g'+fd(dd+400)+'>'+tx(W-m.r-len-8,y0+43,d[2],{a:'end',fill:'var(--ink)',w:600,fs:16})+'</g>'});
+  el.innerHTML=svg(W,Hh,s)}
+/* the same, signed: bars leave a centre line; label above, value at the bar's tip */
+function divList(el,W,rows,cap){
+  var m={l:40,r:40,t:4},rh=50,Hh=m.t+rows.length*rh+30,mx=Math.max.apply(null,rows.map(function(d){return Math.abs(d[1])})),x=lin(-mx,mx,m.l,W-m.r),s='';
+  s+=ln(x(0),m.t,x(0),Hh-30,'stroke:var(--ink2)');
+  rows.forEach(function(d,i){var y0=m.t+i*rh,x0=x(0),x1=x(d[1]),dd=i*60,ok=d[3];
+    s+=tx(W-8,y0+15,d[0],{a:'end',fill:ok?'var(--ink)':'var(--ink3)',w:ok?600:400,fs:14});
+    s+='<g'+TB+' data-tip="'+esc(d[4])+'"><rect class="a-hb" style="--d:'+dd+'ms;transform-origin:'+(d[1]>=0?'0%':'100%')+' 50%;fill:'+(ok?'var(--ink)':'var(--g-mute)')+'" x="'+Math.min(x0,x1)+'" y="'+(y0+22)+'" width="'+Math.max(2,Math.abs(x1-x0))+'" height="14"/><rect class="g-ring" x="0" y="'+(y0+18)+'" width="'+W+'" height="22"/></g>'+
+    '<g'+fd(dd+300)+'>'+tx(d[1]>=0?x1+6:x1-6,y0+34,d[2],{a:d[1]>=0?'start':'end',fill:'var(--ink)',fs:13})+'</g>'});
+  s+=tx(8,Hh-6,'← '+cap[0],{a:'start',fill:'var(--ink3)'})+tx(W-8,Hh-6,cap[1]+' →',{a:'end',fill:'var(--ink3)'});
+  el.innerHTML=svg(W,Hh,s)}
+var charts=[], CL={};
+function chart(id,label,fn){charts.push([id,fn]);CL[id]=label}
+
+/* a chart is armed once: it carries .pre until it is seen, then draws. Redraws (resize, filter) emit the finished state. */
+function settle(el,id){
+  if(el._seen){[].forEach.call(el.querySelectorAll('.g-draw'),function(p){p.classList.add('is-drawn')});return}
+  if(el._armed)return; el._armed=true;
+  if(G.reduced){el._seen=true;return}
+  el.classList.add('pre');
+  G.onView(el,function(){play(el,id)},{margin:'0px 0px -6% 0px'})}
+function play(el,id){el._seen=true;
+  if(id==='caN'){signature(el);return}
+  el.classList.remove('pre');
+  [].forEach.call(el.querySelectorAll('.g-draw'),function(p){G.draw(p,{ms:1100,delay:+(p.getAttribute('data-d')||0)})})}
+function drawAll(root){charts.forEach(function(c){var el=document.getElementById(c[0]);if(!el)return;
+  if(root&&!root.contains(el))return;
+  if(!el.clientWidth)return;   /* inside a closed details: drawn when it opens */
+  var W=Math.max(280,Math.floor(el.clientWidth));if(el._w===W&&root)return;el._w=W;c[1](el,W);
+  var sv=el.firstElementChild;if(sv&&sv.tagName.toLowerCase()==='svg')sv.setAttribute('aria-label',CL[c[0]]);
+  bindTips(el);settle(el,c[0])})}
+
+/* ---------- section scaffold ---------- */
+var secs=[];
+function sec(id,num,title,verdict,one,body,note,more,cls,mcls){
+  /* sections are numbered and joined at mount, in ORDER (strongest finding first). `more` is the second layer, behind one tap. */
+  secs.push({id:id,title:title,verdict:verdict,html:function(n){
+    return '<section class="lb-sec'+(cls?' '+cls:'')+'" id="'+id+'" data-verdict="'+verdict+'"><div class="g-wrap"><div class="lb-card"><div class="g-grid lb-grid" data-g-stagger>'+
+    '<div class="g-finding g-s4 lb-find" data-g-in><div class="lb-meta"><span class="g-num lb-no">'+n+'</span>'+stamp(verdict,'pre')+'</div><h2 class="g-h2">'+title+'</h2><p class="g-p lb-one">'+one+'</p>'+(note?'<p class="g-n">'+note+'</p>':'')+'</div>'+
+    '<div class="g-s8 lb-viz" data-g-in>'+body+'</div>'+
+    (DO[id]&&verdict!=='fails'?'<p class="g-p lb-do" data-role="takeaway" data-g-in><b>يعني إيه ليك؟</b>'+DO[id]+'</p>':'')+'</div>'+
+    (more?'<details class="g-details lb-more'+(mcls?' '+mcls:'')+'"><summary>التفاصيل</summary><div class="lb-more__in">'+more+'</div></details>':'')+'</div></div></section>'; }});
+  return '';
+}
+var ORDER=['cascade','multiples','levers','topics','sectors','archetypes','drift','predict','ladder','control'];
+var SHORT=[];
+var DO={};
+var H='';
+
+/* =========================================================== 1. levers */
+var LV=L.levers, c2=LV.curve.filter(function(x){return x.mult==2})[0];
+var LVok=LV.verdict!=='fails';
+H+=sec('levers','01',(!LVok?'مبلغ أكبر ولا حصة أقل؟ الفرق بينهم ماطلعش ثابت':c2.amt>c2.eq?'رفع التقييم بمبلغ أكبر جاب عروض أعلى من رفعه بحصة أقل':'التقييم المطلوب بيأثر على أول عرض بطريقتين'),LV.verdict,
+ 'لما التقييم المطلوب كان الضعف لأن المبلغ أكبر، أول عرض كان أعلى بحوالي '+b(Math.round((c2.amt-1)*100)+'%')+'. ولما كان الضعف لأن الحصة أقل: أعلى بـ '+b(Math.round((c2.eq-1)*100)+'%')+(LVok?' بس.':'. الفرق بين الرقمين ممكن يكون صدفة.'),
+ '<div class="lb-desk"><div class="g-key"><span><i class="k-ask k-ln"></i>لأن المبلغ أكبر</span><span><i class="k-ink k-ln"></i>لأن الحصة أقل</span><span><i style="block-size:0;border-block-start:2px dashed var(--g-ink-3);inline-size:20px"></i>لو زاد بنفس نسبة الطلب</span></div>'+
+ '<div class="viz g-chart" id="lvV" style="min-height:260px;margin-block-start:var(--g-4)"></div><p class="g-chart__cap">المساحة الفاتحة حوالين كل خط: المدى اللي الرقم الحقيقي غالبًا فيه</p></div>'+
+ '<div class="lb-mob"><p class="g-small lb-h4s">أول عرض أعلى بكام، لما التقييم المطلوب يبقى الضعف</p><div class="viz g-chart" id="lvM" style="min-height:116px"></div></div>',
+ '',
+ '<p class="lb-cap">'+b(LV.n)+' بيتش جالهم عرض. ده اتجاه عام، مش توقّع لعرض بعينه.</p>');
+chart('lvM','أول عرض أعلى بكام لما التقييم المطلوب يبقى الضعف',function(el,W){
+  var pp=function(v){return '+'+Math.round((v-1)*100)+'%'};
+  hbars(el,W,[['لأن المبلغ أكبر',c2.amt-1,pp(c2.amt),'var(--ask)'],['لأن الحصة أقل',c2.eq-1,pp(c2.eq),'var(--ink)']])});
+chart('lvV','أول عرض قصاد التقييم المطلوب، لمبلغ أكبر ولحصة أقل',function(el,W){
+  var Hh=Math.min(400,Math.max(260,W*0.56)),m={l:60,r:14,t:12,b:40},mx=5.2;
+  var x=lg(1,mx,m.l,W-m.r),y=lg(1,mx,Hh-m.b,m.t),s='';
+  [1,1.5,2,3,4,5].forEach(function(v){s+=ln(x(v),m.t,x(v),Hh-m.b,'stroke:var(--g-hair-2)')+ln(m.l,y(v),W-m.r,y(v),'stroke:var(--g-hair-2)')+tx(x(v),Hh-m.b+16,X(v))+tx(m.l-6,y(v)+4,X(v),{a:'end'})});
+  s+=ln(x(1),y(1),x(5),y(5),'stroke:var(--ink3);stroke-dasharray:5 4');
+  [['amt','var(--ask)',0],['eq','var(--ink)',260]].forEach(function(k){
+    var up=LV.curve.map(function(d){return x(d.mult)+','+y(d[k[0]+'_ci'][1])}),dn=LV.curve.slice().reverse().map(function(d){return x(d.mult)+','+y(Math.max(1,d[k[0]+'_ci'][0]))});
+    s+='<polygon class="a-fade" points="'+up.concat(dn).join(' ')+'" style="--d:'+(500+k[2])+'ms;fill:'+k[1]+';opacity:.14"/>';
+    s+=dpoly(LV.curve.map(function(d){return x(d.mult)+','+y(d[k[0]])}).join(' '),'stroke:'+k[1]+';stroke-width:2.5',k[2])});
+  var d=c2;
+  s+='<g'+fd(1200)+'>'+ln(x(d.mult),m.t,x(d.mult),Hh-m.b,'stroke:var(--ink);stroke-width:1');
+  s+='<circle cx="'+x(d.mult)+'" cy="'+y(d.amt)+'" r="6" style="fill:var(--ask);stroke:var(--card);stroke-width:2"/><circle cx="'+x(d.mult)+'" cy="'+y(d.eq)+'" r="6" style="fill:var(--ink);stroke:var(--card);stroke-width:2"/>';
+  s+=tx(x(d.mult)+10,y(d.amt)-8,X(d.amt,2),{a:'start',fill:'var(--ink)',w:600,fs:14})+tx(x(d.mult)+10,y(d.eq)+16,X(d.eq,2),{a:'start',fill:'var(--ink)',w:600,fs:14})+'</g>';
+  s+=tx((m.l+W-m.r)/2,Hh-4,'التقييم المطلوب (كام ضعف الطلب المعتاد)')+'<text transform="translate(12,'+(Hh-m.b+m.t)/2+') rotate(-90)" text-anchor="middle">أول عرض (كام ضعف المعتاد)</text>';
+  el.innerHTML=svg(W,Hh,s);
+});
+
+/* =========================================================== 2. multiples */
+var MU=L.multiples;
+if(MU){
+H+=sec('multiples','02','الطلب بيقيّم الشركة عادةً بـ '+b(X(MU.ask_mult_med,1))+' مبيعات سنة، وأول عرض بـ '+b(X(MU.off_mult_med,1)),MU.verdict,
+ 'وكل ما الطلب يبعد عن المبيعات، الشاركس بينسحبوا أكتر بحجة إن التقييم عالي: من '+b(pc(MU.bands[0].val_out))+' من البيتشات لما الطلب '+b(String(MU.bands[0].band).replace(/x/g,'×'))+' المبيعات، لـ'+b(pc(MU.bands[MU.bands.length-1].val_out))+' لما يوصل '+b(String(MU.bands[MU.bands.length-1].band).replace(/x/g,'×'))+' المبيعات.',
+ '<div class="lb-desk"><div class="g-key"><span><i class="k-ask" style="border-radius:50%"></i>التقييم المطلوب</span><span><i class="k-off" style="border-radius:50%"></i>التقييم في أول عرض</span></div>'+
+ '<div class="viz g-chart" id="muV" style="min-height:300px;margin-block-start:var(--g-4)"></div>'+
+ '<div class="lb-ctl lb-tabs" role="group" aria-label="اختار البيتشات" style="margin-block:var(--g-4) 0"><button class="g-btn" type="button" data-mu="all" aria-pressed="true">كل البيتشات</button><button class="g-btn" type="button" data-mu="off" aria-pressed="false">اللي جالهم عرض</button><button class="g-btn" type="button" data-mu="vout" aria-pressed="false">انسحاب بسبب التقييم</button></div></div>'+
+ '<div class="lb-mob"><p class="g-small lb-h4s">التقييم كام مرة مبيعات السنة، عادةً</p><div class="viz g-chart" id="muM" style="min-height:116px"></div></div>',
+ 'التقييم ÷ مبيعات آخر 12 شهر',
+ '<p class="lb-cap">'+b(MU.n_ask)+' بيتش مبيعاتهم معروفة، منهم '+b(MU.n_offer)+' جالهم عرض.</p><div><h3 class="g-h3 lb-h4">البيتشات اللي شارك انسحب منها بسبب التقييم</h3><p class="g-small lb-h4s">حسب الطلب كام مرة المبيعات</p><div class="viz g-chart" id="muB" style="min-height:190px"></div></div>'+
+ '<div><h3 class="g-h3 lb-h4">'+(MU.b_ask>MU.b_rev?'أول عرض بيتحرك مع الطلب أكتر ما بيتحرك مع المبيعات':'أول عرض ماشي ورا إيه؟')+'</h3><p class="g-small lb-h4s">لو الطلب أو المبيعات زادوا 10%، أول عرض بيزيد قد إيه؟</p><div class="viz g-chart" id="muC" style="min-height:150px"></div></div>');
+var muMode='all';
+chart('muM','التقييم المطلوب وأول عرض، كام مرة المبيعات عادةً',function(el,W){
+  hbars(el,W,[['التقييم المطلوب',MU.ask_mult_med,X(MU.ask_mult_med,1),'var(--ask)'],['أول عرض',MU.off_mult_med,X(MU.off_mult_med,1),'var(--off)']])});
+chart('muV','تقييم كل شركة في الطلب وفي أول عرض، قصاد مبيعاتها في السنة',function(el,W){
+  var Hh=Math.min(460,Math.max(300,W*0.62)),m={l:96,r:12,t:10,b:44};
+  var x=lg(5e4,3e9,m.l,W-m.r),y=lg(3e5,5e9,Hh-m.b,m.t),s='<defs><clipPath id="muclip"><rect x="'+m.l+'" y="'+m.t+'" width="'+(W-m.l-m.r)+'" height="'+(Hh-m.t-m.b)+'"/></clipPath></defs>';
+  [[1e5,'100 ألف'],[1e6,'مليون'],[1e7,'10 مليون'],[1e8,'100 مليون'],[1e9,'مليار']].forEach(function(v,i){s+=ln(x(v[0]),m.t,x(v[0]),Hh-m.b,'stroke:var(--g-hair-2)')+(W<560&&i%2==0?'':tx(x(v[0]),Hh-m.b+16,v[1]))});
+  [[1e6,'مليون'],[1e7,'10 مليون'],[1e8,'100 مليون'],[1e9,'مليار']].forEach(function(v){s+=ln(m.l,y(v[0]),W-m.r,y(v[0]),'stroke:var(--g-hair-2)')+tx(m.l-6,y(v[0])+4,v[1],{a:'end'})});
+  s+='<g clip-path="url(#muclip)">';
+  [1,5,25].forEach(function(k){s+=ln(x(5e4),y(5e4*k),x(3e9),y(3e9*k),'stroke:var(--ink3);stroke-dasharray:3 4;opacity:.7');var xx=k==25?4e7:k==5?2.2e8:9e8;s+=tx(x(xx),y(xx*k)-5,X(k),{fill:'var(--ink3)',w:600})});
+  s+='<g'+fd(250)+'>';
+  MU.pts.forEach(function(p){
+    var on=muMode=='all'||(muMode=='off'&&p[2])||(muMode=='vout'&&p[5]);
+    var t='<b>'+SN(p[3])+'</b><br>المبيعات السنوية: '+b(mny(p[0]))+' جنيه<br>التقييم المطلوب: '+b(mny(p[1]))+' = '+b(X(p[1]/p[0],1))+' المبيعات'+(p[2]?'<br>التقييم في أول عرض: '+b(mny(p[2]))+' = '+b(X(p[2]/p[0],1))+' المبيعات':'<br>مفيش عرض بمبلغ وحصة')+(p[5]?'<br>شارك انسحب بسبب التقييم':'');
+    s+='<g class="pt'+(on?'':' dim')+'" data-o="'+(p[2]?1:0)+'" data-v="'+(p[5]?1:0)+'" data-tip="'+esc(t)+'">';
+    if(p[2])s+=ln(x(p[0]),y(p[1]),x(p[0]),y(p[2]),'stroke:var(--ink3);stroke-width:1;opacity:.55')+'<circle cx="'+x(p[0])+'" cy="'+y(p[2])+'" r="4" style="fill:var(--off);stroke:var(--card);stroke-width:1"/>';
+    s+='<circle cx="'+x(p[0])+'" cy="'+y(p[1])+'" r="4" style="fill:var(--ask);stroke:var(--card);stroke-width:1"/><circle cx="'+x(p[0])+'" cy="'+y(p[1])+'" r="9" fill="transparent"/></g>'});
+  s+='</g></g>'+tx((m.l+W-m.r)/2,Hh-4,'المبيعات السنوية (جنيه · كل خطوة = 10 أضعاف)')+'<text transform="translate(10,'+(Hh-m.b+m.t)/2+') rotate(-90)" text-anchor="middle">التقييم (جنيه · كل خطوة = 10 أضعاف)</text>';
+  el.innerHTML=svg(W,Hh,s)});
+chart('muB','البيتشات اللي شارك انسحب منها بسبب التقييم، حسب الطلب كام مرة المبيعات',function(el,W){
+  var n=MU.bands.length,Hh=200,m={l:8,r:8,t:26,b:42},bw=(W-m.l-m.r)/n,y=lin(0,.5,Hh-m.b,m.t),s=ln(m.l,Hh-m.b,W-m.r,Hh-m.b,'stroke:var(--g-hair)');
+  MU.bands.forEach(function(d,i){var cx=W-m.r-bw*(i+.5),h=Hh-m.b-y(d.val_out),hi=i===n-1;
+    s+='<g'+TB+' data-tip="'+esc('الطلب '+b(String(d.band).replace(/x/g,'×'))+' المبيعات<br>'+b(Math.round(d.val_out*d.n))+' من '+b(d.n)+' بيتش شارك انسحب منهم بسبب التقييم<br>اتسألوا عن التقييم في '+b(pc(d.val_q)))+'"><rect class="a-bar" style="--d:'+(i*60)+'ms;fill:'+(hi?'var(--no)':'var(--g-mute)')+'" x="'+(cx-bw*.32)+'" y="'+y(d.val_out)+'" width="'+bw*.64+'" height="'+Math.max(1,h)+'"/><rect x="'+(cx-bw/2)+'" y="'+m.t+'" width="'+bw+'" height="'+(Hh-m.t-m.b)+'" fill="transparent"/><rect class="g-ring" x="'+(cx-bw/2)+'" y="'+m.t+'" width="'+bw+'" height="'+(Hh-m.t-m.b)+'"/></g>'+
+    '<g'+fd(300+i*60)+'>'+tx(cx,y(d.val_out)-6,pc(d.val_out),{fill:'var(--ink)',w:hi?600:400,fs:14})+tx(cx,Hh-m.b+17,String(d.band).replace(/x/g,'×'))+tx(cx,Hh-m.b+33,d.n+' بيتش')+'</g>'});
+  el.innerHTML=svg(W,Hh,s)});
+chart('muC','زيادة أول عرض لما الطلب أو المبيعات تزيد 10%',function(el,W){
+  var Hh=156,m={l:124,r:34,t:30,b:34},x=lin(0,1,m.l,W-m.r),s=ln(m.l,Hh-m.b,W-m.r,Hh-m.b,'stroke:var(--g-hair)');
+  [0,.25,.5,.75,1].forEach(function(v){s+=ln(x(v),m.t-8,x(v),Hh-m.b,'stroke:var(--g-hair-2)')+tx(x(v),Hh-m.b+17,'+'+(v*10)+'%')});
+  [['الطلب',MU.b_ask,MU.b_ask_ci,'var(--ask)',0],['المبيعات',MU.b_rev,MU.b_rev_ci,'var(--ink)',1]].forEach(function(d,i){var yy=m.t+28+i*54,dd=300+i*200;
+    s+=tx(m.l-10,yy+4,d[0]+' +10%',{a:'end',fill:'var(--ink)',fs:13})+'<g'+fd(dd)+'>'+ln(x(Math.max(0,d[2][0])),yy,x(d[2][1]),yy,'stroke:'+d[3]+';stroke-width:6;opacity:.25;stroke-linecap:round')+'</g>'+
+    '<g'+TB+' data-tip="'+esc('أول عرض أعلى '+b(f1(d[1]*10)+'%')+'، والرقم الحقيقي غالبًا بين '+b(f1(d[2][0]*10)+'%')+' و'+b(f1(d[2][1]*10)+'%'))+'"><g'+fd(dd+400)+'><circle cx="'+x(d[1])+'" cy="'+yy+'" r="7" style="fill:'+d[3]+';stroke:var(--card);stroke-width:2"/>'+tx(x(d[1]),yy-13,'+'+f1(d[1]*10)+'%',{fill:'var(--ink)',w:600,fs:14})+'</g><circle class="g-ring" cx="'+x(d[1])+'" cy="'+yy+'" r="11"/></g>'});
+  el.innerHTML=svg(W,Hh,s)});
+}
+
+/* =========================================================== 3. cascade (the signature: see signature()) */
+var CA=L.cascade,nx=CA.next_is_out;
+H+=sec('cascade','03','قبل أي انسحاب، '+b(pc(nx[0].share))+' بس من الحركات كانت انسحاب. بعد أول انسحاب: '+b(pc(nx[1].share)),CA.verdict,
+ '«الحركة» = أي عرض أو انسحاب أو رد من شارك.',
+ '<div class="g-chart"><p class="g-small lb-h4s" style="margin-block-end:var(--g-3)">نسبة الحركات اللي كانت انسحاب، حسب كام شارك انسحب قبلها</p><div class="viz g-chart" id="caH" style="min-height:200px"></div></div>',
+ '',
+ '<div><h3 class="g-h3 lb-h4">لو الانسحاب بنفس السبب</h3><p class="g-small lb-h4s">نسبة الانسحابات اللي جت بنفس سبب الانسحاب اللي قبله</p><div class="viz g-chart" id="caE" style="min-height:130px"></div></div><p class="lb-cap">'+b(CA.n_out)+' انسحاب في '+b(CA.n_pitch)+' بيتش.</p>');
+chart('caH','نسبة الحركات اللي كانت انسحاب حسب كام شارك انسحب قبلها',function(el,W){
+  var Hh=200,m={l:8,r:8,t:28,b:44},bw=(W-m.l-m.r)/3,y=lin(0,.32,Hh-m.b,m.t),s=ln(m.l,Hh-m.b,W-m.r,Hh-m.b,'stroke:var(--g-hair)');
+  nx.slice(0,3).forEach(function(d,i){var cx=m.l+bw*(i+.5),hi=i===1;
+    s+='<g'+TB+' data-tip="'+esc(b(pc(d.share,1))+' من '+b(d.n)+' حركة')+'"><rect class="a-bar" style="--d:'+(i*110)+'ms;fill:'+(hi?'var(--no)':'var(--g-mute)')+'" x="'+(cx-bw*.18)+'" y="'+y(d.share)+'" width="'+bw*.36+'" height="'+(Hh-m.b-y(d.share))+'"/><rect class="g-ring" x="'+(cx-bw/2)+'" y="'+m.t+'" width="'+bw+'" height="'+(Hh-m.t-m.b)+'"/></g>'+
+    '<g'+fd(350+i*110)+'>'+tx(cx,y(d.share)-8,pc(d.share),{fill:'var(--ink)',w:hi?600:400,fs:hi?18:15})+tx(cx,Hh-m.b+17,['قبل أي انسحاب','بعد انسحاب واحد','بعد انسحابين'][i],{fill:'var(--ink)'})+tx(cx,Hh-m.b+34,d.n+' حركة')+'</g>'});
+  el.innerHTML=svg(W,Hh,s)});
+/* the signature moment: the chance band is laid down first, faint; the rust line then lands past it, the figure riding its tip;
+   only after it lands does the verdict word appear, and then the ten verdicts below it */
+var SGROWS=[['على طول بعد انسحاب',CA.obs,CA.null,CA.null_ci,CA.n_out],['بنفس سبب الانسحاب اللي قبله',CA.echo.obs,CA.echo.null,null,CA.echo.n_out]];
+function sigChart(el,W,rows,Hh){
+  var m={l:10,r:10,t:36,b:34},x=lin(0,1,m.l,W-m.r),s='';
+  [0,.25,.5,.75,1].forEach(function(v){s+=ln(x(v),m.t-10,x(v),Hh-m.b,'stroke:var(--g-hair-2)')+tx(x(v),Hh-m.b+18,pc(v))});
+  rows.forEach(function(d,i){
+    var yy=m.t+34+i*84,xn=x(d[2]),xo=x(d[1]),dx=xo-xn,left=xo>W-m.r-72,nl=Math.max(m.l+46,Math.min(W-m.r-46,xn)),dd=500+i*200;
+    s+='<g class="sg-row" data-dx="'+dx+'" data-a="'+Math.round(d[2]*100)+'" data-b="'+Math.round(d[1]*100)+'">'+tx(W-m.r,yy-26,d[0]+' (من '+d[4]+' انسحاب)',{a:'end',fill:'var(--ink)',fs:14});
+    if(d[3])s+='<rect class="sg-band" style="--d:'+dd+'ms;fill:var(--ink);opacity:.13" x="'+x(d[3][0])+'" y="'+(yy-11)+'" width="'+Math.max(2,x(d[3][1])-x(d[3][0]))+'" height="22"/>';
+    s+='<g'+TB+' data-tip="'+esc('لو صدفة: '+b(pc(d[2])))+'"><g'+fd(dd+300)+'><circle cx="'+xn+'" cy="'+yy+'" r="6" style="fill:var(--card);stroke:var(--ink3);stroke-width:2"/>'+tx(nl,yy+30,pc(d[2])+' لو صدفة',{fill:'var(--ink3)'})+'</g><circle class="g-ring" cx="'+xn+'" cy="'+yy+'" r="10"/></g>'+
+    '<line class="sg-line" x1="'+(xn+(dx>0?7:-7))+'" y1="'+yy+'" x2="'+(xo+(dx>0?-8:8))+'" y2="'+yy+'" style="stroke:var(--no);stroke-width:2.5;transform-origin:'+(dx>0?'left':'right')+' center"/>'+
+    '<g class="sg-tip"'+TB+' data-tip="'+esc('اللي حصل: '+b(pc(d[1])))+'"><circle cx="'+xo+'" cy="'+yy+'" r="8" style="fill:var(--no);stroke:var(--card);stroke-width:2"/>'+
+    '<text class="sg-val" data-f="'+pc(d[1])+'" x="'+(left?xo-14:xo+14)+'" y="'+(yy+6)+'" text-anchor="'+(left?'end':'start')+'" style="fill:var(--ink);font-weight:600;font-size:18px;font-family:var(--g-f-head)">'+pc(d[1])+'</text><rect class="g-ring" x="'+(xo-34)+'" y="'+(yy-22)+'" width="68" height="44"/></g></g>'});
+  el.innerHTML=svg(W,Hh,s)}
+/* the hero: one row, the line that lands past the chance band */
+chart('caN','اللي حصل قصاد الصدفة: الانسحابات اللي جت ورا انسحاب',function(el,W){sigChart(el,W,[SGROWS[0]],168)});
+chart('caE','الانسحابات اللي جت بنفس سبب الانسحاب اللي قبله، قصاد الصدفة',function(el,W){sigChart(el,W,[SGROWS[1]],168)});
+
+/* =========================================================== 4. topics */
+var TQ=L.topics,T={};TQ.topics.forEach(function(t){T[t.topic]=t});var tv=T['valuation'],tc=T['CHALLENGE>=2'];
+H+=sec('topics','04','لما الشارك سأل عن التقييم بدري، العرض سبق الانسحاب في '+b(pc(tv.p_with))+' بس من البيتشات',TQ.verdict,
+ 'قصاد '+b(pc(tv.p_without))+' لما ماسألش عنه في أول '+b(TQ.k)+' أسئلة. والرسمة بتقارن كل موضوع بنفس الطريقة.',
+ '<div class="lb-desk"><div class="g-key"><span><i class="k-ink" style="border-radius:50%"></i>نقطة سودا = الفرق اتأكد</span><span><i style="border-radius:50%;background:var(--g-mute)"></i>نقطة رمادي = ممكن يكون صدفة</span></div><div class="viz g-chart" id="tpV" style="min-height:520px;margin-block-start:var(--g-4)"></div>'+
+ '<p class="g-chart__cap">كل نقطة موضوع، والخط حواليها هو المدى اللي الفرق غالبًا فيه</p></div>'+
+ '<div class="lb-mob"><p class="g-small lb-h4s">نسبة البيتشات اللي العرض سبق فيها الانسحاب</p><div class="viz g-chart" id="tpM" style="min-height:116px"></div></div>',
+ '',
+ '<div class="lb-mob"><h3 class="g-h3 lb-h4">كل المواضيع</h3><p class="g-small lb-h4s">الفرق بين اللي اتسأل فيها بدري واللي لأ، بالنقط المئوية. الغامق = الفرق اتأكد</p><div class="viz g-chart" id="tpR" style="min-height:300px"></div></div><p class="lb-cap">'+b(TQ.n)+' بيتش.</p>','','lb-mob-d');
+chart('tpM','نسبة البيتشات اللي العرض سبق فيها الانسحاب، لما التقييم اتسأل عنه بدري ولما لأ',function(el,W){
+  hbars(el,W,[['اتسأل عن التقييم بدري',tv.p_with,pc(tv.p_with),'var(--off)'],['ماتسألش عنه بدري',tv.p_without,pc(tv.p_without),'var(--g-mute)']])});
+chart('tpR','الفرق لكل موضوع، بالنقط المئوية',function(el,W){
+  var rows=TQ.topics.slice().sort(function(a,c){return c.diff-a.diff}).map(function(d){var ok=d.verdict=='survives';
+    return [TP[d.topic],d.diff,(d.diff>0?'+':'')+Math.round(d.diff*100),ok,'<b>'+TP[d.topic]+'</b><br>اتسأل بدري في '+b(d.n_with)+' بيتش<br>العرض جه قبل أي انسحاب في '+b(pc(d.p_with))+' منهم، قصاد '+b(pc(d.p_without))+' في الباقي<br>'+(ok?'الفرق اتأكد':'الفرق ممكن يكون صدفة')]});
+  divList(el,W,rows,['الانسحاب الأول أكتر','العرض الأول أكتر'])});
+chart('tpV','الفرق في نسبة البيتشات اللي العرض سبق فيها الانسحاب، لكل موضوع اتسأل بدري',function(el,W){
+  var nr=W<560,rows=TQ.topics,rh=30,lw=Math.min(190,W*.42),m={l:8,r:lw+8,t:8,b:nr?84:62},Hh=m.t+rows.length*rh+m.b,x=lin(-.5,.3,m.l,W-m.r),s='';
+  [-.4,-.2,0,.2].forEach(function(v){s+=ln(x(v),m.t,x(v),Hh-m.b,v==0?'stroke:var(--ink2)':'stroke:var(--g-hair-2)')+tx(x(v),Hh-m.b+17,(v>0?'+':'')+Math.round(v*100))});
+  s+=tx(W-4,Hh-m.b+17,'(نقطة مئوية)',{a:'end'})+tx(x(-.5),Hh-(nr?36:10),'←',{a:'start',fill:'var(--ink3)'})+tx(x(-.5)+18,Hh-(nr?36:10),'الانسحاب بييجي الأول أكتر',{a:'start',fill:'var(--ink3)'})+tx(x(.3),Hh-10,'→',{a:'end',fill:'var(--ink3)'})+tx(x(.3)-18,Hh-10,'العرض بييجي الأول أكتر',{a:'end',fill:'var(--ink3)'});
+  rows.forEach(function(d,i){var yy=m.t+rh*(i+.5),ok=d.verdict=='survives',col=ok?'var(--ink)':'var(--g-mute)';
+    var t='<b>'+TP[d.topic]+'</b><br>اتسأل بدري في '+b(d.n_with)+' بيتش<br>العرض جه قبل أي انسحاب في '+b(pc(d.p_with))+' منهم، قصاد '+b(pc(d.p_without))+' في الباقي<br>'+(ok?'الفرق اتأكد':'الفرق ممكن يكون صدفة');
+    s+='<g'+TB+' data-tip="'+esc(t)+'"><rect x="0" y="'+(yy-rh/2)+'" width="'+W+'" height="'+rh+'" fill="transparent"/>'+dl(x(Math.max(-.5,d.ci[0])),yy,x(Math.min(.3,d.ci[1])),yy,'stroke:'+col+';stroke-width:'+(ok?3:2),i*45)+'<g'+fd(500+i*45)+'><circle cx="'+x(d.diff)+'" cy="'+yy+'" r="'+(ok?7:5)+'" style="fill:'+col+';stroke:var(--card);stroke-width:2"/></g>'+tx(W-4,yy+4,TP[d.topic],{a:'end',fill:ok?'var(--ink)':'var(--ink3)',w:ok?600:400,fs:14})+'<rect class="g-ring" x="0" y="'+(yy-rh/2)+'" width="'+W+'" height="'+rh+'"/></g>'});
+  el.innerHTML=svg(W,Hh,s)});
+
+/* =========================================================== 5. sectors */
+var SC=L.sectors,surv=SC.cells.filter(function(c){return c.verdict=='survives'});
+var top=surv.slice().sort(function(a,c){return c.lift-a.lift})[0];
+H+=sec('sectors','05','في '+BK[top.bucket]+'، '+b(pc(top.share))+' من الأسئلة عن «'+TP[top.topic]+'»',SC.verdict,
+ 'قصاد '+b(pc(top.rest))+' في باقي المجالات. ومن '+b(SC.n_tests)+' مقارنة زي دي (مجال وموضوع)، '+b(SC.n_survive)+' بس اتأكدت.',
+ '<div class="g-key"><span><i class="k-off" style="border-radius:50%"></i>في المجال ده</span><span><i style="border-radius:50%;box-shadow:inset 0 0 0 2px var(--g-ink-3)"></i>في باقي المجالات</span></div><div class="viz g-chart" id="scTop" style="min-height:200px;margin-block-start:var(--g-4)"></div>',
+ '',
+ '<div><h3 class="g-h3 lb-h4">الجدول كله</h3><p class="g-small lb-h4s">نسبة أسئلة كل موضوع من أسئلة كل مجال · '+b(SC.n)+' بيتش</p>'+
+ '<div class="lb-desk"><div class="lb-ctl"><button class="g-btn" type="button" id="scOnly" aria-pressed="false">ورّيني اللي اتأكد بس</button></div>'+
+ '<div class="g-key" style="margin-block:0 var(--g-4)"><span><i style="background:rgba(var(--ta-off-rgb),.6)"></i>بيتسأل هنا أكتر</span><span><i style="background:rgba(var(--seq),.38);box-shadow:inset 0 0 0 1px var(--g-ink-3)"></i>أقل</span><span><i style="box-shadow:inset 0 0 0 2px var(--g-ink)"></i>الفرق اتأكد</span></div>'+
+ '<div class="scroll" id="scV" style="min-height:420px"></div></div></div>'+
+ '<div class="lb-mob"><h3 class="g-h3 lb-h4">كل الفروق اللي اتأكدت</h3><p class="g-small lb-h4s">نسبة الأسئلة في المجال قصاد باقي المجالات · '+b(SC.n)+' بيتش</p><div class="viz g-chart" id="scAll" style="min-height:200px"></div></div>');
+function secRows(el,W,lim){
+  var rows=surv.slice().sort(function(a,c){return c.lift-a.lift}).filter(function(c){return c.share>c.rest}).slice(0,lim);
+  var rh=64,m={l:44,r:56,t:8,b:8},Hh=m.t+rows.length*rh+m.b,mx=Math.max.apply(null,rows.map(function(c){return c.share})),x=lin(0,mx*1.08,m.l,W-m.r),s='';
+  rows.forEach(function(c,i){var yy=m.t+i*rh+46,dd=i*140;
+    s+=tx(W-8,yy-24,BK[c.bucket]+' · '+TP[c.topic],{a:'end',fill:'var(--ink)',fs:14});
+    s+='<g'+TB+' data-tip="'+esc('<b>'+BK[c.bucket]+' · '+TP[c.topic]+'</b><br>'+b(pc(c.share,1))+' من أسئلة المجال، قصاد '+b(pc(c.rest,1))+' في باقي المجالات')+'">'+
+      (x(c.share)-x(c.rest)>20?dl(x(c.rest)+6,yy,x(c.share)-8,yy,'stroke:var(--g-ink-3);stroke-width:2',dd):'')+
+      '<g'+fd(dd+300)+'><circle cx="'+x(c.rest)+'" cy="'+yy+'" r="5.5" style="fill:var(--card);stroke:var(--ink3);stroke-width:2"/><circle cx="'+x(c.share)+'" cy="'+yy+'" r="7" style="fill:var(--off);stroke:var(--card);stroke-width:2"/>'+
+      tx(x(c.rest)-12,yy+4,pc(c.rest),{a:'end',fill:'var(--ink3)'})+tx(x(c.share)+13,yy+5,pc(c.share),{a:'start',fill:'var(--ink)',w:600,fs:15})+'</g><rect class="g-ring" x="0" y="'+(yy-22)+'" width="'+W+'" height="44"/></g>'});
+  el.innerHTML=svg(W,Hh,s)}
+chart('scTop','المجالات والمواضيع اللي الفرق فيها اتأكد: نسبة الأسئلة في المجال قصاد باقي المجالات',function(el,W){secRows(el,W,4)});
+chart('scAll','كل المجالات والمواضيع اللي الفرق فيها اتأكد',function(el,W){secRows(el,W,20)});
+chart('scV','جدول: نسبة أسئلة كل موضوع من أسئلة كل مجال',function(el){
+  var by={};SC.cells.forEach(function(c){(by[c.bucket]=by[c.bucket]||{})[c.topic]=c});
+  var h='<table class="heat a-fade" id="scT"><tr><th></th>'+SC.topics.map(function(t){return '<th>'+TP[t]+'</th>'}).join('')+'</tr>';
+  SC.buckets.forEach(function(bk){h+='<tr><th class="r">'+BK[bk.bucket]+' <small>'+bk.n+' بيتش</small></th>'+SC.topics.map(function(t){var c=by[bk.bucket][t],l=Math.max(-1,Math.min(1,Math.log(Math.max(c.lift,.05))/Math.log(2))),a=Math.abs(l)*.6,sv=c.verdict=='survives';
+    return '<td class="'+(sv?'s':'')+'"'+(sv?TB:'')+' style="background:rgba('+(l>0?'var(--ta-off-rgb)':'var(--seq)')+','+(l>0?a:a*.64).toFixed(2)+')" data-tip="'+esc('<b>'+BK[c.bucket]+' · '+TP[t]+'</b><br>'+b(pc(c.share,1))+' من أسئلة المجال، قصاد '+b(pc(c.rest,1))+' في باقي المجالات'+(sv?'<br>الفرق اتأكد':''))+'">'+Math.round(c.share*100)+'%</td>'}).join('')+'</tr>'});
+  el.innerHTML=h+'</table>'});
+
+/* =========================================================== 6. archetypes */
+var AC=L.archetypes,comp={};(L.wall||[]).forEach(function(w){comp[w.i0]=w});
+var MC={o:'rgba(var(--ta-off-rgb),.3)',j:'var(--off)',d:'var(--ink)',x:'none;box-shadow:inset 0 0 0 1px var(--off)'};
+var order=['wall','comeback','duel','alliance','haggle'];
+var cl=order.map(function(k){return AC.clusters.filter(function(c){return c.key==k})[0]}).filter(Boolean);
+var wallC=cl[0],comeC=cl[1];
+H+=sec('archetypes','06','المفاوضات مشيت بـ '+b(cl.length)+' أشكال بتتكرر',AC.verdict,
+ 'في '+b(comeC.n)+' بيتش من '+b(AC.n)+'، العروض جت بعد انسحاب أو اتنين.',
+ '<div class="g-key"><span><i style="background:rgba(var(--ta-off-rgb),.3);box-shadow:inset 0 0 0 1px rgba(var(--ta-off-rgb),.5)"></i>عرض من شارك واحد</span><span><i class="k-off"></i>عرض مشترك</span><span><i style="box-shadow:inset 0 0 0 1px var(--off)"></i>انسحاب</span></div>'+
+ '<div class="archs" id="arV" style="margin-block-start:var(--g-4)">'+cl.map(function(c){var mem=AC.members.filter(function(m){return AC.clusters[m[2]].key==c.key}).sort(function(a,d){return a[1]<d[1]?-1:1});
+   return '<div class="arch" data-k="'+c.key+'" role="button"'+TB+' aria-pressed="false"><h3>'+AR[c.key][0]+' <small>'+c.n+' بيتش</small></h3><p class="g-small">'+AR[c.key][1]+'</p><div class="ab lb-mob"><b>'+pc(c.n/AC.n)+'</b><span><i style="inline-size:'+Math.round(c.n/AC.n*100)+'%"></i></span></div><div class="st">المتوسط للبيتش: '+b(c.mean_offers)+' عرض · '+b(c.mean_outs)+' انسحاب</div><div class="strips lb-desk">'+mem.map(function(m,mi){var p=PT[m[0]]||{};if(p.video!==m[3])p={};
+     return '<div class="strip a-strip" style="--d:'+Math.min(mi,14)*28+'ms" data-tip="'+esc('<b>'+(BK[p.bucket]||'بيتش')+'</b><br>'+SN(p.season)+' · '+m[1].length+' حركة')+'">'+m[1].split('').map(function(ch){return '<i style="background:'+MC[ch]+'"></i>'}).join('')+'</div>'}).join('')+
+   '</div></div>'}).join('')+'</div>',
+ 'كل سطر بيتش، وكل مربع حركة بالترتيب · دوس على أي عمود عشان يظهر لوحده',
+ '<div class="g-key" style="margin:0"><span><i class="k-ink"></i>مربع غامق = عرض بحصة أقل من اللي قبله</span></div>');
+
+/* =========================================================== 7. drift */
+var DR=L.drift,fe=DR.metrics.first_eq,ph=DR.posthoc_s4;
+var gv=function(k,s){return DR.metrics[k].by.filter(function(x){return x.s==s})[0]};
+var DSHOW=['first_eq','has_50','has_royalty','ask_amt_m'], DNAME={first_eq:'الحصة في أول عرض',has_50:'العروض اللي بتطلب نص الشركة أو أكتر',has_royalty:'العروض اللي فيها رويالتي',ask_amt_m:'المبلغ المطلوب'};
+var dk=DSHOW.filter(function(k){return DR.metrics[k].verdict=='survives'})[0]||DSHOW.filter(function(k){return DR.metrics[k].verdict=='partial'})[0]||'has_royalty', dm=DR.metrics[dk];
+var dfm=function(v){return dm.kind=='share'?pc(v):(dk=='first_eq'?v+'%':f1(v))};
+var dS=function(sx){return dm.by.filter(function(x){return x.s==sx})[0]}, d2=dS('S2'), d4=dS('S4');
+var DRM=[['first_eq','الحصة في أول عرض','عادةً، نسبة من الشركة'],['has_50','جالهم عرض بيطلب نص الشركة أو أكتر','نسبتهم من البيتشات اللي جالها عرض'],['has_royalty','جالهم عرض فيه رويالتي','نسبتهم من البيتشات اللي جالها عرض'],['ask_amt_m','المبلغ المطلوب','عادةً، بالمليون جنيه']];
+var DRB=function(d,bare){var mt=DR.metrics[d[0]];return '<div>'+(bare?'':'<h3 class="g-h3 lb-h4">'+d[1]+vtag(mt.verdict)+'</h3>')+'<p class="g-small lb-h4s">'+d[2]+'</p><div class="viz g-chart" id="dr_'+d[0]+'" style="min-height:170px"></div></div>'};
+H+=sec('drift','07',(d2&&d4&&d2.v!=null&&d4.v!=null?'من موسم 2 لموسم 4: '+DNAME[dk]+(d4.v<d2.v?' في نزول':d4.v>d2.v?' في زيادة':' ثابتة'):DNAME[dk]+' بين المواسم'),dm.verdict,
+ (d2&&d4&&d2.v!=null&&d4.v!=null?'من '+b(dfm(d2.v))+' في موسم 2 لـ'+b(dfm(d4.v))+' في موسم 4.':DNAME[dk]+' بتتغيّر من موسم لموسم.'),
+ '<div class="g-key" style="margin-block-end:var(--g-4)"><span><i style="border-radius:50%;background:var(--g-ink-3)"></i>ملانة: داخل في الخط</span><span><i style="border-radius:50%;box-shadow:inset 0 0 0 2px var(--g-ink-3)"></i>فاضية: بيتشاته قليلة</span><span><i style="inline-size:6px;background:rgba(var(--g-ink-rgb),.25)"></i>الشريط الباهت: المدى المحتمل</span></div>'+DRB(DRM.filter(function(d){return d[0]==dk})[0],1)+'<p class="g-chart__cap">الرقم بين قوسين تحت كل موسم = عدد البيتشات</p>',
+ '',
+ '<div class="lb-g2" style="margin-block-start:0" id="drV">'+DRM.filter(function(d){return d[0]!=dk}).map(function(d){return DRB(d)}).join('')+'</div>');
+
+['first_eq','has_50','has_royalty','ask_amt_m'].forEach(function(k){
+  chart('dr_'+k,'تغيّر '+({first_eq:'الحصة في أول عرض',has_50:'العروض اللي بتطلب نص الشركة أو أكتر',has_royalty:'العروض اللي فيها رويالتي',ask_amt_m:'المبلغ المطلوب'})[k]+' بين المواسم',function(el,W){
+    var mt=DR.metrics[k],sh=mt.kind=='share',by=mt.by,mx=Math.max.apply(null,by.map(function(d){return d.ci?d.ci[1]:0}))||1;mx=sh?Math.ceil(mx*5)/5:Math.ceil(mx/10)*10;
+    var col=k=='ask_amt_m'?'var(--ask)':'var(--off)';
+    var nw=W<560,Hh=nw?206:190,m={l:42,r:14,t:22,b:nw?62:46},x=function(i){return m.l+(W-m.l-m.r)*(i+.5)/5},y=lin(0,mx,Hh-m.b,m.t),s='';
+    var fm=function(v){return sh?pc(v):k=='first_eq'?f1(v)+'%':f1(v)};
+    [0,mx/2,mx].forEach(function(v){s+=ln(m.l,y(v),W-m.r,y(v),'stroke:var(--g-hair-2)')+tx(m.l-6,y(v)+4,fm(v),{a:'end'})});
+    var main=by.map(function(d,i){return [d,i]}).filter(function(d){return ['S2','S3','S4'].indexOf(d[0].s)>=0&&d[0].v!=null});
+    s+=dpoly(main.map(function(d){return x(d[1])+','+y(d[0].v)}).join(' '),'stroke:'+col+';stroke-width:2.5',0);
+    by.forEach(function(d,i){s+=(nw&&/^S\d+$/.test(d.s)?tx(x(i),Hh-m.b+17,'موسم',{fill:'var(--ink)'})+tx(x(i),Hh-m.b+34,d.s.slice(1),{fill:'var(--ink)'})+tx(x(i),Hh-m.b+51,'('+d.n+')'):tx(x(i),Hh-m.b+17,SN(d.s),{fill:'var(--ink)'})+tx(x(i),Hh-m.b+34,'('+d.n+')'));if(d.v==null)return;var mainS=['S2','S3','S4'].indexOf(d.s)>=0;
+      s+='<g'+TB+' data-tip="'+esc('<b>'+SN(d.s)+'</b>: '+b(fm(d.v))+'<br>الرقم الحقيقي غالبًا بين '+b(fm(d.ci[0]))+' و'+b(fm(d.ci[1]))+' · من '+b(d.n)+' بيتش')+'"><g'+fd(500+i*110)+'>'+ln(x(i),y(d.ci[0]),x(i),y(d.ci[1]),'stroke:'+col+';stroke-width:5;opacity:.25;stroke-linecap:round')+'<circle cx="'+x(i)+'" cy="'+y(d.v)+'" r="6" style="fill:'+(mainS?col:'var(--card)')+';stroke:'+(mainS?'var(--card)':col)+';stroke-width:2"/>'+tx(x(i),y(d.v)-12,fm(d.v),{fill:'var(--ink)',w:600,fs:14})+'</g><circle class="g-ring" cx="'+x(i)+'" cy="'+y(d.v)+'" r="11"/></g>'});
+    el.innerHTML=svg(W,Hh,s)})});
+
+/* =========================================================== 8-10. the three stated, not charted */
+var LD=L.ladder,la=LD.all,PR=L.predict,CT=L.control,jw=CT.within[0];
+/* the takeaway lines: «في البيانات: … — فكّر …». Each one restates a figure of its own experiment and its base. */
+(function(){
+  var ry=((DR.metrics.has_royalty||{}).by||[]).filter(function(d){return d.v!=null&&d.n>=15});
+  DO.levers='تقليل الحصة لوحده رفع أول عرض شوية بس، لأن الحصة أول حاجة الشارك بيعدّلها. جهّز ردّك قبل البيتش: هتعمل إيه لو طلب حصة أكبر؟';
+  DO.multiples='احسب قبل ما تدخل: التقييم اللي هتطلبه ÷ مبيعات آخر 12 شهر. لو الرقم كبير، جهّز سبب مقنع له.';
+  DO.cascade='أخطر لحظة هي اللي بعد أول انسحاب. ردّ على السبب اللي اتقال، وكلّم شارك تاني بالاسم.';
+  DO.topics='جهّز شرح للتقييم قبل ما حد يسألك: مبيعاتك × كام مرة، أو صفقة لشركة شبهك.';
+  if(comeC) DO.archetypes='لو جالك انسحاب في الأول، متفترضش إن الصفقة خلصت.';
+  if(ry.length>=2) DO.drift='لو جالك عرض فيه رويالتي، احسب هياخد قد إيه من مكسبك: الرويالتي بتتحسب على المبيعات، مش على المكسب.';
+})();
+DO.predict='أول الأسئلة بتدّيك لمحة بس عن العرض الجاي، فماتبنيش عليها قرارك.';
+H+=sec('predict','08','أول '+b(TQ.k)+' أسئلة بتلمّح للعرض الجاي، بس بشكل ضعيف',PR.verdict,
+ 'جرّبنا نخمّن من أول '+b(TQ.k)+' أسئلة: الجاي عرض ولا انسحاب؟ التخمين طلع أحسن شوية بس من التخمين العشوائي، وأرقام الطلب لوحدها خمّنت بنفس المستوى تقريبًا.',
+ '<div class="viz g-chart" id="tl_predict" style="min-height:170px"></div><div class="g-key"><span><i style="background:rgba(var(--g-ink-rgb),.14)"></i>الشريط الباهت: المدى اللي التخمين بالصدفة ممكن يوصله</span></div>','','','lb-sec--compact');
+H+=sec('ladder','09','العرض الجديد مش دايمًا بيطلب حصة أقل',LD.verdict,
+ 'قارنّا كل عرض بالعرض اللي قبله في نفس البيتش ('+b(la.n)+' مرة): الحصة نزلت في '+b(pc(la.share_down))+' بس، وطلعت في '+b(pc(la.up/la.n))+'.',
+ '<div class="viz g-chart" id="tl_ladder" style="min-height:120px"></div>','','','lb-sec--compact');
+H+=sec('control','10','العرض المشترك مش بيطلب حصة مختلفة',CT.verdict,
+ 'في '+b(jw.n)+' بيتش جالهم عرض مشترك وعرض من شارك واحد، '+(+jw.med_d_eq===0?'الحصة كانت عادةً واحدة في الاتنين':'الفرق في الحصة كان عادةً '+b(jw.med_d_eq)+' نقطة بس')+'. فاحكم على العرض المشترك بمين هيشتغل معاك، مش بالحصة.',
+ '<div class="viz g-chart" id="tl_control" style="min-height:120px"></div>','','','lb-sec--compact');
+
+/* ---------- 08-10 visuals: small, built from the numbers above ---------- */
+/* one stacked bar: segs = [{n,label,num,col,tip}], read from the right (RTL) */
+function stackBar(el,W,head,segs,tot){
+  var m={l:8,r:8,t:34,b:30},Hh=104,bw=W-m.l-m.r,gap=3,s='',xr=W-m.r;
+  segs.forEach(function(g,i){var w=Math.max(2,(bw-gap*(segs.length-1))*g.n/tot),x0=xr-w,cx=x0+w/2;
+    s+='<g'+TB+' data-tip="'+esc(g.tip)+'"><rect class="a-bar" style="--d:'+(i*120)+'ms;transform-origin:'+(i===0?'100%':'0%')+' 50%;fill:'+g.col+'" x="'+x0+'" y="'+m.t+'" width="'+w+'" height="30"/><rect class="g-ring" x="'+x0+'" y="'+(m.t-7)+'" width="'+w+'" height="44"/></g>'+
+    '<g'+fd(350+i*120)+'>'+(g.num?tx(cx,m.t-8,g.num,{fill:'var(--ink)',w:600,fs:16}):'')+tx(cx,m.t+50,g.label,{fill:'var(--ink)'})+'</g>';
+    xr=x0-gap});
+  el.innerHTML=svg(W,Hh,s)}
+chart('tl_ladder','الحصة في كل عرض قصاد العرض اللي قبله',function(el,W){
+  stackBar(el,W,'الحصة في كل عرض قصاد العرض اللي قبله في نفس البيتش',[
+    {n:la.down,label:'الحصة نزلت',num:pc(la.share_down),col:'var(--off)',tip:'<b>الحصة نزلت</b><br>'+b(la.down)+' من '+b(la.n)+' مرة'},
+    {n:la.same,label:'زي ما هي',num:'',col:'var(--g-mute)',tip:'<b>الحصة زي ما هي</b><br>'+b(la.same)+' من '+b(la.n)+' مرة'},
+    {n:la.up,label:'الحصة طلعت',num:pc(la.up/la.n),col:'var(--ink)',tip:'<b>الحصة طلعت</b><br>'+b(la.up)+' من '+b(la.n)+' مرة'}],la.n)});
+chart('tl_control','حصة العرض المشترك قصاد عرض الشارك الواحد',function(el,W){
+  var same=jw.n-jw.more_eq-jw.less_eq;
+  stackBar(el,W,'حصة العرض المشترك قصاد عرض الشارك الواحد في نفس البيتش',[
+    {n:jw.more_eq,label:'حصة أعلى',num:String(jw.more_eq),col:'var(--off)',tip:'<b>حصة أعلى في العرض المشترك</b><br>'+b(jw.more_eq)+' من '+b(jw.n)+' بيتش'},
+    {n:same,label:'نفس الحصة',num:String(same),col:'var(--g-mute)',tip:'<b>نفس الحصة</b><br>'+b(same)+' من '+b(jw.n)+' بيتش'},
+    {n:jw.less_eq,label:'حصة أقل',num:String(jw.less_eq),col:'var(--ink)',tip:'<b>حصة أقل في العرض المشترك</b><br>'+b(jw.less_eq)+' من '+b(jw.n)+' بيتش'}],jw.n)});
+chart('tl_predict','تخمين العرض الجاي: من أسئلة البيتش ومن أرقام الطلب، قصاد التخمين العشوائي',function(el,W){
+  var m={l:10,r:10,t:8,b:34},Hh=172,x=lin(.3,1,m.l,W-m.r),s='';
+  s+=ln(x(.5),m.t,x(.5),Hh-m.b,'stroke:var(--ink3);stroke-dasharray:4 4')+ln(x(1),m.t,x(1),Hh-m.b,'stroke:var(--g-hair-2)');
+  s+=tx(x(.5),Hh-12,'تخمين عشوائي',{fill:'var(--ink3)'})+tx(x(1),Hh-12,'تخمين كامل',{a:'end',fill:'var(--ink3)'});
+  [['من أول '+TQ.k+' أسئلة',PR.auc.q,'var(--ink)',PR.null_q],['من أرقام الطلب',PR.auc.ask,'var(--ask)',null]].forEach(function(d,i){var yy=m.t+48+i*58,dd=300+i*200;
+    s+=tx(W-m.r,yy-22,d[0],{a:'end',fill:'var(--ink)',fs:14});
+    if(d[3])s+='<rect class="sg-band" style="--d:'+dd+'ms;fill:var(--ink);opacity:.13" x="'+x(d[3][0])+'" y="'+(yy-11)+'" width="'+(x(d[3][1])-x(d[3][0]))+'" height="22"/>';
+    s+='<g'+TB+' data-tip="'+esc('<b>'+d[0]+'</b><br>المقياس: '+b(d[1])+' (تخمين عشوائي = '+b('0.5')+'، تخمين كامل = '+b('1')+')'+(d[3]?'<br>المدى اللي الصدفة ممكن توصله: من '+b(d[3][0])+' لـ'+b(d[3][1]):''))+'">'+dl(x(.5),yy,x(d[1]),yy,'stroke:'+d[2]+';stroke-width:5',dd)+'<g'+fd(dd+500)+'><circle cx="'+x(d[1])+'" cy="'+yy+'" r="8" style="fill:'+d[2]+';stroke:var(--card);stroke-width:2"/></g><rect class="g-ring" x="0" y="'+(yy-22)+'" width="'+W+'" height="44"/></g>'});
+  el.innerHTML=svg(W,Hh,s)});
+
+/* ---------- mount ---------- */
+var VR={survives:0,partial:1,fails:2};   /* confirmed ideas first, then partly, then not confirmed; ORDER breaks ties */
+secs.sort(function(x,y){return (VR[x.verdict]-VR[y.verdict])||(ORDER.indexOf(x.id)-ORDER.indexOf(y.id))});
+var pad=function(n){return ('0'+n).slice(-2)};
+/* ONE list of the ten verdicts feeds the count, the index and the body */
+var EXPS=secs.map(function(s,i){return {id:s.id,no:pad(i+1),title:TOCN[s.id],verdict:s.verdict}});
+var cnt={survives:0,partial:0,fails:0};EXPS.forEach(function(e){cnt[e.verdict]++});var nExp=EXPS.length;
+H=secs.map(function(s,i){return s.html(pad(i+1))}).join('');
+var qv=function(v){return '<span class="lb-iv" data-v="'+v+'"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">'+GL[v]+'</svg>'+VL[v]+'</span>'};
+
+$('#h1').innerHTML='انسحاب واحد بيجرّ التاني';
+$('#lede').innerHTML=b(pc(CA.obs))+' من الانسحابات جت على طول بعد انسحاب تاني، ولو كانت صدفة كانت النسبة هتبقى حوالي '+b(pc(CA.null))+'.';
+$('#tallyIn').innerHTML='<h2 class="lb-count" data-g-in>'+b(nExp)+' أفكار جرّبناها على '+b(L.meta.n)+' بيتش: '+b(cnt.survives)+' اتأكدت · '+b(cnt.partial)+' اتأكدت جزئيًا · '+b(cnt.fails)+' ماتأكدتش</h2>'+
+  '<ol class="lb-idx" id="toc" data-g-in>'+EXPS.map(function(e){return '<li><a href="#'+e.id+'"><span class="g-num lb-no">'+e.no+'</span><span class="lb-tt">'+e.title+'</span>'+qv(e.verdict)+'</a></li>'}).join('')+'</ol>'+
+  '<details class="g-details lb-more lb-defs"><summary>إزاي تقرا الأرقام</summary><dl class="lb-gloss"><div><dt>لو صدفة</dt><dd>النسبة اللي كانت هتطلع لو الحركات جت بالصدفة.</dd></div><div><dt>اتأكدت</dt><dd>النتيجة أكبر من اللي الصدفة توصله، وفضلت لما شلنا أي موسم.</dd></div><div><dt>اتأكدت جزئيًا</dt><dd>اتأكدت في جزء من الأرقام بس.</dd></div><div><dt>عادةً</dt><dd>نص الحالات فوق الرقم ونصها تحته.</dd></div></dl></details>';
+$('#main-body').innerHTML=H;
+/* the index and the body are the same ten verdicts: say so in the DOM, so a mismatch is visible to a test */
+(function(){var ok=['survives','partial','fails'].every(function(v){return document.querySelectorAll('.lb-sec .stamp[data-v="'+v+'"]').length===cnt[v]&&document.querySelectorAll('.lb-idx .lb-iv[data-v="'+v+'"]').length===cnt[v]});
+  document.body.setAttribute('data-tally',ok?'ok':'mismatch')})();
+
+/* interactions */
+function applyMu(){var el=$('#muV');if(!el)return;[].forEach.call(el.querySelectorAll('g.pt'),function(g){
+  var on=muMode=='all'||(muMode=='off'&&g.getAttribute('data-o')=='1')||(muMode=='vout'&&g.getAttribute('data-v')=='1');g.classList.toggle('dim',!on)})}
+function pickArch(a){var was=a.classList.contains('on');[].forEach.call(document.querySelectorAll('.arch'),function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});
+  if(!was){a.classList.add('on');a.setAttribute('aria-pressed','true')}$('#arV').classList.toggle('sel',!was)}
+document.addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('button,.arch'):null;if(!t)return;
+  if(t.dataset&&t.dataset.mu){muMode=t.dataset.mu;[].forEach.call(t.parentNode.querySelectorAll('.g-btn'),function(c){c.setAttribute('aria-pressed',c==t?'true':'false')});applyMu()}
+  if(t.id=='scOnly'){var on=t.getAttribute('aria-pressed')!='true';t.setAttribute('aria-pressed',on?'true':'false');$('#scT').classList.toggle('only',on)}
+  if(t.classList.contains('arch'))pickArch(t)});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('arch')){e.preventDefault();pickArch(e.target)}});
+document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.tagName==='DETAILS'&&d.open)drawAll(d)},true);
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(drawAll,150)});
+
+/* ---------- motion ---------- */
+function signature(el){
+  var rows=[].slice.call(el.querySelectorAll('.sg-row')),done=0;
+  rows.forEach(function(r){var dx=+r.getAttribute('data-dx');r.querySelector('.sg-line').style.transform='scaleX(0)';var tp=r.querySelector('.sg-tip');tp.style.transform='translateX('+(-dx)+'px)';tp.style.opacity='0'});
+  el.classList.remove('pre');
+  rows.forEach(function(r,i){var ln_=r.querySelector('.sg-line'),tp=r.querySelector('.sg-tip'),val=r.querySelector('.sg-val'),dx=+r.getAttribute('data-dx'),a=+r.getAttribute('data-a'),c=+r.getAttribute('data-b');
+    G.tween({from:0,to:1,ms:1100,delay:1150+i*260,ease:G.ease.inOut,
+      step:function(v,k){ln_.style.transform='scaleX('+v+')';tp.style.transform='translateX('+((v-1)*dx)+'px)';tp.style.opacity=G.span(k,0,.1);val.textContent=Math.round(a+(c-a)*v)+'%'},
+      done:function(){ln_.style.transform='';tp.style.transform='';tp.style.opacity='';val.textContent=val.getAttribute('data-f')}})})}
+/* a section's own stamp lands a beat after its block has arrived */
+document.addEventListener('g:in',function(e){var t=e.target;if(!t.matches||!t.matches('.lb-find'))return;
+  var s=t.querySelector('.stamp.pre');if(s)setTimeout(function(){s.classList.remove('pre')},650)});
+if(G.reduced)[].forEach.call(document.querySelectorAll('.stamp.pre'),function(s){s.classList.remove('pre')});
+else setTimeout(function(){[].forEach.call(document.querySelectorAll('.stamp.pre'),function(s){s.classList.remove('pre')})},7000);   /* a stamp is never left hidden */
+
+drawAll();settle($('#arV'),'arV');
+var h1=$('#h1'),h1html=h1.innerHTML;
+function isolate(){[].forEach.call(h1.querySelectorAll('.g-line > span'),function(s){s.innerHTML=s.textContent.replace(/(\d[\d.,]*[%×]?)/g,'<bdi>$1</bdi>')})}
+window.addEventListener('resize',function(){setTimeout(function(){if(!h1.querySelector('bdi'))h1.innerHTML=h1html},400)});
+G.ready(function(){G.lines(h1);isolate();G.reveal(document);
+  });
+document.body.setAttribute('data-ready','1');
+})();
+</script>
+</body>
+</html>

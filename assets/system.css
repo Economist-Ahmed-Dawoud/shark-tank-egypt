@@ -1,0 +1,398 @@
+/* =====================================================================
+   الطلب والعرض · v2 · system.css
+   One design system for every page. Read DIRECTION.md first.
+   Prefix: --g-* tokens, .g-* classes (g = the gap). It does not touch
+   --ta-* or .st-*, so a page can load brand.css and this file together
+   while it migrates.
+   HOW TO ADOPT
+   1. <html lang="ar" dir="rtl" class="g"> and, first thing in <head>:
+      <script>document.documentElement.classList.add('js')</script>
+   2. <link rel="stylesheet" href="system.css"> and <script src="motion.js" defer>
+   3. Mark-up: .g-nav, <main class="g-main">, .g-sec > .g-wrap > .g-grid,
+      .g-finding beside figure.g-chart, .g-footer.
+   Colour has one job: petrol = founder / ask, rust = shark / offer,
+   ink = the measurement. Nothing else is ever coloured.
+   ===================================================================== */
+
+@font-face{font-family:"Readex Pro";src:url("../fonts/readexpro/ReadexPro-VF.ttf") format("truetype");font-weight:160 700;font-display:swap}
+@font-face{font-family:"Alexandria";src:url("../fonts/alexandria/Alexandria-VF.ttf") format("truetype");font-weight:100 900;font-display:swap}
+/* digits and signs inside running text are set in Alexandria too */
+@font-face{font-family:"G Figures";src:url("../fonts/alexandria/Alexandria-VF.ttf") format("truetype");font-weight:100 900;font-display:swap;
+  unicode-range:U+0025,U+002B-002E,U+0030-0039,U+00D7,U+00F7,U+2013,U+2212,U+2030}
+
+/* ---------- 1. tokens ---------- */
+:root{
+  /* palette (fixed) */
+  --g-ground:#fdf6f0; --g-ground-2:#f6ece3;            /* paper, and the same hue one step down for an alternate band */
+  --g-ink:#1d1a17; --g-ink-2:#4a433d; --g-ink-3:#6b5f55; /* text, secondary, labels (all at least 4.5:1 on the ground) */
+  --g-ink-rgb:29,26,23; --g-ask-rgb:23,80,96; --g-off-rgb:142,59,29;
+  --g-ask:#175060;   /* the founder, the ask */
+  --g-off:#8e3b1d;   /* the shark, the offer */
+  --g-hair:rgba(var(--g-ink-rgb),.14);
+  --g-hair-2:rgba(var(--g-ink-rgb),.07);
+  --g-mute:rgba(var(--g-ink-rgb),.3);                 /* muted marks behind the one highlighted mark */
+
+  /* type */
+  --g-f-text:"G Figures","Readex Pro","Segoe UI",Tahoma,sans-serif;
+  --g-f-head:"Alexandria","Readex Pro","Segoe UI",Tahoma,sans-serif;
+  --g-fs-small:13.5px;
+  --g-fs-text:17px;
+  --g-fs-lede:20px;
+  --g-fs-h3:20px;
+  --g-fs-h2:clamp(24px,1.1vw + 14px,30px);
+  --g-fs-fig:clamp(36px,1.6vw + 23px,46px);
+  --g-fs-h1:clamp(34px,2.6vw + 14.6px,52px);
+  --g-lh-text:1.95; --g-lh-head:1.8; --g-lh-h1:1.7;
+  --g-measure:34em;
+
+  /* space: every gap is one of these */
+  --g-1:4px; --g-2:8px; --g-3:12px; --g-4:16px; --g-5:24px; --g-6:32px; --g-7:48px; --g-8:64px; --g-9:96px; --g-10:128px;
+  --g-gutter:clamp(20px,5vw,72px);
+  --g-max:1296px;
+  --g-col-gap:24px;
+  --g-sec:var(--g-9);
+  --g-nav-h:64px;
+  --g-vh:min(100svh,920px);          /* a pinned stage is never taller than this */
+
+  /* motion */
+  --g-out:cubic-bezier(.23,1,.32,1);
+  --g-inout:cubic-bezier(.77,0,.175,1);
+  --g-t-press:120ms; --g-t-hover:160ms; --g-t-hover-out:200ms; --g-t-tip:140ms;
+  --g-t-reveal:600ms; --g-t-bar:500ms; --g-t-draw:1200ms; --g-t-count:1400ms;
+  --g-t-page-out:160ms; --g-t-page-in:240ms;
+  --g-rise:12px;
+  --g-x:1;                            /* inline direction for physical transforms */
+}
+[dir="rtl"]{--g-x:-1}
+@media (max-width:760px){
+  /* phone: an app scale, smaller type so every screen breathes */
+  :root{--g-fs-small:12.5px; --g-fs-text:15px; --g-fs-lede:16px; --g-fs-h3:16.5px; --g-fs-h2:20px; --g-fs-fig:32px;
+        --g-fs-h1:clamp(26px,7.4vw,31px); --g-sec:var(--g-7); --g-nav-h:52px; --g-tab-h:62px}
+}
+
+/* ---------- 2. base (only on pages that carry class="g") ---------- */
+html.g{background:var(--g-ground);color:var(--g-ink);font-family:var(--g-f-text);font-size:var(--g-fs-text);line-height:var(--g-lh-text);
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--g-nav-h) + var(--g-4));overflow-x:clip}
+html.g *,html.g *::before,html.g *::after{box-sizing:border-box}
+html.g body{margin:0;min-height:100svh;font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+/* zero-specificity reset: a page's own class rules (margins under headings) must always win over it */
+:where(html.g) :where(h1,h2,h3,p,figure,ul,ol,dl,dd){margin:0;padding:0}
+html.g :where(ul,ol){list-style:none}
+html.g :where(svg){display:block;overflow:visible}
+html.g :where(a){color:inherit;text-decoration:none;-webkit-tap-highlight-color:rgba(var(--g-ink-rgb),.08)}
+html.g :where(button){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(var(--g-ink-rgb),.08)}
+html.g ::selection{background:rgba(var(--g-ask-rgb),.18)}
+/* a figure inside Arabic keeps its own order: 67%, 2.04×, never %67 */
+html.g :where(bdi,.g-num){font-family:var(--g-f-head);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+
+/* focus: one ring, instant, never animated */
+html.g :focus{outline:none}
+html.g :focus-visible{outline:2px solid var(--g-ask);outline-offset:3px;border-radius:1px}
+html.g svg :focus-visible{outline:none}
+html.g svg .is-focus,html.g svg :focus-visible > .g-ring{stroke:var(--g-ask);stroke-width:2}
+
+.g-vh{position:absolute!important;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.g-skip{position:absolute;inset-inline-start:var(--g-4);inset-block-start:var(--g-2);z-index:100;padding:var(--g-2) var(--g-4);background:var(--g-ink);color:var(--g-ground);transform:translateY(-200%)}
+.g-skip:focus-visible{transform:none;outline-offset:2px}
+.g-noscript{padding:var(--g-3) var(--g-gutter);border-block-end:1px solid var(--g-hair);font-size:var(--g-fs-small);color:var(--g-ink-2)}
+
+/* ---------- 3. type ---------- */
+.g-h1{font-family:var(--g-f-head);font-weight:600;font-size:var(--g-fs-h1);line-height:var(--g-lh-h1);text-wrap:balance;letter-spacing:0}
+.g-h2{font-family:var(--g-f-head);font-weight:600;font-size:var(--g-fs-h2);line-height:var(--g-lh-head);text-wrap:balance}
+.g-h3{font-family:var(--g-f-head);font-weight:600;font-size:var(--g-fs-h3);line-height:1.7}
+.g-lede{font-size:var(--g-fs-lede);line-height:1.75;color:var(--g-ink-2);max-inline-size:32em;text-wrap:pretty}
+.g-p{max-inline-size:var(--g-measure);text-wrap:pretty;color:var(--g-ink-2)}
+.g-small{font-size:var(--g-fs-small);line-height:1.7;color:var(--g-ink-3)}
+.g-kicker{font-size:var(--g-fs-small);line-height:1.7;color:var(--g-ink-3)}
+.g-kicker b{font-weight:500;color:var(--g-ink)}
+.g-ask{color:var(--g-ask)} .g-off{color:var(--g-off)}
+/* the unit never leaves its number */
+.g-nb{white-space:nowrap}
+
+/* ---------- 4. layout ---------- */
+.g-wrap{inline-size:100%;max-inline-size:calc(var(--g-max) + 2 * var(--g-gutter));margin-inline:auto;padding-inline:var(--g-gutter)}
+.g-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g-col-gap);row-gap:var(--g-7);align-items:start}
+.g-grid > *{grid-column:1 / -1;min-inline-size:0}
+@media (min-width:900px){
+  .g-s3{grid-column:auto / span 3} .g-s4{grid-column:auto / span 4} .g-s5{grid-column:auto / span 5} .g-s6{grid-column:auto / span 6}
+  .g-s7{grid-column:auto / span 7} .g-s8{grid-column:auto / span 8} .g-s9{grid-column:auto / span 9}
+  .g-at2{grid-column-start:2} .g-at6{grid-column-start:6} .g-at7{grid-column-start:7} .g-at8{grid-column-start:8}
+  .g-mid{align-self:center} .g-end{align-self:end}
+}
+.g-sec{padding-block:var(--g-sec)}
+.g-sec--alt{background:var(--g-ground-2)}
+.g-sec--rule{border-block-start:1px solid var(--g-hair)}
+.g-sec--tight{padding-block:var(--g-8)}
+.g-main :where(h2,h3,[id]){scroll-margin-top:calc(var(--g-nav-h) + var(--g-5))}
+
+/* ---------- 5. nav ---------- */
+.g-nav{position:relative;z-index:20;view-transition-name:g-nav}
+.g-nav__in{display:flex;align-items:center;justify-content:space-between;gap:var(--g-5);min-block-size:var(--g-nav-h);border-block-end:1px solid var(--g-hair)}
+.g-nav__mark{font-family:var(--g-f-head);font-weight:600;font-size:19px;line-height:1;display:inline-flex;align-items:center;gap:10px;min-block-size:44px;white-space:nowrap}
+/* the mark: the two lines and the gap between them */
+.g-nav__mark i{display:block;inline-size:22px;block-size:11px;flex:none;
+  background:linear-gradient(var(--g-ask),var(--g-ask)) top right / 100% 2px no-repeat, linear-gradient(var(--g-off),var(--g-off)) bottom left / 50% 2px no-repeat}
+.g-nav__links{display:flex;gap:var(--g-5);font-size:15px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline-end:calc(-1 * var(--g-gutter));padding-inline-end:var(--g-gutter)}
+.g-nav__links::-webkit-scrollbar{display:none}
+.g-nav__links a{position:relative;display:inline-flex;align-items:center;min-block-size:44px;white-space:nowrap;color:var(--g-ink-2);transition:color var(--g-t-hover-out) var(--g-out)}
+.g-nav__links a::after{content:"";position:absolute;inset-inline:0;inset-block-end:9px;block-size:1.5px;background:currentColor;transform:scaleX(0);transform-origin:inline-start;transition:transform var(--g-t-hover-out) var(--g-out)}
+.g-nav__links a[aria-current="page"]{color:var(--g-ink)}
+.g-nav__links a[aria-current="page"]::after{transform:none}
+.g-nav__links a:active{color:var(--g-ink)}
+@media (hover:hover) and (pointer:fine){
+  .g-nav__links a:hover{color:var(--g-ink);transition-duration:var(--g-t-hover)}
+  .g-nav__links a:hover::after{transform:none;transition-duration:var(--g-t-hover)}
+}
+[dir="rtl"] .g-nav__links a::after{transform-origin:right}
+/* reading progress: a native scroll-driven animation, with a JS fallback in motion.js (.g-read gets --g-read 0..1) */
+.g-read{position:fixed;inset-inline:0;inset-block-start:0;block-size:2px;z-index:30;pointer-events:none;background:var(--g-ink);transform-origin:inline-start;transform:scaleX(var(--g-read,0))}
+[dir="rtl"] .g-read{transform-origin:right}
+@supports (animation-timeline:scroll()){
+  .g-read{animation:g-read linear both;animation-timeline:scroll(root block)}
+  @keyframes g-read{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+/* ---------- 6. links and buttons ---------- */
+.g-go{position:relative;display:inline-flex;align-items:center;gap:var(--g-2);min-block-size:44px;font-family:var(--g-f-head);font-weight:500;font-size:var(--g-fs-text);color:var(--g-ink);
+  transition:transform var(--g-t-press) var(--g-out)}
+.g-go::before{content:"";position:absolute;inset-inline:0;inset-block-end:8px;block-size:1.5px;background:currentColor;opacity:.28}
+.g-go::after{content:"";position:absolute;inset-inline:0;inset-block-end:8px;block-size:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 280ms var(--g-out)}
+[dir="rtl"] .g-go::after{transform-origin:right}
+.g-go:active{transform:scale(.98)}
+.g-go:focus-visible::after{transform:none}
+@media (hover:hover) and (pointer:fine){ .g-go:hover::after{transform:none} }
+.g-btn{display:inline-flex;align-items:center;justify-content:center;min-inline-size:44px;min-block-size:44px;padding-inline:var(--g-4);border:1px solid var(--g-hair);font-size:15px;color:var(--g-ink);background:var(--g-ground);
+  transition:border-color var(--g-t-hover-out) var(--g-out),transform var(--g-t-press) var(--g-out),background-color var(--g-t-hover-out) var(--g-out)}
+.g-btn:active{transform:scale(.97)}
+.g-btn[aria-pressed="true"]{background:var(--g-ink);color:var(--g-ground);border-color:var(--g-ink)}
+.g-btn[disabled]{opacity:.4;cursor:default}
+@media (hover:hover) and (pointer:fine){ .g-btn:hover:not([disabled]){border-color:var(--g-ink);transition-duration:var(--g-t-hover)} }
+
+/* ---------- 7. the finding block: figure, n-line, headline, one line, link ---------- */
+.g-finding{display:flex;flex-direction:column;align-items:flex-start;gap:var(--g-4)}
+.g-finding .g-h2{max-inline-size:17em}
+.g-finding .g-go{margin-block-start:calc(-1 * var(--g-2))}
+/* the figure: Alexandria light, never larger than the h1, width reserved in ch so a count never shifts the line */
+.g-fig{display:flex;align-items:baseline;gap:.28em;direction:ltr;justify-content:flex-end;font-family:var(--g-f-head);font-weight:300;font-size:var(--g-fs-fig);line-height:1.1;font-variant-numeric:tabular-nums;color:var(--g-ink)}
+.g-fig small{font-size:.5em;font-weight:400;color:var(--g-ink-3)}
+.g-fig--rtl{direction:rtl;justify-content:flex-start}
+.g-fig--ask{color:var(--g-ask)} .g-fig--off{color:var(--g-off)}
+.g-count{display:inline-block;min-inline-size:calc(var(--ch,2) * 1ch);text-align:end;font-variant-numeric:tabular-nums}
+/* the n-line: what was counted, always directly under the claim it supports */
+.g-n{font-size:var(--g-fs-small);line-height:1.7;color:var(--g-ink-3);max-inline-size:40em;padding-block-start:var(--g-3);border-block-start:1px solid var(--g-hair);inline-size:100%}
+
+/* ---------- 8. the chart frame ---------- */
+.g-chart{position:relative;inline-size:100%}
+.g-chart__plot{position:relative;inline-size:100%;aspect-ratio:var(--ar,16 / 9)}          /* space is reserved before anything draws */
+.g-chart__plot > svg,.g-chart__plot > canvas{position:absolute;inset:0;inline-size:100%;block-size:100%}
+.g-chart__cap{margin-block-start:var(--g-3);font-size:var(--g-fs-small);line-height:1.7;color:var(--g-ink-3)}
+.g-key{display:flex;flex-wrap:wrap;gap:var(--g-2) var(--g-5);margin-block-start:var(--g-3);font-size:var(--g-fs-small);line-height:1.7;color:var(--g-ink-2)}
+.g-key span{display:inline-flex;align-items:center;gap:var(--g-2)}
+.g-key i{display:block;inline-size:12px;block-size:12px;flex:none}
+.g-key .k-ask{background:var(--g-ask)} .g-key .k-off{background:var(--g-off)} .g-key .k-ink{background:var(--g-ink)}
+.g-key .k-none{box-shadow:inset 0 0 0 1px var(--g-mute)}
+.g-key .k-line{block-size:2px;inline-size:18px}
+/* chart marks */
+.g-chart text,.g-svgtext{font-family:var(--g-f-text);font-size:13px;fill:var(--g-ink-3)}
+.g-chart .t-num{font-family:var(--g-f-head);font-variant-numeric:tabular-nums}
+.g-axis{stroke:var(--g-hair);stroke-width:1;fill:none;vector-effect:non-scaling-stroke}
+.g-gridline{stroke:var(--g-hair-2);stroke-width:1;fill:none;vector-effect:non-scaling-stroke}
+.m-ask{stroke:var(--g-ask);fill:none} .m-off{stroke:var(--g-off);fill:none} .m-ink{stroke:var(--g-ink);fill:none}
+.f-ask{fill:var(--g-ask)} .f-off{fill:var(--g-off)} .f-ink{fill:var(--g-ink)} .f-ground{fill:var(--g-ground)}
+.f-none{fill:none;stroke:var(--g-mute);stroke-width:1}
+/* horizontal bars with direct labels (HTML, so Arabic wraps and scales with the text) */
+.g-bars{display:grid;gap:var(--g-3)}
+.g-bars__row{display:grid;grid-template-columns:minmax(8.5em,13em) 1fr;column-gap:var(--g-4);align-items:center;font-size:15px;line-height:1.5;color:var(--g-ink-2)}
+.g-bars__track{position:relative;display:flex;align-items:center;gap:var(--g-3);min-block-size:28px}
+.g-bars__bar{display:block;block-size:26px;border-radius:0 4px 4px 0;inline-size:calc(var(--v,0) * (100% - 3.2em));min-inline-size:2px;background:var(--g-off);transform-origin:right}
+[dir="ltr"] .g-bars__bar{transform-origin:left}
+.g-bars__row.is-ask .g-bars__bar{background:var(--g-ask)}
+.g-bars__row.is-ink .g-bars__bar{background:var(--g-ink)}
+.g-bars__row.is-thin{color:var(--g-ink-3)} .g-bars__row.is-thin .g-bars__bar{opacity:.45}
+.g-bars__val{font-family:var(--g-f-head);font-size:15px;color:var(--g-ink);font-variant-numeric:tabular-nums}
+@media (max-width:520px){ .g-bars__row{grid-template-columns:1fr;row-gap:2px} }
+/* a ledger: plain rows that link out, one hairline each */
+.g-ledger{border-block-start:1px solid var(--g-hair)}
+.g-ledger a{display:grid;grid-template-columns:minmax(7em,11em) 1fr auto;column-gap:var(--g-5);align-items:baseline;padding-block:var(--g-4);border-block-end:1px solid var(--g-hair);
+  transition:background-color var(--g-t-hover-out) var(--g-out)}
+.g-ledger b{font-family:var(--g-f-head);font-weight:600}
+.g-ledger span{color:var(--g-ink-2)}
+.g-ledger em{font-style:normal;font-size:var(--g-fs-small);color:var(--g-ink-3);white-space:nowrap;transition:transform var(--g-t-hover-out) var(--g-out),color var(--g-t-hover-out) var(--g-out)}
+.g-ledger a:active{background:rgba(var(--g-ink-rgb),.05)}
+@media (hover:hover) and (pointer:fine){
+  .g-ledger a:hover{background:rgba(var(--g-ink-rgb),.035);transition-duration:var(--g-t-hover)}
+  .g-ledger a:hover em{color:var(--g-ink);transform:translateX(calc(var(--g-x) * 4px));transition-duration:var(--g-t-hover)}
+}
+@media (max-width:620px){ .g-ledger a{grid-template-columns:1fr;row-gap:2px} .g-ledger em{display:none} }
+/* data table behind a toggle */
+.g-details{margin-block-start:var(--g-4);font-size:var(--g-fs-small)}
+.g-details summary{display:inline-flex;align-items:center;min-block-size:44px;cursor:pointer;color:var(--g-ink-2);text-decoration:underline;text-decoration-color:var(--g-mute);text-underline-offset:4px}
+.g-table{inline-size:100%;border-collapse:collapse;font-size:var(--g-fs-small);line-height:1.6}
+.g-table th,.g-table td{text-align:start;padding:var(--g-2) var(--g-3);border-block-end:1px solid var(--g-hair);vertical-align:top;font-weight:400}
+.g-table th{color:var(--g-ink-3)}
+
+/* ---------- 9. tooltip (one element for the page, filled with textContent) ---------- */
+.g-tip{position:fixed;inset-block-start:0;inset-inline-start:auto;left:0;z-index:60;max-inline-size:min(280px,calc(100vw - 24px));padding:var(--g-2) var(--g-3);background:var(--g-ink);color:var(--g-ground);
+  font-size:var(--g-fs-small);line-height:1.6;pointer-events:none;opacity:0;visibility:hidden;transform:translate3d(var(--tx,0px),var(--ty,0px),0) scale(.97);transform-origin:var(--ox,50%) 100%;
+  transition:opacity 100ms var(--g-out),transform 100ms var(--g-out),visibility 0s linear 100ms}
+.g-tip.is-open{opacity:1;visibility:visible;transform:translate3d(var(--tx,0px),var(--ty,0px),0) scale(1);transition:opacity var(--g-t-tip) var(--g-out),transform var(--g-t-tip) var(--g-out),visibility 0s}
+.g-tip.is-warm{transition-duration:0s}
+.g-tip b{display:block;font-family:var(--g-f-head);font-weight:500}
+
+/* ---------- 10. motion: reveal, draw, bars, lines, pin ---------- */
+/* hidden states exist only when scripts run (.js on <html>); without scripts everything is simply there */
+.js [data-g-in]{opacity:0;transform:translate3d(0,var(--g-y,var(--g-rise)),0)}
+.js [data-g-in].is-in{opacity:1;transform:none;transition:opacity var(--g-t-reveal) var(--g-out) var(--g-d,0ms),transform var(--g-t-reveal) var(--g-out) var(--g-d,0ms)}
+.js [data-g-in="fade"]{transform:none}
+/* draw-on: paths carry pathLength="1" */
+.g-draw{stroke-dasharray:1;stroke-dashoffset:0}
+.js .g-draw:not(.is-drawn){stroke-dashoffset:1}
+/* bars grow from the inline start, labels follow */
+.js [data-g-bars] .g-bars__bar{transform:scaleX(0)}
+.js [data-g-bars] .g-bars__val{opacity:0}
+.js [data-g-bars].is-in .g-bars__bar{transform:none;transition:transform var(--g-t-bar) var(--g-out) var(--g-d,0ms)}
+.js [data-g-bars].is-in .g-bars__val{opacity:1;transition:opacity 240ms var(--g-out) calc(var(--g-d,0ms) + 300ms)}
+/* headline split by line (never by letter): each line is a mask with room for Arabic marks */
+.g-line{display:block;overflow:clip;overflow-clip-margin:0;padding-block:.14em;margin-block:-.14em}
+.g-line > span{display:block}
+.js .g-lines:not(.is-in) .g-line > span{transform:translate3d(0,112%,0)}
+.js .g-lines.is-in .g-line > span{transform:none;transition:transform 760ms var(--g-out) calc(var(--g-i,0) * 90ms)}
+.js [data-g-lines]:not(.g-lines){visibility:hidden}
+/* pinned scene: a tall act with a sticky stage; motion.js hands the act a progress 0..1 */
+.g-pin{position:relative}
+.g-pin.is-pinned{block-size:calc(var(--g-span,2.2) * var(--g-vh))}
+.g-pin.is-pinned > .g-pin__stage{position:sticky;inset-block-start:0;block-size:var(--g-vh);overflow:clip}
+/* one generic scrubbed property set, usable two ways:
+   native:   animation-timeline: view() on the act
+   fallback: a paused animation whose delay is the progress written by motion.js */
+.g-scrub{animation:var(--g-kf) 1s linear both paused;animation-delay:calc(var(--g-p,0) * -1s)}
+/* payoff halo: once */
+@keyframes g-halo{from{opacity:.32;transform:scale(.3)}to{opacity:0;transform:scale(1)}}
+
+/* ---------- 11. footer ---------- */
+.g-footer{padding-block:var(--g-7) var(--g-8);border-block-start:1px solid var(--g-hair);view-transition-name:g-footer}
+.g-footer__legal{font-size:var(--g-fs-small);line-height:1.8;color:var(--g-ink-3);max-inline-size:52em}
+.g-footer__links{display:flex;flex-wrap:wrap;gap:var(--g-1) var(--g-5);margin-block-end:var(--g-5);font-size:15px}
+.g-footer__links a{display:inline-flex;align-items:center;min-block-size:44px;color:var(--g-ink-2);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;transition:text-decoration-color var(--g-t-hover-out) var(--g-out),color var(--g-t-hover-out) var(--g-out)}
+.g-footer__links a:active{color:var(--g-ink)}
+@media (hover:hover) and (pointer:fine){ .g-footer__links a:hover{color:var(--g-ink);text-decoration-color:currentColor} }
+
+/* ---------- 12. cross-document view transitions (both pages must load this file) ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:var(--g-t-page-out) cubic-bezier(.23,1,.32,1) both g-vt-out}
+::view-transition-new(root){animation:var(--g-t-page-in) cubic-bezier(.23,1,.32,1) both g-vt-in}
+@keyframes g-vt-out{to{opacity:0}}
+@keyframes g-vt-in{from{opacity:0;transform:translateY(8px)}}
+::view-transition-group(g-nav),::view-transition-group(g-footer){animation-duration:0s}
+::view-transition-old(g-nav),::view-transition-new(g-nav){animation:none}
+
+/* ---------- 13. reduced motion: gentler, never broken ---------- */
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  .js [data-g-in]{transform:none}
+  .js [data-g-in].is-in{transition:opacity 200ms linear}
+  .js .g-draw:not(.is-drawn){stroke-dashoffset:0}
+  .js [data-g-bars] .g-bars__bar{transform:none}
+  .js [data-g-bars] .g-bars__val{opacity:1}
+  .js .g-lines:not(.is-in) .g-line > span{transform:none}
+  .g-go,.g-btn,.g-go::after,.g-nav__links a::after,.g-ledger em{transition-duration:.01ms}
+  .g-read{display:none}
+  .g-tip,.g-tip.is-open{transition:opacity 100ms linear,visibility 0s;transform:translate3d(var(--tx,0px),var(--ty,0px),0)}
+}
+@media print{ .js [data-g-in]{opacity:1;transform:none} .g-read,.g-tip{display:none} }
+
+/* ---------- 14. the shark network (network.js) ---------- */
+.g-net{position:relative;inline-size:100%;aspect-ratio:16 / 10}                       /* reserved before the layout runs; network.js then sets the exact ratio */
+.g-net > svg{position:absolute;inset:0;inline-size:100%;block-size:100%;-webkit-user-select:none;user-select:none}
+.n-root.is-live{touch-action:pan-y}
+.n-root.is-live.is-zoomed{touch-action:none;cursor:grab}
+.n-root.is-dragging{cursor:grabbing}
+.n-hit{fill:transparent;stroke:none}
+.n-link{stroke:var(--g-ink);stroke-opacity:.1;stroke-width:1;transition:stroke-opacity 200ms var(--g-out)}
+.n-link.is-deal{stroke-opacity:.42;stroke-width:1.25}                                 /* a declared deal is solid ink */
+.n-co__c{fill:var(--g-ask)}
+/* a verified company name shows only when its node is hovered, focused by a selection, or the view is zoomed in */
+.n-co__t{font-family:var(--g-f-text);font-size:12px;fill:var(--g-ink);paint-order:stroke;stroke:var(--g-ground);stroke-width:3px;stroke-linejoin:round;opacity:0;pointer-events:none;transition:opacity 150ms var(--g-out)}
+.n-root.few-on .n-co.is-on .n-co__t,.n-root.show-names .n-co__t,.n-co.is-sel .n-co__t{opacity:1}
+.n-shark__c{fill:var(--g-off);stroke:var(--g-ground);stroke-width:2}
+.n-shark__t{font-family:var(--g-f-head);font-weight:500;font-size:13px;fill:var(--g-ink);paint-order:stroke;stroke:var(--g-ground);stroke-width:4px;stroke-linejoin:round}
+.n-sector__ring{fill:rgba(var(--g-ink-rgb),.035);stroke:var(--g-mute);stroke-width:1;stroke-dasharray:2 4}
+.n-sector__t{font-family:var(--g-f-text);font-size:13px;fill:var(--g-ink-3);paint-order:stroke;stroke:var(--g-ground);stroke-width:4px;stroke-linejoin:round}
+.n-co,.n-shark,.n-sector{transition:opacity 200ms var(--g-out)}
+.is-live .n-shark,.is-live .n-sector{cursor:pointer}
+.is-live .n-co,.is-live .n-shark{touch-action:none}
+.n-root.has-sel .n-co:not(.is-on),.n-root.has-sel .n-shark:not(.is-on){opacity:.16;transition-duration:150ms}
+.n-root.has-sel .n-sector:not(.is-on){opacity:.4;transition-duration:150ms}
+.n-root.has-sel .n-link:not(.is-on){stroke-opacity:.04;transition-duration:150ms}
+.n-root.has-sel .n-link.is-on{stroke-opacity:.5;transition-duration:150ms}
+.n-root.has-sel .n-link.is-on.is-deal{stroke-opacity:.95}
+.n-sector.is-sel .n-sector__ring{stroke:var(--g-ink);stroke-dasharray:none}
+.n-sector.is-sel .n-sector__t,.n-sector.is-on .n-sector__t{fill:var(--g-ink)}
+.n-shark.is-sel .n-shark__c{stroke:var(--g-ink)}
+.n-shark:focus-visible .n-shark__c{stroke:var(--g-ask);stroke-width:3}
+.n-sector:focus-visible .n-sector__ring{stroke:var(--g-ask);stroke-width:2;stroke-dasharray:none}
+/* motion: the entrance (nodes wait out of sight until the network scrolls into view; labels arrive last) and the sector a dragged shark is near */
+.n-root.is-pre .n-links,.n-root.is-pre .n-cos,.n-root.is-pre .n-sharks{opacity:0}
+.n-links,.n-cos,.n-sharks{transition:opacity 320ms var(--g-out)}
+.n-shark__t,.n-sector__t{transition:opacity 380ms var(--g-out)}
+.n-root.is-intro .n-shark__t,.n-root.is-intro .n-sector__t{opacity:0;transition:none}
+.n-lead{stroke:var(--g-ink);stroke-opacity:.6;stroke-width:1;pointer-events:none}
+.n-sector.is-near .n-sector__ring{stroke:var(--g-ink);stroke-opacity:.55}
+@media (max-width:700px){ .n-shark__t{font-size:11.5px} .n-sector__t{font-size:12px} .n-link{stroke-opacity:.07} .n-link.is-deal{stroke-opacity:.3;stroke-width:1} }
+@media (prefers-reduced-motion:reduce){ .n-link,.n-co,.n-shark,.n-sector,.n-links,.n-cos,.n-sharks,.n-shark__t,.n-sector__t{transition:none} }
+
+/* ---------- breathing room for Arabic text (owner's request, 2026-12-11): more space between lines everywhere ---------- */
+html.g .g-h3{line-height:1.6}
+html.g .g-lede,html.g .st-sub,html.g .pg-sub,html.g .pg-hero .g-lede,html.g .g-p{line-height:1.95}
+html.g .g-small,html.g .g-n,html.g .g-chart__cap,html.g .g-key,html.g .st-h3s,html.g .pg-cap,html.g .lb-count,html.g .legend,html.g .g-kicker,html.g .det dl,html.g .tm__n,html.g .nt-kv span,html.g .nt-list li,html.g .g-footer__legal{line-height:1.85}
+html.g .g-tip,html.g #tip{line-height:1.7}
+html.g .g-table,html.g table.cards{line-height:1.7}
+/* ---------- room under every headline (owner's request, 2026-12-11): the line under a title never sits tight on it ---------- */
+html.g .g-h1:not(:last-child){margin-block-end:var(--g-5)}
+html.g .g-h2:not(:last-child){margin-block-end:var(--g-4)}
+html.g .g-h3:not(:last-child){margin-block-end:var(--g-3)}
+html.g :is(.g-h1,.g-h2,.g-h3) + :is(p,.g-p,.g-lede,.st-sub,.pg-sub,.g-small,.st-h3s,.g-key,.legend){margin-block-start:0}
+html.g :is(.g-p,.g-lede,.st-sub,.pg-sub) + :is(.g-p,.g-n,.g-go,.g-key){margin-block-start:var(--g-4)}
+
+
+/* ---------- 12. phone app shell (motion.js injects .g-tabs and .g-sheet on every page) ---------- */
+.g-tabs,.g-sheet,.g-scrim{display:none}
+@media (max-width:760px){
+  html.g body{padding-block-end:calc(var(--g-tab-h) + env(safe-area-inset-bottom,0px))}
+  .g-nav__links{display:none}
+  .g-nav__in{justify-content:center;min-block-size:var(--g-nav-h)}
+  .g-nav__mark{font-size:16px}
+  .g-tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:0;inset-block-end:0;z-index:40;
+    block-size:calc(var(--g-tab-h) + env(safe-area-inset-bottom,0px));padding-block-end:env(safe-area-inset-bottom,0px);
+    background:color-mix(in srgb,var(--g-ground) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
+    border-block-start:1px solid var(--g-hair)}
+  .g-tabs a,.g-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-block-size:44px;
+    font:500 11.5px/1.2 var(--g-f-text);color:var(--g-ink-3);background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent;transition:color 160ms var(--g-out)}
+  .g-tabs svg{inline-size:23px;block-size:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform 200ms var(--g-out)}
+  .g-tabs [aria-current="page"],.g-tabs [aria-expanded="true"]{color:var(--g-ink)}
+  .g-tabs [aria-current="page"] svg{stroke-width:2}
+  .g-tabs a:active svg,.g-tabs button:active svg{transform:scale(.9)}
+  .g-scrim{display:block;position:fixed;inset:0;z-index:45;background:rgba(20,20,20,.28);opacity:0;pointer-events:none;transition:opacity 220ms var(--g-out)}
+  .g-sheet{display:block;position:fixed;inset-inline:0;inset-block-end:0;z-index:50;background:var(--g-ground);border-radius:18px 18px 0 0;
+    padding:10px var(--g-gutter) calc(var(--g-tab-h) + env(safe-area-inset-bottom,0px) + 8px);box-shadow:0 -10px 40px rgba(0,0,0,.12);
+    transform:translateY(102%);transition:transform 320ms cubic-bezier(.2,.8,.2,1);visibility:hidden}
+  .g-sheet::before{content:"";display:block;inline-size:38px;block-size:4px;border-radius:2px;background:var(--g-hair);margin:0 auto 10px}
+  html.g-sheet-open .g-sheet{transform:none;visibility:visible}
+  html.g-sheet-open .g-scrim{opacity:1;pointer-events:auto}
+  .g-sheet a{display:grid;grid-template-columns:40px 1fr;align-items:center;column-gap:12px;min-block-size:60px;border-block-end:1px solid var(--g-hair);color:var(--g-ink)}
+  .g-sheet a:last-child{border:0}
+  .g-sheet a > span:first-child{display:grid;place-items:center;inline-size:40px;block-size:40px;border-radius:12px;background:color-mix(in srgb,var(--g-ink) 6%,transparent)}
+  .g-sheet svg{inline-size:21px;block-size:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .g-sheet b{display:block;font:600 15px/1.4 var(--g-f-head)}
+  .g-sheet small{display:block;font-size:12.5px;line-height:1.5;color:var(--g-ink-3)}
+  .g-sheet a[aria-current="page"] > span:first-child{background:var(--g-ink);color:var(--g-ground)}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){ .g-sheet,.g-scrim{transition:none} }
+
+/* ---------- 13. measured spacing (spacing_audit.py): eyebrow over a title, every heading's gap, small one-liners ---------- */
+html.g .g-kicker + :is(h1,h2,.g-h1,.g-h2){margin-block-start:12px}
+html.g :is(h2,h3,.g-h2,.g-h3) + :is(p,.g-small,.g-p,.g-n){margin-block-start:16px}
+@media (max-width:760px){ html.g :is(h2,h3,.g-h2,.g-h3) + :is(p,.g-small,.g-p,.g-n){margin-block-start:12px} }
+/* the line-reveal wrappers use a negative margin to hide the clip padding; keep it from collapsing into the gap above the title */
+html.g .g-lines{display:flow-root}
+[dir="rtl"] .g-bars__bar,html:not([dir="ltr"]) .g-bars__bar{border-radius:4px 0 0 4px}
