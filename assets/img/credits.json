@@ -1,17 +1,257 @@
 {
-  "sharks": {
-    "robert-herjavec": {"name": "Robert Herjavec", "file": "sharks/robert-herjavec.jpg", "page": "https://commons.wikimedia.org/wiki/File:RobertHerjavec2023.jpg", "author": "Philip Romano", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/", "note": "Robert Herjavec at PaleyFest 2023; resized to 400px wide"},
-    "mohamed-mansour": {"name": "Mohamed Mansour (Mohamed Ismail Mansour)", "file": "sharks/mohamed-mansour.jpg", "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Ismail_Mansour.jpg", "author": "Chester Tea", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/", "note": "Photographed in 2026; resized to 400px wide. The Arabic Wikipedia article on him names his Shark Tank Egypt panel role."}
+ "sharks": {
+  "ahmed-el-sewedy": {
+   "name": "Ahmed El Sewedy",
+   "file": "sharks/ahmed-el-sewedy.jpg",
+   "page": "https://misrconnect.com/en/profiles/969",
+   "source_image": "https://misrconnect.com/storage/profiles/January2025/iii5iJ7B5tkuHSqfJcsu.png",
+   "author": "MisrConnect profile photo (as published on the show's panel page)",
+   "licence": "used with the site owner's responsibility for usage rights",
+   "note": "cropped square around the face, 300px; the profile page title matches the name"
   },
-  "sharks_without_free_photo": ["Ahmed El Sewedy", "Ayman Abbas", "Mohamed Farouk", "Ahmed Tarek", "Abdallah Sallam", "Dina Ghabbour", "Yasseen Mansour", "Hend Sabry", "Hala El-Kasem", "Bishoy Azmy"],
-  "logos": {
-    "robodesk": {"name": "RoboDesk", "file": "logos/robodesk.png", "source": "https://www.robodesk.ai/images/Robodesk-logo.png", "site": "https://www.robodesk.ai/"},
-    "aqar-exit": {"name": "Aqar Exit", "file": "logos/aqar-exit.png", "source": "https://aqarexit.com/brand/logo-white.png", "site": "https://aqarexit.com", "onDark": true},
-    "rawmart": {"name": "Rawmart", "file": "logos/rawmart.png", "source": "https://rawmartapp.com/logo-white.png", "site": "https://rawmartapp.com/", "onDark": true},
-    "hoods": {"name": "Hoods", "file": "logos/hoods.svg", "source": "https://hoods.live/images/logo/main-logo.svg", "site": "https://hoods.live"},
-    "welltra-ai": {"name": "Welltra AI", "file": "logos/welltra.svg", "source": "https://welltra.ai/redesign/first-section/logo-welltra.svg", "site": "https://welltra.ai"},
-    "health-tag": {"name": "Health Tag", "file": "logos/healthtag.png", "source": "https://healthtag.me/assets/images/healthtag-logo.png", "site": "https://healthtag.me"},
-    "simplex": {"name": "Simplex", "file": "logos/simplex.png", "source": "https://simplexarabia.com/assets/images/1705289077logo.png.webp", "site": "https://simplexarabia.com"}
+  "ayman-abbas": {
+   "name": "Ayman Abbas",
+   "file": "sharks/ayman-abbas.jpg",
+   "page": "https://misrconnect.com/en/profiles/749",
+   "source_image": "https://misrconnect.com/storage/profiles/January2025/e8KQ99Ubi2fJuuEfKGMv.png",
+   "author": "MisrConnect profile photo (as published on the show's panel page)",
+   "licence": "used with the site owner's responsibility for usage rights",
+   "note": "cropped square around the face, 300px; the profile page title matches the name"
   },
-  "logos_note": "Logos belong to their owners and are shown only to identify companies that appeared on the show."
+  "mohamed-farouk": {
+   "name": "Mohamed Farouk",
+   "file": "sharks/mohamed-farouk.jpg",
+   "page": "https://misrconnect.com/en/profiles/967",
+   "source_image": "https://misrconnect.com/storage/profiles/January2025/6dOe2mAxCVdC9r8O1M3a.png",
+   "author": "MisrConnect profile photo (as published on the show's panel page)",
+   "licence": "used with the site owner's responsibility for usage rights",
+   "note": "cropped square around the face, 300px; the profile page title matches the name"
+  },
+  "ahmed-tarek": {
+   "name": "Ahmed Tarek (Ahmed Tarek Khalil)",
+   "file": "sharks/ahmed-tarek.jpg",
+   "page": "https://misrconnect.com/en/profiles/1006",
+   "source_image": "https://misrconnect.com/storage/profiles/January2025/3cVZRNulrkrt0GIwh8g0.png",
+   "author": "MisrConnect profile photo (as published on the show's panel page)",
+   "licence": "used with the site owner's responsibility for usage rights",
+   "note": "cropped square around the face, 300px; the profile page title matches the name"
+  },
+  "abdallah-sallam": {
+   "name": "Abdallah Sallam (Abdullah Salam)",
+   "file": "sharks/abdallah-sallam.jpg",
+   "page": "https://misrconnect.com/en/profiles/970",
+   "source_image": "https://misrconnect.com/storage/profiles/January2025/RusRQFQWVl3Et9dXfORw.png",
+   "author": "MisrConnect profile photo (as published on the show's panel page)",
+   "licence": "used with the site owner's responsibility for usage rights",
+   "note": "cropped square around the face, 300px; the profile page title matches the name"
+  },
+  "dina-ghabbour": {
+   "name": "Dina Ghabbour",
+   "file": "sharks/dina-ghabbour.jpg",
+   "page": "https://misrconnect.com/en/profiles/968",
+   "source_image": "https://misrconnect.com/storage/profiles/October2024/ae3YA6QWHLErKsq25exm.png",
+   "author": "MisrConnect profile photo (as published on the show's panel page)",
+   "licence": "used with the site owner's responsibility for usage rights",
+   "note": "cropped square around the face, 300px; the profile page title matches the name"
+  },
+  "yasseen-mansour": {
+   "name": "Yasseen Mansour (Yassin Mansour)",
+   "file": "sharks/yasseen-mansour.jpg",
+   "page": "https://misrconnect.com/en/profiles/1642",
+   "source_image": "https://misrconnect.com/storage/profiles/December2024/d7EP5hDNtOYaszA4EJO4.jpg",
+   "author": "MisrConnect profile photo (as published on the show's panel page)",
+   "licence": "used with the site owner's responsibility for usage rights",
+   "note": "cropped square around the face, 300px; the profile page title matches the name"
+  },
+  "hala-el-kasem": {
+   "name": "Hala El-Kasem (Hala Khaled El Kasem)",
+   "file": "sharks/hala-el-kasem.jpg",
+   "page": "https://misrconnect.com/en/profiles/4018",
+   "source_image": "https://misrconnect.com/storage/profiles/October2025/exUol23MXq64S7372d59.png",
+   "author": "MisrConnect profile photo (as published on the show's panel page)",
+   "licence": "used with the site owner's responsibility for usage rights",
+   "note": "cropped square around the face, 300px; the profile page title matches the name"
+  },
+  "bishoy-azmy": {
+   "name": "Bishoy Azmy",
+   "file": "sharks/bishoy-azmy.jpg",
+   "page": "https://misrconnect.com/en/profiles/4012",
+   "source_image": "https://misrconnect.com/storage/profiles/October2025/4bybeoGW9iYWuJsO8iOy.png",
+   "author": "MisrConnect profile photo (as published on the show's panel page)",
+   "licence": "used with the site owner's responsibility for usage rights",
+   "note": "cropped square around the face, 300px; the profile page title matches the name"
+  },
+  "mohamed-mansour": {
+   "name": "Mohamed Mansour (Mohamed Ismail Mansour)",
+   "file": "sharks/mohamed-mansour.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Ismail_Mansour.jpg",
+   "author": "Chester Tea",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "cropped square, 300px"
+  },
+  "robert-herjavec": {
+   "name": "Robert Herjavec",
+   "file": "sharks/robert-herjavec.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:RobertHerjavec2023.jpg",
+   "author": "Philip Romano",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "PaleyFest 2023; cropped square, 300px"
+  },
+  "hend-sabry": {
+   "name": "Hend Sabry",
+   "file": "sharks/hend-sabry.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Couv-Tunivisions_Juin_2011.jpg",
+   "author": "Nizar Chaari (Tunivisions cover, June 2011, captioned Hend Sabri)",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "face cropped from the magazine cover; the only freely licensed photo found, and older than the others"
+  }
+ },
+ "logos": {
+  "robodesk": {
+   "name": "RoboDesk",
+   "file": "logos/robodesk.png",
+   "source": "https://www.robodesk.ai/images/Robodesk-logo.png",
+   "site": "https://www.robodesk.ai/"
+  },
+  "aqar-exit": {
+   "name": "Aqar Exit",
+   "file": "logos/aqar-exit.png",
+   "source": "https://aqarexit.com/brand/logo-white.png",
+   "site": "https://aqarexit.com",
+   "onDark": true
+  },
+  "rawmart": {
+   "name": "Rawmart",
+   "file": "logos/rawmart.png",
+   "source": "https://rawmartapp.com/logo-white.png",
+   "site": "https://rawmartapp.com/",
+   "onDark": true
+  },
+  "hoods": {
+   "name": "Hoods",
+   "file": "logos/hoods.svg",
+   "source": "https://hoods.live/images/logo/main-logo.svg",
+   "site": "https://hoods.live"
+  },
+  "welltra-ai": {
+   "name": "Welltra AI",
+   "file": "logos/welltra.svg",
+   "source": "https://welltra.ai/redesign/first-section/logo-welltra.svg",
+   "site": "https://welltra.ai"
+  },
+  "simplex": {
+   "name": "Simplex",
+   "file": "logos/simplex.png",
+   "source": "https://simplexarabia.com/assets/images/1705289077logo.png.webp",
+   "site": "https://simplexarabia.com"
+  },
+  "makkook": {
+   "name": "Makkook",
+   "file": "logos/makkook.png",
+   "source": "https://makkook.ai/logo.png",
+   "site": "https://makkook.ai"
+  },
+  "venduo": {
+   "name": "Venduo",
+   "file": "logos/venduo.png",
+   "source": "https://venduo.net/logos/logo_light.png",
+   "site": "https://venduo.net",
+   "onDark": true
+  },
+  "lrnova": {
+   "name": "LRNOVA",
+   "file": "logos/lrnova.png",
+   "source": "https://lrnova.com/wp-content/plugins/lrnova-page-performance/assets/lrnova-logo-nav.webp",
+   "site": "https://lrnova.com"
+  },
+  "raseedi": {
+   "name": "Raseedi",
+   "file": "logos/raseedi.png",
+   "source": "https://www.raseediapp.com/ (site header logo)",
+   "site": "https://www.raseediapp.com"
+  },
+  "cardoo": {
+   "name": "Cardoo",
+   "file": "logos/cardoo.png",
+   "source": "https://cardoo.co/web/image/316951-715a7cac/Logo.png",
+   "site": "https://cardoo.co"
+  },
+  "kak-squad": {
+   "name": "Kak Squad",
+   "file": "logos/kak-squad.png",
+   "source": "https://kaksquad.com/media/brands/logos/kak_squad_en.png",
+   "site": "https://kaksquad.com"
+  },
+  "life-snacks": {
+   "name": "Life Snacks",
+   "file": "logos/life-snacks.png",
+   "source": "https://www.lifesnacks.me/cdn/shop/files/LifeSnacks_Dark_-_small_size.png",
+   "site": "https://www.lifesnacks.me"
+  },
+  "ashry-natural": {
+   "name": "Ashry Natural",
+   "file": "logos/ashry-natural.png",
+   "source": "https://ashrynatural.com/wp-content/uploads/2023/03/logo-1-1-e1772118984127.png",
+   "site": "https://ashrynatural.com"
+  },
+  "whip-up": {
+   "name": "Whip Up",
+   "file": "logos/whip-up.png",
+   "source": "https://whipup.co/wp-content/uploads/2025/02/cropped-colored-without-slogan-01.png",
+   "site": "https://whipup.co"
+  },
+  "eftah-topic": {
+   "name": "Eftah Topic",
+   "file": "logos/eftah-topic.png",
+   "source": "https://eftahtopic.net/cdn/shop/files/logo.webp",
+   "site": "https://eftahtopic.net",
+   "onDark": true
+  },
+  "agri-cash": {
+   "name": "Agri Cash",
+   "file": "logos/agri-cash.png",
+   "source": "https://agricash.app/wp-content/uploads/2025/01/AgriCash-logo.png",
+   "site": "https://agricash.app"
+  },
+  "reblox": {
+   "name": "REBLOX",
+   "file": "logos/reblox.png",
+   "source": "https://reblox.co/wp-content/uploads/2025/05/Reblox-Logo_2025-Version_Green_Main_TM-scaled.png",
+   "site": "https://reblox.co"
+  },
+  "pencilight": {
+   "name": "Pencilight",
+   "file": "logos/pencilight.png",
+   "source": "https://www.pencilight.com/cdn/shop/files/MKT_INT_Pencilight-Logo-Black_V01_1.png",
+   "site": "https://www.pencilight.com"
+  },
+  "carpetivity": {
+   "name": "Carpetivity",
+   "file": "logos/carpetivity.png",
+   "source": "https://www.carpetivity.com/cdn/shop/files/logo_brown_on_trasperent_background.png",
+   "site": "https://www.carpetivity.com"
+  },
+  "weddngo": {
+   "name": "WEDDnGO",
+   "file": "logos/weddngo.svg",
+   "source": "https://www.weddngo.com/assets/images/logo.svg",
+   "site": "https://www.weddngo.com"
+  },
+  "schoolz": {
+   "name": "Schoolz",
+   "file": "logos/schoolz.svg",
+   "source": "https://schoolz.io/logo.svg",
+   "site": "https://schoolz.io"
+  },
+  "health-tag": {
+   "name": "Health Tag",
+   "file": "logos/healthtag.png",
+   "source": "https://healthtag.me/assets/images/healthtag-logo.png",
+   "site": "https://healthtag.me"
+  }
+ },
+ "logos_note": "Logos belong to their owners and are shown only to identify companies that appeared on the show."
 }
