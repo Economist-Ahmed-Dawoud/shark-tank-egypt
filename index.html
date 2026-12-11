@@ -32,91 +32,59 @@
 
 <main id="main">
 
-<!-- 1. hero -->
-<section class="ld-hero" id="top">
+<!-- 1. hero: the dot fin carries the numbers -->
+<section class="ld-hero" id="top" aria-label="المشروع بالأرقام">
   <div class="ld-wrap ld-hero__in">
-    <div class="ld-hero__text">
-      <h1 class="ld-h1" data-in>كل اللي حصل قدام الشاركس، <strong>بالأرقام</strong></h1>
-      <p class="ld-lede" data-in style="--d:120ms">لو طلبت 10 مليون، الشارك هيعرض عليك كام؟</p>
-    </div>
-    <figure class="ld-fig" role="img" id="figure" aria-label="رسم: نقطة لكل فكرة اتعرضت، متجمعة على شكل زعنفة">
+    <h1 class="ld-h1" data-in>كل اللي حصل قدام الشاركس، <strong>بالأرقام</strong></h1>
+    <p class="ld-lede" data-in style="--d:120ms">كل عرض وكل انسحاب وكل صفقة، متحللين واحد واحد.</p>
+    <figure class="ld-fig" role="group" id="figure" aria-label="رسم: نقطة لكل فكرة اتعرضت، متجمعة على شكل زعنفة">
       <canvas id="fin" aria-hidden="true"></canvas>
-      <div class="ld-beat" id="beat" aria-hidden="true">
+      <div class="ld-beat" id="beat">
         <div class="ld-beat__in" id="beatin"><span class="ld-beat__n" id="beatn"></span><span class="ld-beat__l"><i class="ld-key" id="beatkey"></i><span id="beatl"></span></span></div>
-        <div class="ld-pips" id="pips"></div>
       </div>
+      <div class="ld-tabs" id="tabs" role="group" aria-label="اختار رقم"></div>
+      <ul class="ld-still" id="still" aria-label="الأرقام"></ul>
     </figure>
     <a class="ld-btn" href="#questions" data-in style="--d:240ms"><span>ابدأ من الأسئلة</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </div>
 </section>
 
-<!-- 2. the rest of the numbers -->
-<section class="ld-strip" id="inside" aria-label="حجم المشروع">
+<!-- 2. questions -->
+<section class="ld-q-sec" id="questions" aria-labelledby="h-q">
   <div class="ld-wrap">
-    <ul class="ld-nums" id="stats"></ul>
+    <h2 class="ld-h2 ld-h2--dk" id="h-q" data-in>سؤال في دماغك؟</h2>
+    <p class="ld-note ld-note--dk" data-in style="--d:80ms">اختار واحد وافتحه.</p>
+    <ol class="ld-qs">
+      <li data-in style="--d:0ms"><a class="ld-q" href="offer.html"><span class="ld-q__n" aria-hidden="true">01</span><span class="ld-q__text">طلبت 10 مليون… تفتكر هيعرضوا عليك كام؟</span><span class="ld-q__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      <li data-in style="--d:70ms"><a class="ld-q" href="mistakes.html#left"><span class="ld-q__n" aria-hidden="true">02</span><span class="ld-q__text">جالهم عرض بالملايين ومشيوا. مجانين ولا عارفين حاجة إحنا مش عارفينها؟</span><span class="ld-q__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      <li data-in style="--d:140ms"><a class="ld-q" href="mistakes.html#bulb"><span class="ld-q__n" aria-hidden="true">03</span><span class="ld-q__text">الفكرة اللي الكل اتحمس لها… اتكشفت في كام دقيقة؟</span><span class="ld-q__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      <li data-in style="--d:210ms"><a class="ld-q" href="lab.html"><span class="ld-q__n" aria-hidden="true">04</span><span class="ld-q__text">شارك واحد يقول "أنا خارج"… الباقيين بيعملوا إيه؟</span><span class="ld-q__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      <li data-in style="--d:280ms"><a class="ld-q" href="who.html#wants"><span class="ld-q__n" aria-hidden="true">05</span><span class="ld-q__text">الملايين دي رايحة فين فعلًا: مصنع؟ تصدير؟ ولا الشارك نفسه؟</span><span class="ld-q__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+      <li data-in style="--d:350ms"><a class="ld-q" href="ideas/04_offer_decoder.html"><span class="ld-q__n" aria-hidden="true">06</span><span class="ld-q__text">العرض اللي شكله فلوس بس… جواه إيه؟</span><span class="ld-q__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
+    </ol>
   </div>
 </section>
 
-<!-- 3. sharks -->
-<section class="ld-sec" id="sharks" aria-labelledby="h-sharks">
+<!-- 3. company logos by sector -->
+<section class="ld-sec ld-sec--tint" id="logos" aria-labelledby="h-logos" hidden>
   <div class="ld-wrap">
-    <p class="ld-kicker" data-in><span aria-hidden="true"></span>الشاركس</p>
-    <h2 class="ld-h2" id="h-sharks" data-in style="--d:60ms">مين اللي ظهر قدامك؟</h2>
-    <ul class="ld-sharks" id="sharklist"></ul>
+    <p class="ld-kicker" data-in><span aria-hidden="true"></span>شركات ظهرت</p>
+    <h2 class="ld-h2" id="h-logos" data-in style="--d:60ms">أسماء ظهرت في التانك</h2>
+    <div class="ld-wall" id="wall"></div>
+    <p class="ld-note ld-note--wall" data-in>الشعارات ملك أصحابها، ومعروضة بس لتعريف الشركات اللي ظهرت في البرنامج.</p>
   </div>
 </section>
 
-<!-- 4. questions -->
-<section class="ld-sec ld-sec--tint ld-sec--q" id="questions" aria-labelledby="h-q">
-  <div class="ld-wrap">
-    <p class="ld-kicker" data-in><span aria-hidden="true"></span>اسأل الداتا</p>
-    <h2 class="ld-h2" id="h-q" data-in style="--d:60ms">سؤال في دماغك؟</h2>
-    <p class="ld-note ld-note--lead" data-in style="--d:120ms">كل سؤال بيفتحلك صفحة بتجاوب عليه.</p>
-  </div>
-  <div class="ld-qrow" id="qrow" tabindex="-1">
-    <ul class="ld-qs">
-      <li><a class="ld-q" href="offer.html" data-in>
-        <span class="ld-q__tag">هيعرضوا كام؟</span>
-        <span class="ld-q__text">الشارك بيعرض كام لو طلبت 10 مليون؟</span>
-        <span class="ld-q__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
-      <li><a class="ld-q" href="network.html" data-in style="--d:60ms">
-        <span class="ld-q__tag">مين مع مين</span>
-        <span class="ld-q__text">مين أكتر شارك بيدخل شراكة مع شارك تاني؟</span>
-        <span class="ld-q__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
-      <li><a class="ld-q" href="stats.html" data-in style="--d:120ms">
-        <span class="ld-q__tag">بالأرقام</span>
-        <span class="ld-q__text">إيه أكتر سبب بيخلي الشارك ينسحب؟</span>
-        <span class="ld-q__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
-      <li><a class="ld-q" href="ideas/04_offer_decoder.html" data-in style="--d:180ms">
-        <span class="ld-q__tag">مش بس فلوس</span>
-        <span class="ld-q__text">الشارك بيطلب إيه في العرض غير الفلوس؟</span>
-        <span class="ld-q__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
-      <li><a class="ld-q" href="ideas/01_deal_tape.html" data-in style="--d:240ms">
-        <span class="ld-q__tag">المفاوضة لايف</span>
-        <span class="ld-q__text">المفاوضة بتمشي إزاي، خطوة خطوة؟</span>
-        <span class="ld-q__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
-      <li><a class="ld-q" href="mistakes.html" data-in style="--d:300ms">
-        <span class="ld-q__tag">ليه انسحبوا؟</span>
-        <span class="ld-q__text">إيه اللي بيتكرر في الأفكار اللي وقعت، واللي نجحت؟</span>
-        <span class="ld-q__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
-      <li><a class="ld-q" href="lab.html" data-in style="--d:360ms">
-        <span class="ld-q__tag">صح ولا غلط؟</span>
-        <span class="ld-q__text">لو جربنا عشر أفكار غريبة على الداتا، هنلاقي إيه؟</span>
-        <span class="ld-q__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></li>
-    </ul>
-  </div>
-</section>
-
-<!-- 5. how -->
-<section class="ld-sec" id="how" aria-labelledby="h-how">
+<!-- 4. how we did it: the sharks orbit the engine: speech in, a table out -->
+<section class="ld-sec ld-method" id="how" aria-labelledby="h-how" hidden>
   <div class="ld-wrap">
     <p class="ld-kicker" data-in><span aria-hidden="true"></span>اشتغلنا إزاي</p>
-    <h2 class="ld-h2" id="h-how" data-in style="--d:60ms">تلات خطوات بس</h2>
-    <ol class="ld-steps">
-      <li data-in><span class="ld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><p>اتفرجنا على كل حلقة على يوتيوب.</p></li>
-      <li data-in style="--d:120ms"><span class="ld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg></span><p>كتبنا اللي اتقال.</p></li>
-      <li data-in style="--d:240ms"><span class="ld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span><p>راجعنا كل رقم.</p></li>
-    </ol>
+    <h2 class="ld-h2" id="h-how" data-in style="--d:60ms">من كلام كتير، لجدول مرتب</h2>
+    <p class="ld-note ld-note--lead" data-in style="--d:120ms">اتفرجنا على <bdi class="ld-num" data-count="videos">0</bdi> فيديو، وكتبنا اللي اتقال، وراجعنا كل رقم.</p>
+    <figure class="ld-mach" id="mach" role="group" aria-label="رسم متحرك: كلام بيدخل، بيتحلل والشاركس بيلفوا حوالين المحرك، وبيطلع جدول مرتب بالقطاع والطلب والعرض والصفقة">
+      <canvas id="machc" aria-hidden="true"></canvas>
+    </figure>
+    <p class="ld-sum" id="sum" data-in></p>
   </div>
 </section>
 
@@ -126,12 +94,16 @@
   <div class="ld-wrap">
     <p class="g-footer__links"><a href="offer.html">هيعرضوا كام؟</a><a href="stats.html">بالأرقام</a><a href="lab.html">صح ولا غلط؟</a><a href="mistakes.html">ليه انسحبوا؟</a><a href="network.html">مين مع مين</a>
       <a href="who.html">مين بيدخل؟</a><a href="ideas/01_deal_tape.html">المفاوضة لايف</a><a href="ideas/04_offer_decoder.html">مش بس فلوس</a></p>
+    <p class="g-footer__credits"><button type="button" class="ld-credit" id="creditbtn">مصادر الصور</button></p>
     <p class="g-footer__legal">تحليل مستقل، مالوش علاقة بالبرنامج ولا منتجيه. الأرقام بتحكي اللي ظهر في الحلقات بعد المونتاج، مش فرص نجاح، ومش نصيحة استثمار.</p>
   </div>
 </footer>
 
+<dialog class="ld-dlg" id="creditdlg" aria-labelledby="dlgt"><div class="ld-dlg__in"><h2 id="dlgt" class="ld-dlg__t">مصادر الصور</h2><div id="creditbody"></div><form method="dialog"><button class="ld-btn ld-btn--sm">قفل</button></form></div></dialog>
 <script src="./pitches.js"></script>
+<script src="./method.js"></script>
 <script src="assets/landing.js"></script>
 <script src="assets/motion.js"></script>   <!-- the phone tab bar, the same on every page -->
+
 </body>
 </html>

@@ -1,0 +1,17 @@
+{
+  "sharks": {
+    "robert-herjavec": {"name": "Robert Herjavec", "file": "sharks/robert-herjavec.jpg", "page": "https://commons.wikimedia.org/wiki/File:RobertHerjavec2023.jpg", "author": "Philip Romano", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/", "note": "Robert Herjavec at PaleyFest 2023; resized to 400px wide"},
+    "mohamed-mansour": {"name": "Mohamed Mansour (Mohamed Ismail Mansour)", "file": "sharks/mohamed-mansour.jpg", "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Ismail_Mansour.jpg", "author": "Chester Tea", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/", "note": "Photographed in 2026; resized to 400px wide. The Arabic Wikipedia article on him names his Shark Tank Egypt panel role."}
+  },
+  "sharks_without_free_photo": ["Ahmed El Sewedy", "Ayman Abbas", "Mohamed Farouk", "Ahmed Tarek", "Abdallah Sallam", "Dina Ghabbour", "Yasseen Mansour", "Hend Sabry", "Hala El-Kasem", "Bishoy Azmy"],
+  "logos": {
+    "robodesk": {"name": "RoboDesk", "file": "logos/robodesk.png", "source": "https://www.robodesk.ai/images/Robodesk-logo.png", "site": "https://www.robodesk.ai/"},
+    "aqar-exit": {"name": "Aqar Exit", "file": "logos/aqar-exit.png", "source": "https://aqarexit.com/brand/logo-white.png", "site": "https://aqarexit.com", "onDark": true},
+    "rawmart": {"name": "Rawmart", "file": "logos/rawmart.png", "source": "https://rawmartapp.com/logo-white.png", "site": "https://rawmartapp.com/", "onDark": true},
+    "hoods": {"name": "Hoods", "file": "logos/hoods.svg", "source": "https://hoods.live/images/logo/main-logo.svg", "site": "https://hoods.live"},
+    "welltra-ai": {"name": "Welltra AI", "file": "logos/welltra.svg", "source": "https://welltra.ai/redesign/first-section/logo-welltra.svg", "site": "https://welltra.ai"},
+    "health-tag": {"name": "Health Tag", "file": "logos/healthtag.png", "source": "https://healthtag.me/assets/images/healthtag-logo.png", "site": "https://healthtag.me"},
+    "simplex": {"name": "Simplex", "file": "logos/simplex.png", "source": "https://simplexarabia.com/assets/images/1705289077logo.png.webp", "site": "https://simplexarabia.com"}
+  },
+  "logos_note": "Logos belong to their owners and are shown only to identify companies that appeared on the show."
+}
