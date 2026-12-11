@@ -146,7 +146,7 @@ if(cv&&P.length){
   if(D>0) BEATS.push({n:D,l:'صفقة اتقفلت على الهوا',c:'#8e3b1d',s:{rust:1,dim:1,gs:1,ring:0,gat:0}});
   if(O>0) BEATS.push({n:O,l:'عرض اتقدّم من الشاركس',c:'#b4532a',s:{rust:1,dim:1,gs:.58,ring:1,gat:0}});
   if(K>0) BEATS.push({n:K,l:'شارك، كل واحد منهم نقطة كبيرة',c:'#1d1a17',s:{rust:0,dim:0,gs:1,ring:0,gat:1}});
-  var NB=BEATS.length, BEAT=3000, MORPH=1100;
+  var NB=BEATS.length, BEAT=2400, MORPH=900;
   var fg=$('figure'); if(fg) fg.setAttribute('aria-label','رسم: نقطة لكل فكرة اتعرضت، '+nf(N)+' فكرة'+(D?'، منها '+nf(D)+' صفقة':'')+(O?'، و'+nf(O)+' عرض':'')+(K?'، من '+nf(K)+' شارك':''));
   var beatIn=$('beatin'), beatN=$('beatn'), beatL=$('beatl'), beatKey=$('beatkey'), tabsEl=$('tabs'), stillEl=$('still');
   var tabs=[], fills=[];
@@ -156,13 +156,28 @@ if(cv&&P.length){
     var li=doc.createElement('li'); li.innerHTML='<b>'+nf(b.n)+'</b><span>'+b.l+'</span>'; stillEl.appendChild(li);
   });
   var ctx=cv.getContext('2d');
-  var FIN=new Path2D('M7 36 C16 34 27 24 30 6 C31 21 38 31 44 36 Z'), FX=7, FY=6, FW=37, FH=30;
+  var FIN_D='M8 36 C13 28 16 12 13 2 C30 6 43 22 47 36 Z', FIN=new Path2D(FIN_D), LEAD=new Path2D('M13 2 C30 6 43 22 47 36'), TRAIL=new Path2D('M8 36 C13 28 16 12 13 2'), FX=8, FY=2, FW=39, FH=34;
+  var SC=1, OX=0, OY=0, fl0=-1e9;
   var dots=[], sharks=[], rings=[], dpr=1, cw=0, ch=0, cx0=0, cy0=0, bx=0, by=0;
   var unit=null;
   function mk(){
     var probe=doc.createElement('canvas').getContext('2d'), area=0, g=0.25, x, y;
     for(x=FX;x<FX+FW;x+=g) for(y=FY;y<FY+FH;y+=g) if(probe.isPointInPath(FIN,x,y)) area+=g*g;
     var d=Math.sqrt(1.8*area/(Math.PI*N)), rnd=rng(11), pts=[], tries=0;
+    // denser near the edges, so the outline reads
+    (function(){
+      var C1=[[8,36],[13,28],[16,12],[13,2]], C2=[[13,2],[30,6],[43,22],[47,36]], edge=[], prev=null, acc=0;
+      function bz(c,t){var u=1-t; return [u*u*u*c[0][0]+3*u*u*t*c[1][0]+3*u*t*t*c[2][0]+t*t*t*c[3][0], u*u*u*c[0][1]+3*u*u*t*c[1][1]+3*u*t*t*c[2][1]+t*t*t*c[3][1]];}
+      [C1,C2].forEach(function(c){ for(var q=0;q<=60;q++){ var p=bz(c,q/60); if(prev) acc+=Math.hypot(p[0]-prev[0],p[1]-prev[1]); edge.push([p[0],p[1],acc]); prev=p; } });
+      var nEdge=Math.round(N*0.24), k2, tl, e0, vx, vy, vl, ex, ey, ok2, j2;
+      for(var q=0;q<nEdge;q++){
+        tl=acc*(q+0.5)/nEdge; k2=0; while(k2<edge.length-1&&edge[k2][2]<tl) k2++; e0=edge[k2];
+        vx=24-e0[0]; vy=24-e0[1]; vl=Math.hypot(vx,vy)||1; ex=e0[0]+vx/vl*d*0.5; ey=e0[1]+vy/vl*d*0.5;
+        if(!probe.isPointInPath(FIN,ex,ey)) continue;
+        ok2=true; for(j2=0;j2<pts.length;j2++){ if(Math.pow(pts[j2][0]-ex,2)+Math.pow(pts[j2][1]-ey,2)<d*d*0.55){ok2=false;break;} }
+        if(ok2) pts.push([ex,ey]);
+      }
+    })();
     while(pts.length<N&&tries<90000){
       x=FX+rnd()*FW; y=FY+rnd()*FH;
       if(probe.isPointInPath(FIN,x,y)){
@@ -197,7 +212,7 @@ if(cv&&P.length){
     dpr=Math.min(W.devicePixelRatio||1,2); cv.width=Math.round(cw*dpr); cv.height=Math.round(ch*dpr);
     if(!unit) mk();
     var fh=ch*0.84, pad=Math.min(16,cw*0.04), sc=Math.min((cw-2*pad)/FW,(fh-2*pad)/FH);
-    var ox=(cw-FW*sc)/2-FX*sc, oy=(fh-FH*sc)/2-FY*sc+2;
+    var ox=(cw-FW*sc)/2-FX*sc, oy=(fh-FH*sc)/2-FY*sc+2; SC=sc; OX=ox; OY=oy;
     cx0=cw/2; cy0=fh/2; bx=cw/2; by=oy+36*sc;
     var R=Math.max(1.5,Math.min(5.4,unit.d*sc*0.36)), sIdx={}; unit.pick.forEach(function(i,n){sIdx[i]=n;});
     var ys=unit.pts.map(function(p){return p[1];}), ymin=Math.min.apply(0,ys), ymax=Math.max.apply(0,ys);
@@ -217,6 +232,7 @@ if(cv&&P.length){
   var cur={rust:0,dim:0,gs:1,ring:0,gat:0}, from={rust:0,dim:0,gs:1,ring:0,gat:0}, beat=0, beatT=0, morphT=0, clock=0, lastTxt='', swapT=0, shown=-1, started=false;
   function setBeat(i,instant){
     beat=i; beatT=0; morphT=0;
+    if(i===0||i===2) fl0=clock+(clock<1500?1700:600);
     var key; for(key in cur) from[key]=cur[key];
     if(instant){ for(key in cur) cur[key]=BEATS[i].s[key]; morphT=MORPH; }
     tabs.forEach(function(t,j){t.setAttribute('aria-pressed',j===i?'true':'false'); t.classList.toggle('is-done',j<i); fills[j].style.transform=j<i?'scaleX(1)':'scaleX(0)';});
@@ -229,46 +245,77 @@ if(cv&&P.length){
   function draw(still){
     var key,k=ease(morphT/MORPH), i, d, x, y;
     if(!still) for(key in cur) cur[key]=from[key]+(BEATS[beat].s[key]-from[key])*k;
-    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,cw,ch);
-    if(shown===beat&&!still){ var B=BEATS[beat], v=Math.round(B.n*ease((beatT-(beat?220:260))/(beat?1100:1900))); var txt=nf(v); if(txt!==lastTxt){ beatN.textContent=txt; lastTxt=txt; } }
-    // soft wave line beneath the fin
-    var wy=ch*0.915, wa=1-0.85*cur.ring, wph=clock*0.002;
+    // the flash: a solid fin rises out of the dots, shines, and dissolves again
+    var ft=still?0:clock-fl0, fa=0, camk=0;
+    if(still) fa=0.34; else if(ft>=0&&ft<=2600&&cur.gat<0.3){ fa=ft<900?ease(ft/900):ft<1600?1:1-inout((ft-1600)/1000); camk=Math.sin(Math.PI*clamp(ft/2600)); }
+    var cam=1+0.05*camk;
+    ctx.setTransform(dpr*cam,0,0,dpr*cam,(1-cam)*cw/2*dpr,(1-cam)*ch/2*dpr); ctx.clearRect(-cw*0.1,-ch*0.1,cw*1.2,ch*1.2);
+    if(shown===beat&&!still){ var B=BEATS[beat], v=Math.round(B.n*ease((beatT-(beat?200:260))/(beat?850:1700))); var txt=nf(v); if(txt!==lastTxt){ beatN.textContent=txt; lastTxt=txt; } }
+    // the fin cruises left and right along the water; a faint V wake trails behind it
+    var wy=by+ch*0.035, wa=1-0.85*cur.ring, wph=clock*0.003, gw=Math.sin(clock*0.0009), gl=still?0:gw*cw*0.07*(1-0.85*cur.ring), dirW=Math.cos(clock*0.0009)>=0?-1:1;
     if(wa>0.02){
+      var wk, wx0=bx+gl, WL=cw*0.34, tt, wgr, ws;
+      if(!still) for(ws=-1;ws<=1;ws+=2){
+        wgr=ctx.createLinearGradient(wx0,0,wx0+dirW*WL,0); wgr.addColorStop(0,'rgba(23,80,96,.36)'); wgr.addColorStop(1,'rgba(23,80,96,0)');
+        ctx.globalAlpha=wa*Math.min(1,clock/1800); ctx.strokeStyle=wgr; ctx.lineWidth=1.3; ctx.lineCap='round'; ctx.beginPath();
+        for(tt=0;tt<=1;tt+=0.05){ x=wx0+dirW*tt*WL; y=by+ch*0.012+ws*tt*WL*0.085+Math.sin(tt*10-clock*0.006)*1.3*tt; if(tt===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+        ctx.stroke();
+      }
       ctx.lineWidth=1.6; ctx.lineCap='round';
-      for(var w=0;w<2;w++){
-        ctx.globalAlpha=(w?0.16:0.3)*wa*(still?1:Math.min(1,clock/1800)); ctx.strokeStyle=w?'#8e3b1d':'#175060'; ctx.beginPath();
-        for(x=cw*0.08;x<=cw*0.92;x+=6){ y=wy+w*7+Math.sin(x*0.034+wph*(w?-1:1)+w)*3.2+Math.sin(x*0.011+wph*0.6)*2.2; if(x<=cw*0.08+1) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+      var WV=[[1,3.2,0.3,'#175060',0],[-1.6,2.4,0.18,'#8e3b1d',7],[0.7,3.6,0.13,'#175060',14]];
+      for(var w=0;w<3;w++){
+        ctx.globalAlpha=WV[w][2]*wa*(still?1:Math.min(1,clock/1800)); ctx.strokeStyle=WV[w][3]; ctx.beginPath();
+        for(x=cw*0.06;x<=cw*0.94;x+=6){ y=wy+WV[w][4]+Math.sin(x*0.034+wph*WV[w][0]+w)*WV[w][1]+Math.sin(x*0.011+wph*0.6*WV[w][0])*2; if(x<=cw*0.06+1) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
         ctx.stroke();
       }
     }
-    var sway=still?0:Math.sin(clock*0.00095)*0.04, cs=Math.cos(sway), sn=Math.sin(sway), gs=cur.gs, now=clock;
+    var sway=still?0:Math.sin(clock*0.0014)*0.04, cs=Math.cos(sway), sn=Math.sin(sway), gs=cur.gs, now=clock;
     var gat=cur.gat, dim=cur.dim, rust=cur.rust;
     for(i=0;i<dots.length;i++){
       d=dots[i];
       var ek=clamp((now-d.del)/1250), e=ease(ek); if(still) {ek=1;e=1;}
       // pose: scale about the fin's centre, then sway about the fin's base
       var px=cx0+d.rx*gs, py=cy0+d.ry*gs, dxs=px-bx, dys=py-by;
-      var fx=bx+dxs*cs-dys*sn, fy=by+dxs*sn+dys*cs;
+      var fx=bx+dxs*cs-dys*sn+gl, fy=by+dxs*sn+dys*cs;
       x=d.sx+(fx-d.sx)*e; y=d.sy+(fy-d.sy)*e;
-      if(!still){ x+=Math.sin(now*0.0013+d.ph)*1.3*e; y+=Math.cos(now*0.0011+d.ph)*1.3*e; }
+      if(!still){ x+=Math.sin(now*0.002+d.ph)*1.3*e; y+=Math.cos(now*0.0017+d.ph)*1.3*e; }
       var g=clamp(gat*1.5-d.g*0.5), ge=inout(g);
       if(gat>0&&!d.sh){ var s=sharks[d.near]; x+=(s.fx-x)*ge; y+=(s.fy-y)*ge; }
       d.fx=fx; d.fy=fy; d.x=x; d.y=y;
       if(d.sh) continue;
-      var shimmer=still?1:0.86+0.14*Math.sin(now*0.0031+d.ph*2);
+      var shimmer=still?1:0.86+0.14*Math.sin(now*0.0046+d.ph*2);
       var a=d.al*Math.min(1,ek*3)*(0.35+0.65*e)*shimmer;
       if(!d.deal) a*=1-0.78*dim; else a*=1-0.12*cur.ring;
-      a*=1-ge*0.97;
+      a*=1-ge*0.97; a*=1+0.25*fa;
       if(a<0.01) continue;
       ctx.globalAlpha=a; ctx.fillStyle=mix(TEAL,RUST,d.deal?rust:0);
       ctx.beginPath(); ctx.arc(x,y,d.r*(1-0.55*ge),0,6.283); ctx.fill();
     }
+    if(fa>0.01&&gat<0.3){
+      ctx.save();
+      ctx.translate(gl,0); ctx.translate(bx,by); ctx.rotate(sway); ctx.translate(-bx,-by);
+      ctx.translate(cx0,cy0); ctx.scale(gs,gs); ctx.translate(-cx0,-cy0);
+      ctx.translate(OX,OY); ctx.scale(SC,SC);
+      var fgr=ctx.createLinearGradient(13,2,32,36); fgr.addColorStop(0,'#2d8296'); fgr.addColorStop(0.3,'#175060'); fgr.addColorStop(1,'#07222b');
+      ctx.globalAlpha=fa*0.95; ctx.fillStyle=fgr; ctx.fill(FIN);
+      ctx.save(); ctx.clip(FIN);
+      var su=still?0.5:clamp((clock-fl0-250)/1500), sg;
+      if(su>0&&su<1){ ctx.translate(6+su*44,20); ctx.rotate(0.5); sg=ctx.createLinearGradient(-8,0,8,0); sg.addColorStop(0,'rgba(255,255,255,0)'); sg.addColorStop(0.5,'rgba(255,255,255,.42)'); sg.addColorStop(1,'rgba(255,255,255,0)'); ctx.globalAlpha=fa*Math.sin(Math.PI*su); ctx.fillStyle=sg; ctx.fillRect(-8,-45,16,90); }
+      ctx.restore();
+      var rg2=ctx.createLinearGradient(13,2,47,36); rg2.addColorStop(0,'rgba(205,243,252,.98)'); rg2.addColorStop(0.7,'rgba(205,243,252,.35)'); rg2.addColorStop(1,'rgba(205,243,252,.05)');
+      ctx.globalAlpha=fa; ctx.strokeStyle=rg2; ctx.lineWidth=0.55; ctx.lineCap='round'; ctx.stroke(LEAD);
+      ctx.globalAlpha=fa*0.35; ctx.strokeStyle='rgba(205,243,252,.7)'; ctx.lineWidth=0.3; ctx.stroke(TRAIL);
+      ctx.restore();
+    }
+    // ripple rings where the fin meets the water
+    var rpa=Math.max(fa*0.4,0.1)*(1-cur.ring)*(1-cur.gat);
+    if(rpa>0.02){ for(var rq=0;rq<3;rq++){ var ru=still?(rq+0.5)/3:((clock*0.0005+rq/3)%1), rrx=SC*gs*(10+30*ru); ctx.globalAlpha=rpa*(1-ru); ctx.strokeStyle='#175060'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.ellipse(bx+gl+SC*gs*5,by+2,rrx,rrx*0.12,0,0,6.283); ctx.stroke(); } }
     // offers: a second ring of tiny dots, one per offer, flying out of the deal dots
     if(cur.ring>0.01){
       ctx.fillStyle='#8e3b1d';
       for(i=0;i<rings.length;i++){
         var rg=rings[i], rk=ease(clamp(cur.ring*1.6-rg.st*0.6)); if(rk<=0) continue;
-        var ang=rg.a0+(still?0:clock*0.00014*rg.dir), tx=cx0+Math.cos(ang)*rg.rx*rg.f, ty=cy0+Math.sin(ang)*rg.ry*rg.f;
+        var ang=rg.a0+(still?0:clock*0.0002*rg.dir), tx=cx0+Math.cos(ang)*rg.rx*rg.f, ty=cy0+Math.sin(ang)*rg.ry*rg.f;
         var sx=rg.src.x, sy=rg.src.y;
         ctx.globalAlpha=rg.al*rk*Math.min(1,cur.ring*2);
         ctx.beginPath(); ctx.arc(sx+(tx-sx)*rk,sy+(ty-sy)*rk,1.7,0,6.283); ctx.fill();
