@@ -232,7 +232,7 @@ if(cv&&P.length){
   var cur={rust:0,dim:0,gs:1,ring:0,gat:0}, from={rust:0,dim:0,gs:1,ring:0,gat:0}, beat=0, beatT=0, morphT=0, clock=0, lastTxt='', swapT=0, shown=-1, started=false;
   function setBeat(i,instant){
     beat=i; beatT=0; morphT=0;
-    if(i!==3) fl0=clock+(clock<1500?1200:600);   // the fin flashes on every beat but the sharks', first one about a second after load
+    if(i===0) fl0=clock+(clock<1500?700:250);   // the fin flashes once, quickly, at the start of each cycle
     var key; for(key in cur) from[key]=cur[key];
     if(instant){ for(key in cur) cur[key]=BEATS[i].s[key]; morphT=MORPH; }
     tabs.forEach(function(t,j){t.setAttribute('aria-pressed',j===i?'true':'false'); t.classList.toggle('is-done',j<i); fills[j].style.transform=j<i?'scaleX(1)':'scaleX(0)';});
@@ -247,7 +247,7 @@ if(cv&&P.length){
     if(!still) for(key in cur) cur[key]=from[key]+(BEATS[beat].s[key]-from[key])*k;
     // the flash: a solid fin rises out of the dots, shines, and dissolves again
     var ft=still?0:clock-fl0, fa=0, camk=0;
-    if(still) fa=0.34; else if(ft>=0&&ft<=2600&&cur.gat<0.3){ fa=ft<900?ease(ft/900):ft<1600?1:1-inout((ft-1600)/1000); camk=Math.sin(Math.PI*clamp(ft/2600)); }
+    if(still) fa=0.34; else if(ft>=0&&ft<=1200&&cur.gat<0.3){ fa=ft<300?ease(ft/300):ft<650?1:1-inout((ft-650)/550); camk=Math.sin(Math.PI*clamp(ft/1200)); }
     var cam=1+0.05*camk;
     ctx.setTransform(dpr*cam,0,0,dpr*cam,(1-cam)*cw/2*dpr,(1-cam)*ch/2*dpr); ctx.clearRect(-cw*0.1,-ch*0.1,cw*1.2,ch*1.2);
     if(shown===beat&&!still){ var B=BEATS[beat], v=Math.round(B.n*ease((beatT-(beat?200:260))/(beat?850:1700))); var txt=nf(v); if(txt!==lastTxt){ beatN.textContent=txt; lastTxt=txt; } }
