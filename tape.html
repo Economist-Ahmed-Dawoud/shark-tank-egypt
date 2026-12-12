@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="g">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المفاوضة لايف · الطلب والعرض</title>
+<meta name="description" content="اتفرج على مفاوضات شارك تانك مصر خطوة بخطوة: الطلب، العروض، الانسحابات، والصفقة النهائية مع رابط اللحظة على يوتيوب.">
+<meta name="theme-color" content="#091f28">
+<script>(function(h){h.classList.add('js');setTimeout(function(){if(!window.G||!window.G.loaded)h.classList.remove('js');},3000);})(document.documentElement);</script>
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/alexandria/Alexandria-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/readexpro/ReadexPro-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/system.css?v=20261212v12">
+<style>
+.tp-controls-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-block-start:24px}
+
+/* Open Borderless Stage Header */
+.tp-head-card{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;
+  padding-block-end:24px;border-block-end:1px solid var(--g-hair);
+  margin-block-end:26px;
+}
+.tp-id{min-inline-size:0;flex:1 1 240px}
+.tp-id__badges{display:flex;flex-wrap:wrap;gap:10px;margin-block-end:6px;font-family:var(--g-f-head);font-size:12.5px;font-weight:600;color:var(--g-ink-3)}
+.tp-badge.is-yes{color:var(--g-ask)}
+.tp-badge.is-no{color:var(--g-off)}
+.tp-kpis{display:flex;flex-wrap:wrap;gap:16px 32px}
+.tp-kpi small{display:block;font-size:12px;color:var(--g-ink-3)}
+.tp-kpi b{font-family:var(--g-f-head);font-size:22px;font-weight:300;color:var(--g-ink);white-space:nowrap}
+.tp-kpi b.ask{color:var(--g-ask);font-weight:600} .tp-kpi b.off{color:var(--g-off);font-weight:600}
+
+/* Borderless Timeline Stage */
+.tp-stage{padding:0}
+.tp-scroll{overflow:hidden}
+.tp-svgbox{position:relative;inline-size:100%;aspect-ratio:1000 / 370}
+@media (max-width:760px){ .tp-svgbox{aspect-ratio:1000 / 480} }
+.tp-svgbox svg{position:absolute;inset:0;inline-size:100%;block-size:100%}
+.tp-svgbox text{font-family:var(--g-f-text);paint-order:stroke;stroke:var(--g-ground);stroke-width:4px;stroke-linejoin:round}
+.tp-mk{cursor:pointer;transition:opacity 240ms var(--g-out), transform 240ms var(--g-out)}
+.tp-mk.is-future{opacity:.14}
+.tp-mk.is-sel .mk-ring{stroke:var(--g-ink);stroke-width:3}
+
+.tp-controls{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;
+  margin-block-start:18px;padding-block-start:18px;border-block-start:1px solid var(--g-hair);
+}
+.tp-scrub{inline-size:100%;direction:ltr;accent-color:var(--g-night);height:36px;cursor:pointer}
+.tp-step-count{font-family:var(--g-f-head);font-size:13px;font-weight:600;color:var(--g-ink-3);white-space:nowrap;direction:ltr}
+
+/* Borderless Detail & Move Log */
+.tp-two{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;margin-block-start:36px;padding-block-start:28px;border-block-start:1px solid var(--g-hair);align-items:start}
+@media (min-width:860px){ .tp-two{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px} .tp-det{position:sticky;inset-block-start:calc(var(--g-nav-h) + 28px)} }
+.tp-det dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;margin-block:16px 20px;font-size:14.5px}
+.tp-det dt{color:var(--g-ink-3)} .tp-det dd{font-weight:500;color:var(--g-ink)}
+.tp-yt{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:var(--g-r-pill);background:linear-gradient(135deg, #b44720, #8a3214);color:#fff;font-family:var(--g-f-head);font-size:13.5px;font-weight:600;transition:transform 150ms, filter 180ms}
+.tp-yt:visited{color:#fff}
+.tp-yt:hover{filter:brightness(1.06);transform:translateY(-1px)}
+
+.tp-log-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-block-end:14px}
+.tp-log-head label{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--g-ink-2);cursor:pointer}
+.tp-log{display:grid;gap:2px;max-block-size:320px;overflow-y:auto;padding-inline-end:4px}
+@media (max-width:760px){ .tp-log{max-block-size:none;overflow:visible;padding-inline-end:0} }
+.tp-mv{
+  display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:12px;text-align:start;
+  padding:11px 12px;border-radius:12px;border-block-end:1px solid var(--g-hair-2);
+  font-size:14px;line-height:1.55;transition:background-color 160ms;
+}
+.tp-mv:hover{background:rgba(21,19,17,.04)}
+.tp-mv.is-on{background:var(--g-ground-2);font-weight:600}
+.tp-mv em{font-style:normal;font-family:var(--g-f-head);font-size:12.5px;color:var(--g-ink-3);direction:ltr;text-align:center}
+.tp-mv .c-ASK{color:var(--g-ask);font-weight:700}
+.tp-mv .c-OFFER{color:var(--g-off);font-weight:700}
+.tp-mv .c-OUT{color:var(--g-off);font-weight:600}
+.tp-mv .c-DEAL{color:var(--g-ask);font-weight:700}
+.tp-mv .c-Q{color:var(--g-ink-3)}
+
+/* Picker Modal */
+.pk-dlg{inline-size:min(620px,calc(100vw - 24px));max-block-size:84svh;border:0;border-radius:22px;padding:0;background:var(--g-ground);color:var(--g-ink);box-shadow:var(--g-shadow-lg);overflow:hidden}
+.pk-dlg[open]{display:flex;flex-direction:column}
+.pk-dlg::backdrop{background:rgba(7,25,33,.64);backdrop-filter:blur(6px)}
+.pk-h{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-block-end:1px solid var(--g-hair)}
+.pk-tools{display:flex;flex-wrap:wrap;gap:8px;padding:14px 22px;border-block-end:1px solid var(--g-hair-2)}
+.pk-search{flex:1 1 200px;min-block-size:42px;padding:0 16px;border-radius:var(--g-r-pill);border:0;background:var(--g-ground-2);font:inherit;font-size:14px}
+.pk-list{flex:1 1 auto;overflow-y:auto;padding:8px 22px 22px;display:grid;gap:2px}
+.pk-item{
+  text-align:start;padding:13px 10px;border-block-end:1px solid var(--g-hair-2);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;transition:background-color 160ms;border-radius:10px;
+}
+.pk-item:hover{background:rgba(21,19,17,.045)}
+.pk-item b{display:block;font-family:var(--g-f-head);font-size:15px;color:var(--g-ink)}
+.pk-item small{display:block;font-size:12.5px;color:var(--g-ink-3)}
+</style>
+</head>
+<body>
+<a class="g-skip" href="#main">روح للمحتوى</a>
+<header class="g-nav"></header>
+
+<main id="main" class="g-main">
+
+<!-- HERO + QUICK CURATED STORY PRESETS -->
+<section class="g-page-hero g-page-hero--night">
+  <div class="g-wrap">
+    <p class="g-kicker g-kicker--light" data-g-in>من قلب الاستوديو · <bdi id="tapeCount">0</bdi> مفاوضة</p>
+    <h1 class="g-h1" data-g-in style="--g-d:60ms">عيش المفاوضة ثانية بثانية… شوف الصفقة اتقلبت إزاي</h1>
+    <p class="g-lede" data-g-in style="--g-d:120ms">التقييم بيتغيّر في ثواني مع كل عرض وانسحاب — شغّل الشريط وشوف اللحظة الفارقة، وافتح الدقيقة الحقيقية على يوتيوب.</p>
+
+    <div class="tp-controls-top" data-g-in style="--g-d:150ms">
+      <div class="g-select-row">
+        <span class="g-select-wrap">
+          <select class="g-select" id="presetSelect" aria-label="اختر نوع المفاوضة">
+            <option value="haggle" selected>أشد الفصالات</option>
+            <option value="comeback">قومة بعد وقعة</option>
+            <option value="joint">تحالفات تقيلة</option>
+            <option value="walkaway">رفضوا الملايين</option>
+          </select>
+        </span>
+      </div>
+      <button type="button" class="g-btn" id="nextPreset" style="background:rgba(252,246,239,.1);color:var(--g-night-ink);min-block-size:44px;padding:0 18px;font-size:13.5px">مفاوضة تانية</button>
+      <button type="button" class="g-btn g-btn--sand" id="openPicker" style="min-block-size:44px;padding:0 20px;font-size:13.5px">كل المفاوضات</button>
+    </div>
+  </div>
+</section>
+
+<!-- REPLAY STAGE -->
+<section class="g-sec">
+  <div class="g-wrap">
+    <div class="tp-head-card" id="headCard"></div>
+
+    <div class="tp-stage">
+      <div class="g-key" style="margin-block-end:12px">
+        <span><i class="k-ask k-line"></i>التقييم المطلوب</span>
+        <span><i class="k-off k-dot"></i>عرض شارك</span>
+        <span><i class="k-ink k-line"></i>أحدث عرض على الترابيزة</span>
+        <span><i class="k-none k-dot"></i>انسحاب (✕)</span>
+      </div>
+      <div class="tp-scroll">
+        <div class="tp-svgbox" id="svgBox"></div>
+      </div>
+      <div class="tp-controls">
+        <button type="button" class="g-btn g-btn--primary" id="playBtn" style="min-block-size:42px;padding:0 20px;font-size:13.5px">تشغيل ▶</button>
+        <input type="range" class="tp-scrub" id="scrub" min="0" max="0" step="1" value="0" aria-label="التنقل بين حركات المفاوضة">
+        <span class="tp-step-count" id="stepCount">0 / 0</span>
+      </div>
+    </div>
+
+    <div class="tp-two">
+      <section class="g-card tp-det" id="detBox" aria-live="polite"></section>
+      <section class="g-card">
+        <div class="tp-log-head">
+          <h2 class="g-h3">سجلّ الحركات بالترتيب</h2>
+          <label><input type="checkbox" id="showAll"> أظهر الأسئلة والاعتراضات كمان</label>
+        </div>
+        <div class="tp-log" id="logBox"></div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- PICKER MODAL -->
+<dialog class="pk-dlg" id="pkDlg" aria-labelledby="pkTitle">
+  <div class="pk-h">
+    <h2 class="g-h3" id="pkTitle">اختار مفاوضة (<bdi id="pkCount">0</bdi>)</h2>
+    <button type="button" class="g-btn" id="pkClose" style="min-block-size:38px;padding:0 14px">إغلاق</button>
+  </div>
+  <div class="pk-tools">
+    <input type="search" class="pk-search" id="pkSearch" placeholder="ابحث باسم الشركة أو المجال (مثلاً: أكل، أزياء، RoboDesk)...">
+    <div class="g-seg" id="pkFilter">
+      <button type="button" data-f="all" aria-pressed="true">الكل</button>
+      <button type="button" data-f="yes" aria-pressed="false">صفقة</button>
+      <button type="button" data-f="no" aria-pressed="false">بدون صفقة</button>
+    </div>
+  </div>
+  <div class="pk-list" id="pkList"></div>
+</dialog>
+
+</main>
+
+<footer class="g-footer"></footer>
+
+<script src="pitches.js?v=20261212v4"></script>
+<script src="assets/motion.js?v=20261212v4"></script>
+<script>
+(function(){
+'use strict';
+var G = window.G, doc = document;
+function $(id){ return doc.getElementById(id); }
+
+var BK = G.AR.bucket, SN = G.AR.shark, ST = G.AR.stage;
+var TAG = {joint:'عرض مشترك', loan:'قرض', royalty:'رويالتي', ratchet:'حصة بتقل بالأهداف', staged:'دفعات', in_kind:'خدمات', profit_share:'نسبة من المكسب', control_50:'50% أو أكتر'};
+var CAT = {'Valuation':'التقييم عالي','Did not understand':'مش فاهم البيزنس','Not my field':'مش مجالي','Competition / copyable':'منافسة أو سهل يتقلّد','Market / scale':'السوق صغير','Founder / team':'المؤسس أو الفريق','Business model':'نموذج العمل','Other':'سبب تاني'};
+var TOP = {'valuation':'التقييم','product':'المنتج','unit economics':'تكلفة القطعة','go-to-market':'الوصول للعميل','scalability':'التوسع','traction':'المبيعات','defensibility/IP':'صعوبة التقليد','team':'الفريق','cash use':'استخدام الفلوس','competition':'المنافسة','margins':'هامش الربح','pricing':'التسعير','market size':'حجم السوق','regulation':'التراخيص'};
+
+function clock(t){ if(t == null) return '—'; t = Math.max(0, Math.round(t)); var m = Math.floor(t/60), s = t % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+function yt(p, t){ return 'https://www.youtube.com/watch?v=' + encodeURIComponent(p.video) + '&t=' + Math.max(0, Math.round(t || 0)) + 's'; }
+function sea(s){ return /^S\d+$/.test(s || '') ? 'موسم ' + s.slice(1) : (/^special$/i.test(s || '') ? 'حلقة خاصة' : ''); }
+
+/* ---------- Build Clean Negotiations List ---------- */
+var RAW = (window.PITCHES || []).filter(function(r){ return r && r.rep === true; });
+var PITCHES = RAW.map(function(r, idx){
+  var a = r.ask || {}, egp = (a.currency || 'EGP') === 'EGP';
+  var askV = (egp && a.amount > 0 && a.equity > 0) ? a.amount/a.equity*100 : (egp && a.valuation > 0 ? a.valuation : null);
+  var oc = r.cluster_outcome || r.outcome || 'unclear';
+  var moves = [];
+
+  if(a.amount || askV){
+    moves.push({kind:'ASK', t:a.t != null ? a.t : 0, amount:a.amount, eq:a.equity, val:askV, label:'المؤسس طلب ' + (a.amount ? G.money(a.amount) + ' قصاد \u2066' + (a.equity || '؟') + '%\u2069' : 'تقييم ' + G.money(askV))});
+  }
+  (r.offers || []).forEach(function(o){
+    var ov = (egp && o.amount > 0 && o.equity > 0) ? o.amount/o.equity*100 : null;
+    var who = (o.sharks || []).map(function(s){ return SN[s] || s; }).join(' + ') || 'شارك';
+    var tgs = (o.tags || []).map(function(k){ return TAG[k] || k; });
+    moves.push({kind:'OFFER', t:o.t, who:who, amount:o.amount, eq:o.equity, val:ov, tags:tgs, joint:(o.sharks||[]).length >= 2 || o.n_sharks >= 2,
+      label:who + ' عرض ' + (o.amount ? G.money(o.amount) : '—') + (o.equity ? ' قصاد \u2066' + o.equity + '%\u2069' : '')});
+  });
+  (r.outs || []).forEach(function(u){
+    var who = u.shark ? (SN[u.shark] || u.shark) : 'شارك';
+    var why = (u.cats || []).map(function(c){ return CAT[c] || c; }).join(' · ') || 'بدون سبب محدد';
+    moves.push({kind:'OUT', t:u.t, who:who, why:why, label:who + ' انسحب (' + why + ')'});
+  });
+  (r.turns || []).forEach(function(tn){
+    if(tn.type !== 'question' && tn.type !== 'challenge') return;
+    moves.push({kind:'Q', sub:tn.type, t:tn.t, topic:TOP[tn.topic] || tn.topic || 'موضوع عام',
+      label:(tn.type === 'challenge' ? 'اعتراض حول: ' : 'سؤال عن: ') + (TOP[tn.topic] || tn.topic || 'البيزنس')});
+  });
+  if(oc === 'yes' && r.final && (r.final.amount || r.final.equity)){
+    var fv = (egp && r.final.amount > 0 && r.final.equity > 0) ? r.final.amount/r.final.equity*100 : null;
+    var lastT = moves.reduce(function(m, x){ return Math.max(m, x.t || 0); }, 0);
+    moves.push({kind:'DEAL', t:lastT + 25, amount:r.final.amount, eq:r.final.equity, val:fv,
+      label:'صفقة اتقفلت: ' + (r.final.amount ? G.money(r.final.amount) : '') + (r.final.equity ? ' قصاد \u2066' + r.final.equity + '%\u2069' : '')});
+  }
+
+  moves.sort(function(x, y){ return (x.t == null ? 99999 : x.t) - (y.t == null ? 99999 : y.t); });
+  var core = moves.filter(function(m){ return m.kind !== 'Q'; });
+  var offers = moves.filter(function(m){ return m.kind === 'OFFER'; });
+  var outs = moves.filter(function(m){ return m.kind === 'OUT'; });
+  var firstOut = outs.length ? outs[0].t : 1e9, firstOff = offers.length ? offers[0].t : 1e9;
+
+  return {
+    id: idx, video: r.video,
+    title: (r.name && typeof r.name === 'string') ? r.name : ((BK[r.bucket] || 'شركة') + (sea(r.season) ? ' · ' + sea(r.season) : '')),
+    hasName: !!(r.name && typeof r.name === 'string'),
+    sector: BK[r.bucket] || 'مجالات أخرى',
+    season: sea(r.season),
+    stage: ST[r.stage] || '',
+    outcome: oc, ask: a, askV: askV,
+    moves: moves, core: core, offers: offers, outs: outs,
+    isComeback: firstOut < firstOff && offers.length >= 1 && oc === 'yes',
+    isJoint: offers.some(function(o){ return o.joint; }),
+    isWalkaway: offers.length >= 1 && oc === 'no'
+  };
+}).filter(function(p){ return p.offers.length >= 1 && p.askV > 0; });
+
+$('tapeCount').textContent = G.fmt(PITCHES.length);
+
+/* ---------- Curated Presets ---------- */
+var PRESETS = {
+  haggle: PITCHES.filter(function(p){ return p.offers.length >= 4; }).sort(function(a, b){ return b.offers.length - a.offers.length; }),
+  comeback: PITCHES.filter(function(p){ return p.isComeback; }).sort(function(a, b){ return b.offers.length - a.offers.length; }),
+  joint: PITCHES.filter(function(p){ return p.isJoint && p.outcome === 'yes'; }).sort(function(a, b){ return b.offers.length - a.offers.length; }),
+  walkaway: PITCHES.filter(function(p){ return p.isWalkaway; }).sort(function(a, b){ return b.offers.length - a.offers.length; })
+};
+var presetIdx = {haggle:0, comeback:0, joint:0, walkaway:0};
+
+/* ---------- Active Pitch Playback State ---------- */
+var curP = null, stepIdx = 0, playTimer = 0, showQs = false;
+
+function visMoves(){
+  if(!curP) return [];
+  return showQs ? curP.moves : curP.core;
+}
+
+function stopPlay(){
+  clearInterval(playTimer); playTimer = 0;
+  $('playBtn').textContent = 'تشغيل ▶';
+}
+
+function renderStage(){
+  if(!curP) return;
+  var p = curP, list = visMoves();
+  if(stepIdx >= list.length) stepIdx = list.length - 1;
+  if(stepIdx < 0) stepIdx = 0;
+
+  /* Head Card */
+  var ocBadge = p.outcome === 'yes' ? '<span class="tp-badge is-yes">✓ صفقة اتقفلت</span>' : (p.outcome === 'no' ? '<span class="tp-badge is-no">✕ خرج من غير صفقة</span>' : '<span class="tp-badge">نهاية غير مذاعة</span>');
+  var firstVal = (p.offers.filter(function(o){ return o.val; })[0] || {}).val;
+  var lastVal = (p.offers.filter(function(o){ return o.val; }).slice(-1)[0] || {}).val;
+
+  $('headCard').innerHTML =
+    '<div class="tp-id">' +
+      '<div class="tp-id__badges">' + ocBadge + '<span class="tp-badge">' + G.esc(p.sector) + '</span>' + (p.season ? '<span class="tp-badge">' + G.esc(p.season) + '</span>' : '') + '</div>' +
+      '<h2 class="g-h2">' + G.esc(p.title) + '</h2>' +
+    '</div>' +
+    '<div class="tp-kpis">' +
+      '<div class="tp-kpi"><small>الطلب</small><b class="ask">' + (p.ask.amount ? G.money(p.ask.amount) + ' قصاد \u2066' + p.ask.equity + '%\u2069' : G.money(p.askV)) + '</b></div>' +
+      '<div class="tp-kpi"><small>التقييم</small><b class="ask">' + G.money(p.askV) + '</b></div>' +
+      '<div class="tp-kpi"><small>أول عرض</small><b class="off">' + (firstVal ? G.money(firstVal) : '—') + '</b></div>' +
+      '<div class="tp-kpi"><small>العروض</small><b>\u2066' + p.offers.length + '\u2069</b></div>' +
+    '</div>';
+
+  /* Scrubber */
+  var sc = $('scrub'); sc.max = Math.max(0, list.length - 1); sc.value = stepIdx;
+  $('stepCount').textContent = (stepIdx + 1) + ' / ' + list.length;
+
+  /* SVG Timeline */
+  drawSVG(p, list, stepIdx);
+
+  /* Selected Move Detail */
+  var mv = list[stepIdx];
+  var tagsH = mv && mv.tags && mv.tags.length ? '<dt>الشروط</dt><dd>' + mv.tags.map(G.esc).join(' · ') + '</dd>' : '';
+  $('detBox').innerHTML =
+    '<p class="g-kicker">الحركة رقم ' + (stepIdx + 1) + '</p>' +
+    '<h3 class="g-h3" style="margin-block:8px 4px">' + G.esc(mv ? mv.label : '') + '</h3>' +
+    '<dl>' +
+      '<dt>التوقيت في الفيديو</dt><dd><bdi>' + clock(mv ? mv.t : 0) + '</bdi></dd>' +
+      (mv && mv.who ? '<dt>الشارك</dt><dd>' + G.esc(mv.who) + '</dd>' : '') +
+      (mv && mv.val ? '<dt>التقييم الضمني</dt><dd>' + G.money(mv.val) + ' جنيه (\u2066' + Math.round(mv.val/p.askV*100) + '%\u2069 من الطلب)</dd>' : '') +
+      (mv && mv.why ? '<dt>السبب</dt><dd>' + G.esc(mv.why) + '</dd>' : '') +
+      tagsH +
+    '</dl>' +
+    '<a class="tp-yt" href="' + yt(p, mv ? mv.t : 0) + '" target="_blank" rel="noopener">شوف اللحظة دي على يوتيوب ↗</a>';
+
+  /* Log */
+  $('logBox').innerHTML = list.map(function(m, i){
+    return '<button type="button" class="tp-mv' + (i === stepIdx ? ' is-on' : '') + '" data-mi="' + i + '">' +
+      '<em>' + clock(m.t) + '</em><span class="c-' + m.kind + '">' + G.esc(m.label) + '</span></button>';
+  }).join('');
+}
+
+function drawSVG(p, list, cur){
+  var isMob = window.innerWidth < 760;
+  var W = 960, H = isMob ? 450 : 350, ml = 104, mr = 46, mt = 36, mb = 48;
+  var vals = [p.askV].concat(list.map(function(m){ return m.val; }).filter(Boolean));
+  var maxV = Math.max.apply(null, vals) * 1.18;
+  var times = list.map(function(m, i){ return m.t != null ? m.t : i * 40; });
+  var minT = Math.min.apply(null, times), maxT = Math.max.apply(null, times);
+  if(maxT <= minT) maxT = minT + 100;
+
+  function X(t){ return ml + ((t - minT) / (maxT - minT)) * (W - ml - mr); }
+  function Y(v){ return mt + (1 - Math.min(v, maxV) / maxV) * (H - mt - mb); }
+
+  var fs = isMob ? 16 : 12.5;
+  var s = '';
+  /* Y gridlines */
+  [0, 0.25, 0.5, 0.75, 1].forEach(function(f){
+    var v = maxV * f, yy = Y(v);
+    s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + yy + '" y2="' + yy + '" stroke="rgba(22,20,18,.08)"/>';
+    s += '<text x="' + (ml - 12) + '" y="' + (yy + 4) + '" text-anchor="start" direction="rtl" unicode-bidi="embed" font-size="' + fs + '" fill="#6f645a">' + G.money(v) + '</text>';
+  });
+
+  /* Ask Valuation Dashed Line (placed cleanly on the open left side where the ask starts) */
+  var yAsk = Y(p.askV);
+  s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + yAsk + '" y2="' + yAsk + '" stroke="#125163" stroke-width="2.2" stroke-dasharray="7 5"/>';
+  s += '<text x="' + (ml + 14) + '" y="' + (yAsk - 12) + '" text-anchor="end" direction="rtl" unicode-bidi="embed" font-size="' + (fs + 1) + '" font-weight="700" fill="#125163">الطلب: ' + G.money(p.askV) + '</text>';
+
+  /* Step line of offers up to cur */
+  var pts = [], lastY = null;
+  list.forEach(function(m, i){
+    if(i > cur || !m.val || m.kind === 'ASK') return;
+    var xx = X(times[i]), yy = Y(m.val);
+    if(lastY != null) pts.push(xx.toFixed(1) + ',' + lastY.toFixed(1));
+    pts.push(xx.toFixed(1) + ',' + yy.toFixed(1));
+    lastY = yy;
+  });
+  if(pts.length >= 2){
+    s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#161412" stroke-width="2.6" stroke-linejoin="round"/>';
+  }
+
+  /* Bottom rail for outs & questions */
+  var yRail = H - mb;
+  s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + yRail + '" y2="' + yRail + '" stroke="rgba(22,20,18,.18)"/>';
+
+  /* Marks (with automatic label flip when two offer dots sit close together) */
+  var lastOffX = -999, flipLbl = false;
+  list.forEach(function(m, i){
+    var xx = X(times[i]), isFut = i > cur, isSel = i === cur;
+    var cls = 'tp-mk' + (isFut ? ' is-future' : '') + (isSel ? ' is-sel' : '');
+    if(m.kind === 'ASK'){
+      s += '<g class="' + cls + '" data-mi="' + i + '"><circle class="mk-ring" cx="' + xx + '" cy="' + yAsk + '" r="8" fill="#125163" stroke="#fbf6f0" stroke-width="2.5"/></g>';
+    } else if(m.kind === 'OFFER' || m.kind === 'DEAL'){
+      var yy = m.val ? Y(m.val) : yRail - 22;
+      var col = m.kind === 'DEAL' ? '#125163' : '#a13f1c';
+      if(Math.abs(xx - lastOffX) < 52) flipLbl = !flipLbl; else flipLbl = false;
+      lastOffX = xx;
+      var ly = flipLbl ? (yy + 24) : (yy - 14);
+      s += '<g class="' + cls + '" data-mi="' + i + '">' +
+        (isSel ? '<circle cx="' + xx + '" cy="' + yy + '" r="16" fill="' + col + '" opacity=".16"/>' : '') +
+        '<circle class="mk-ring" cx="' + xx + '" cy="' + yy + '" r="' + (isSel ? 9.5 : 7.5) + '" fill="' + col + '" stroke="#fbf6f0" stroke-width="2.5"/>' +
+        (m.eq ? '<text x="' + xx + '" y="' + ly + '" text-anchor="middle" direction="ltr" font-size="' + (isMob ? 15 : 12.5) + '" font-weight="700" fill="' + col + '">' + m.eq + '%</text>' : '') +
+      '</g>';
+    } else if(m.kind === 'OUT'){
+      s += '<g class="' + cls + '" data-mi="' + i + '">' +
+        '<circle class="mk-ring" cx="' + xx + '" cy="' + yRail + '" r="9" fill="#fff" stroke="#9e3f1c" stroke-width="1.8"/>' +
+        '<path d="M' + (xx - 3.5) + ' ' + (yRail - 3.5) + 'l7 7M' + (xx + 3.5) + ' ' + (yRail - 3.5) + 'l-7 7" stroke="#9e3f1c" stroke-width="1.8" stroke-linecap="round"/>' +
+      '</g>';
+    } else {
+      s += '<g class="' + cls + '" data-mi="' + i + '"><rect x="' + (xx - 2) + '" y="' + (yRail - 10) + '" width="4" height="10" rx="2" fill="' + (m.sub === 'challenge' ? '#463f39' : '#b8afa6') + '"/></g>';
+    }
+  });
+
+  /* Time ticks */
+  [0, 0.5, 1].forEach(function(f){
+    var tt = minT + (maxT - minT) * f;
+    s += '<text x="' + X(tt) + '" y="' + (H - 12) + '" text-anchor="middle" direction="ltr" font-size="' + fs + '" fill="#6f645a">' + clock(tt) + '</text>';
+  });
+
+  $('svgBox').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="الخط الزمني للمفاوضة">' + s + '</svg>';
+}
+
+function loadPitch(p){
+  stopPlay(); curP = p;
+  stepIdx = Math.max(0, visMoves().length - 1);
+  renderStage();
+}
+
+/* Interactions */
+$('svgBox').addEventListener('click', function(e){
+  var g = e.target.closest('.tp-mk'); if(!g) return;
+  stopPlay(); stepIdx = +g.getAttribute('data-mi'); renderStage();
+});
+$('logBox').addEventListener('click', function(e){
+  var b = e.target.closest('.tp-mv'); if(!b) return;
+  stopPlay(); stepIdx = +b.getAttribute('data-mi'); renderStage();
+});
+$('scrub').addEventListener('input', function(){
+  stopPlay(); stepIdx = +this.value; renderStage();
+});
+$('showAll').addEventListener('change', function(){
+  stopPlay(); showQs = this.checked; stepIdx = Math.max(0, visMoves().length - 1); renderStage();
+});
+$('playBtn').addEventListener('click', function(){
+  if(playTimer){ stopPlay(); return; }
+  var list = visMoves();
+  if(stepIdx >= list.length - 1) stepIdx = 0;
+  renderStage();
+  $('playBtn').textContent = 'إيقاف ❚❚';
+  playTimer = setInterval(function(){
+    if(stepIdx >= visMoves().length - 1){ stopPlay(); return; }
+    stepIdx++; renderStage();
+  }, 950);
+});
+
+function loadPreset(k){
+  var pool = PRESETS[k] && PRESETS[k].length ? PRESETS[k] : PITCHES;
+  var p = pool[presetIdx[k] % pool.length];
+  presetIdx[k]++;
+  loadPitch(p);
+}
+$('presetSelect').addEventListener('change', function(){ loadPreset(this.value); });
+$('nextPreset').addEventListener('click', function(){ loadPreset($('presetSelect').value); });
+
+/* Picker Modal */
+var dlg = $('pkDlg'), pkF = 'all';
+function renderPicker(){
+  var q = ($('pkSearch').value || '').trim().toLowerCase();
+  var list = PITCHES.filter(function(p){
+    if(pkF !== 'all' && p.outcome !== pkF) return false;
+    if(q && (p.title + ' ' + p.sector + ' ' + p.season).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  $('pkCount').textContent = list.length;
+  $('pkList').innerHTML = list.slice(0, 80).map(function(p){
+    var badge = p.outcome === 'yes' ? '<span class="tp-badge is-yes">✓ صفقة</span>' : (p.outcome === 'no' ? '<span class="tp-badge is-no">✕ رفض</span>' : '<span class="tp-badge">غير مذاع</span>');
+    return '<button type="button" class="pk-item" data-pid="' + p.id + '"><div><b>' + G.esc(p.title) + '</b><small>' + G.esc(p.sector) + ' · الطلب ' + G.money(p.askV) + ' · ' + p.offers.length + ' عرض</small></div>' + badge + '</button>';
+  }).join('');
+}
+$('openPicker').addEventListener('click', function(){ renderPicker(); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
+$('pkClose').addEventListener('click', function(){ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
+$('pkSearch').addEventListener('input', renderPicker);
+$('pkFilter').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  pkF = b.getAttribute('data-f');
+  [].forEach.call($('pkFilter').children, function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+  renderPicker();
+});
+$('pkList').addEventListener('click', function(e){
+  var b = e.target.closest('[data-pid]'); if(!b) return;
+  var id = +b.getAttribute('data-pid');
+  var p = PITCHES.filter(function(x){ return x.id === id; })[0];
+  if(p) loadPitch(p);
+  if(dlg.close) dlg.close();
+});
+
+/* Initial Load */
+loadPitch((PRESETS.haggle[0]) || PITCHES[0]);
+if(G.reveal) G.reveal(doc);
+})();
+</script>
+</body>
+</html>

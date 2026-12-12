@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="g">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الأرقام والعروض · الطلب والعرض</title>
+<meta name="description" content="أرقام التقييم والحصص الحقيقية في شارك تانك مصر، مين بيدخل التانك فعلًا، وفك شفرة شروط العروض.">
+<meta name="theme-color" content="#071921">
+<script>(function(h){h.classList.add('js');setTimeout(function(){if(!window.G||!window.G.loaded)h.classList.remove('js');},3000);})(document.documentElement);</script>
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/alexandria/Alexandria-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/readexpro/ReadexPro-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/system.css?v=20261212v12">
+<style>
+.dl-jump{display:flex;flex-wrap:wrap;gap:8px 24px;margin-block-start:22px;padding-block-start:16px;border-block-start:1px solid var(--g-hair-light)}
+.dl-jump a{display:inline-flex;align-items:center;min-block-size:34px;font-family:var(--g-f-head);font-size:13.5px;font-weight:500;color:var(--g-night-muted);transition:color 180ms}
+.dl-jump a:hover{color:var(--g-sand)}
+
+/* ---------- 100% Factual Real-Tier Benchmarks (Sleek Dropdown + Zero Clutter) ---------- */
+.bm-wrap{margin-block-start:clamp(24px,3.5vw,36px)}
+.bm-bar-head{margin-block-end:22px}
+
+.bm-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;
+  padding-block:24px;border-block:1px solid var(--g-hair-light);
+}
+@media (min-width:860px){ .bm-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.bm-stat small{display:block;font-size:12.5px;color:var(--g-night-muted);margin-block-end:6px}
+.bm-stat b{display:block;font-family:var(--g-f-head);font-size:clamp(26px,2.8vw,38px);font-weight:300;line-height:1.15;color:var(--g-sand)}
+
+.bm-bar-wrap{margin-block-start:20px;display:grid;gap:10px;max-inline-size:560px}
+.bm-bar-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--g-night-muted)}
+.bm-bar-meta b{font-family:var(--g-f-head);color:#fff;font-weight:600}
+.bm-track{block-size:9px;border-radius:999px;background:rgba(252,246,239,.1);overflow:hidden}
+.bm-fill{block-size:100%;border-radius:999px;transition:width 450ms var(--g-out)}
+.bm-fill--off{background:linear-gradient(90deg, var(--g-off), var(--g-off-bright))}
+
+/* ---------- Gap Dumbbell Rows ---------- */
+.gap-sticky{position:sticky;inset-block-start:calc(var(--g-nav-h) + 28px)}
+@media (max-width:899px){ .gap-sticky{position:static} }
+.gap-rows{display:grid;gap:16px}
+.gap-row{display:grid;gap:6px;padding-block-end:14px;border-block-end:1px solid var(--g-hair-2)}
+.gap-row:last-child{border:0;padding:0}
+.gap-row__top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.gap-row__name{font-family:var(--g-f-head);font-weight:700;font-size:15.5px;color:var(--g-ink)}
+.gap-row__stats{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--g-ink-2)}
+.gap-row__stats b{font-family:var(--g-f-head);font-weight:700}
+.gap-line{position:relative;block-size:30px;direction:ltr}
+.gap-line__axis{position:absolute;inset-inline:0;top:50%;block-size:1.5px;background:var(--g-hair)}
+.gap-line__iqr{position:absolute;top:calc(50% - 5px);block-size:10px;border-radius:999px;background:rgba(161,63,28,.16)}
+.gap-line__bridge{position:absolute;top:calc(50% - 1.5px);block-size:3px;background:var(--g-ink);opacity:.65}
+.gap-dot{position:absolute;top:50%;inline-size:14px;block-size:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2.5px solid var(--g-ground);box-shadow:0 2px 6px rgba(0,0,0,.16)}
+.gap-dot--ask{background:var(--g-ask)}
+.gap-dot--off{background:var(--g-off)}
+.gap-dot--deal{background:var(--g-ink);border-radius:3px;transform:rotate(45deg);inline-size:12px;block-size:12px;margin:-6px 0 0 -6px}
+.gap-axis-labels{display:flex;justify-content:space-between;direction:ltr;font-family:var(--g-f-head);font-size:11.5px;color:var(--g-ink-3);margin-block-start:8px}
+
+.oc-stack{display:flex;block-size:14px;border-radius:999px;overflow:hidden;gap:2px;background:rgba(21,19,17,.06)}
+.oc-stack__y{background:linear-gradient(90deg, #125163, #2c8ca6)}
+.oc-stack__n{background:linear-gradient(90deg, #a13f1c, #e37e52)}
+.oc-stack__u{background:#d4cac0}
+
+/* ---------- Column Chart ---------- */
+.col-chart{display:flex;align-items:flex-end;gap:12px;block-size:210px;padding-block-start:26px;direction:ltr;border-block-end:1px solid var(--g-hair)}
+.col-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;block-size:100%;min-inline-size:0}
+.col-c b{font-family:var(--g-f-head);font-size:13px;font-weight:700;color:var(--g-ink);margin-block-end:6px}
+.col-c i{display:block;inline-size:100%;max-inline-size:44px;border-radius:8px 8px 2px 2px;background:rgba(21,19,17,.14);transform-origin:bottom;transition:transform 760ms var(--g-out)}
+.col-c.is-hi i{background:linear-gradient(180deg, #d86c3e, var(--g-off))}
+.col-c.is-ask i{background:linear-gradient(180deg, #2b8ca6, var(--g-ask))}
+.js [data-g-in]:not(.is-in) .col-c i{transform:scaleY(0)}
+.col-labels{display:flex;gap:12px;direction:ltr;margin-block-start:10px;font-family:var(--g-f-head);font-size:12px;color:var(--g-ink-3);text-align:center}
+.col-labels span{flex:1;min-inline-size:0}
+
+/* ---------- Offer Terms Matrix (Balanced Full-Width Visual Bar + 3×3 Percentage Grid) ---------- */
+.terms-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.pool-card{display:grid;gap:14px}
+.pool-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px}
+.pool-dots{display:flex;flex-wrap:wrap;gap:4px}
+.pool-dots i{display:block;inline-size:9px;block-size:9px;border-radius:2.5px;background:var(--g-off);transition:opacity 220ms, transform 220ms}
+.pool-dots i.is-plain{background:var(--g-ask)}
+.pool-dots.has-hot i{opacity:.13}
+.pool-dots.has-hot i.is-lit{opacity:1;transform:scale(1.28)}
+@media (max-width:760px){ .pool-dots{gap:3px} .pool-dots i{inline-size:6.5px;block-size:6.5px;border-radius:2px} }
+
+.term-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media (min-width:640px){ .term-cards{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px} }
+@media (min-width:960px){ .term-cards{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:36px} }
+.term-card{
+  text-align:start;display:flex;flex-direction:column;gap:6px;
+  padding:20px 6px;border-block-start:1px solid var(--g-hair);
+  transition:background-color 200ms, padding-inline 200ms var(--g-out);
+}
+.term-card__top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.term-card__name{font-family:var(--g-f-head);font-weight:700;font-size:15px;color:var(--g-ink);line-height:1.5}
+.term-card__n{font-family:var(--g-f-head);font-weight:300;font-size:24px;color:var(--g-off);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.term-card.is-plain .term-card__n{color:var(--g-ask)}
+.term-card__desc{font-size:13px;line-height:1.82;color:var(--g-ink-2)}
+.term-card:hover,.term-card.is-on{background:rgba(161,63,28,.055);border-radius:12px;padding-inline:14px}
+.term-card.is-plain:hover,.term-card.is-plain.is-on{background:rgba(18,81,99,.06)}
+
+.trend-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+@media (min-width:760px){ .trend-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:52px} }
+.comp-duo{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;
+  margin-block:0 36px;padding-block:22px;border-block:1px solid var(--g-hair);
+}
+.comp-col small{display:block;font-size:12.5px;color:var(--g-ink-3);margin-block-end:6px;font-weight:600}
+.comp-col b{display:block;font-family:var(--g-f-head);font-size:clamp(24px,2.4vw,32px);font-weight:300;line-height:1.2;color:var(--g-ink)}
+.comp-col.is-win b{color:var(--g-ask);font-weight:600}
+.comp-col.is-low b{color:var(--g-off)}
+.comp-col span{display:block;font-size:13px;color:var(--g-ink-2);margin-block-start:4px;line-height:1.7}
+</style>
+</head>
+<body>
+<a class="g-skip" href="#main">روح للمحتوى</a>
+<header class="g-nav"></header>
+
+<main id="main" class="g-main">
+
+<!-- HERO + 100% FACTUAL TIER BENCHMARKS (Sleek Dropdown · Zero Noise) -->
+<section class="g-page-hero g-page-hero--night" id="benchmarks">
+  <div class="g-wrap">
+    <p class="g-kicker g-kicker--light" data-g-in>الأرقام والعروض · <bdi id="dlCount">324</bdi> بيتش</p>
+    <h1 class="g-h1" data-g-in style="--g-d:60ms">كل شريحة تقييم… وليها أرقامها الحقيقية.</h1>
+    <p class="g-lede" id="bmHeroLede" data-g-in style="--g-d:100ms"></p>
+
+    <div class="bm-wrap" data-g-in style="--g-d:120ms">
+      <div class="bm-bar-head">
+        <div class="g-select-row">
+          <label class="g-select-label" for="bmSelect">شريحة التقييم المطلوب</label>
+          <span class="g-select-wrap">
+            <select class="g-select" id="bmSelect" aria-label="اختر شريحة التقييم المطلوب"></select>
+          </span>
+        </div>
+      </div>
+
+      <div class="bm-grid" aria-live="polite">
+        <div class="bm-stat"><small>أول عرض</small><b id="bmFirst">—</b></div>
+        <div class="bm-stat"><small>الصفقة النهائية</small><b id="bmFin">—</b></div>
+        <div class="bm-stat"><small>قفلوا صفقة</small><b id="bmDeal">—</b></div>
+        <div class="bm-stat"><small>أكتر سبب انسحاب</small><b id="bmOut" style="font-size:clamp(18px,2vw,22px);font-weight:700;line-height:1.45">—</b></div>
+      </div>
+
+      <div class="bm-bar-wrap">
+        <div class="bm-bar-meta"><span>أول عرض مقابل التقييم المطلوب</span><b id="bmBarTxt">—</b></div>
+        <div class="bm-track"><div class="bm-fill bm-fill--off" id="bmBar" style="width:50%"></div></div>
+      </div>
+    </div>
+
+    <nav class="dl-jump" aria-label="أقسام الصفحة">
+      <a href="#gap">فجوة التقييم</a>
+      <a href="#equity">الحصة والصفقة</a>
+      <a href="#who">مين بيدخل التانك؟</a>
+      <a href="#terms">الشروط المستخبية</a>
+      <a href="#rhythm">عدد العروض</a>
+    </nav>
+  </div>
+</section>
+
+<!-- 1. THE VALUATION GAP -->
+<section class="g-sec" id="gap" aria-labelledby="h-gap">
+  <div class="g-wrap">
+    <div class="g-grid">
+      <div class="g-s5 gap-sticky" data-g-in>
+        <p class="g-kicker">١ · صدمة أول رقم</p>
+        <h2 class="g-h2" id="h-gap">كل ما تعلّي تقييمك… الشاركس بيكسروه أقوى</h2>
+        <p class="g-p" id="gapSub"></p>
+        <div class="g-takeaway">
+          <div><b>الخلاصة:</b>في <bdi id="laterUpTxt"></bdi> من المفاوضات، آخر عرض طلع أعلى من الأول — أول رقم مجرد بداية فصال.</div>
+        </div>
+      </div>
+
+      <div class="g-s7" data-g-in>
+        <div class="g-key" style="margin-block-end:18px">
+          <span><i class="k-ask k-dot"></i>الطلب (100%)</span>
+          <span><i class="k-off k-dot"></i>أول عرض عادةً</span>
+          <span><i class="k-ink"></i>الصفقة النهائية</span>
+        </div>
+        <div class="gap-rows" id="gapRows"></div>
+        <div class="gap-axis-labels"><span>0%</span><span>50%</span><span>100% (الطلب)</span><span>150%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. EQUITY & FINAL DEAL -->
+<section class="g-sec g-sec--alt" id="equity" aria-labelledby="h-eq">
+  <div class="g-wrap">
+    <header class="g-sec-head" data-g-in>
+      <p class="g-kicker g-kicker--ask">٢ · تمن الشراكة</p>
+      <h2 class="g-h2" id="h-eq">عرضت 10%؟ استعد تساوم على 20%</h2>
+      <p class="g-lede" id="eqLede"></p>
+    </header>
+
+    <div class="g-grid">
+      <div class="g-s6" data-g-in>
+        <h3 class="g-h3" id="eqCardTitle" style="margin-block-end:18px"></h3>
+        <div id="eqChart"></div>
+      </div>
+
+      <div class="g-s6" data-g-in>
+        <h3 class="g-h3" id="dealCardTitle" style="margin-block-end:18px"></h3>
+        <div id="dealChart"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. WHO ENTERS THE TANK? -->
+<section class="g-sec" id="who" aria-labelledby="h-who">
+  <div class="g-wrap">
+    <header class="g-sec-head" data-g-in>
+      <p class="g-kicker">٣ · مين بيدخل التانك فعلًا؟</p>
+      <h2 class="g-h2" id="h-who">96% شركات بتبيع… وتلتهم جايين للشارك نفسه</h2>
+      <p class="g-lede">الشركة المعتادة في التانك بتبيع بـ <bdi id="whoMedRev">7 مليون</bdi> جنيه في السنة — فلو لسه «مجرد فكرة» فرصتك ضعيفة، والناجحين هنا جايين لعلاقات الشارك مش الكاش بس.</p>
+    </header>
+
+    <div class="g-grid">
+      <div class="g-s5" data-g-in>
+        <p class="g-fig g-fig--ask" id="whoSellFig"></p>
+        <h3 class="g-h3" style="margin-block:10px 6px">مبيعات الشركات السنوية</h3>
+        <p class="g-small" id="whoRevNote" style="margin-block-end:18px"></p>
+        <div class="g-bars" id="whoRevBars" data-g-bars></div>
+      </div>
+
+      <div class="g-s7" data-g-in>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-block-end:18px">
+          <div>
+            <h3 class="g-h3">عايزين الفلوس لإيه؟</h3>
+            <p class="g-small" id="whoWantsSub"></p>
+          </div>
+          <div class="g-seg" id="wantsSeg" role="group" aria-label="تصفية حسب المرحلة">
+            <button type="button" data-k="all" aria-pressed="true">الكل</button>
+            <button type="button" data-k="early" aria-pressed="false">لسه بتبدأ</button>
+            <button type="button" data-k="grow" aria-pressed="false">بتكبر</button>
+          </div>
+        </div>
+        <div class="g-bars" id="whoWantsBars" data-g-bars></div>
+        <blockquote class="g-quote" id="whoQuote"></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. OFFER DECODER -->
+<section class="g-sec g-sec--alt" id="terms" aria-labelledby="h-terms">
+  <div class="g-wrap">
+    <header class="g-sec-head" data-g-in>
+      <p class="g-kicker">٤ · السطر الصغير</p>
+      <h2 class="g-h2" id="h-terms">الفلوس مش كل القصة… شوف الشروط المستخبية</h2>
+      <p class="g-lede" id="termsLede"></p>
+    </header>
+
+    <div class="terms-grid">
+      <div class="pool-card" data-g-in>
+        <div class="pool-head">
+          <div class="g-key">
+            <span><i class="k-ask"></i>حصة فقط</span>
+            <span><i class="k-off"></i>بشرط إضافي</span>
+          </div>
+          <span class="g-small">مرّر الماوس أو دوس على أي شرط عشان ينوّر وسط العروض (<bdi id="poolN">0</bdi> عرض)</span>
+        </div>
+        <div class="pool-dots" id="poolDots" role="img" aria-label="مربع لكل عرض"></div>
+      </div>
+
+      <div class="term-cards" id="termCards" data-g-stagger></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. OFFERS PER PITCH & OUTCOMES -->
+<section class="g-sec" id="rhythm" aria-labelledby="h-rhythm">
+  <div class="g-wrap">
+    <header class="g-sec-head" data-g-in>
+      <p class="g-kicker g-kicker--ask">٥ · حرارة الترابيزة</p>
+      <h2 class="g-h2" id="h-rhythm">امتى الشاركس بيتخانقوا عليك… وامتى بتخرج فاضي؟</h2>
+      <p class="g-lede" id="rhythmLede"></p>
+    </header>
+
+    <div class="comp-duo" id="compDuo" data-g-in></div>
+
+    <div class="trend-grid">
+      <div data-g-in>
+        <h3 class="g-h3" style="margin-block-end:16px">عدد العروض لكل مشروع</h3>
+        <div id="perPitchChart"></div>
+      </div>
+
+      <div data-g-in>
+        <h3 class="g-h3" style="margin-block-end:10px">نسبة الصفقات حسب حجم التقييم</h3>
+        <div class="g-key" style="margin-block-end:16px">
+          <span><i class="k-ask"></i>صفقة</span>
+          <span><i class="k-off"></i>بدون صفقة</span>
+          <span><i style="background:#d4cac0"></i>نهاية ماظهرتش</span>
+        </div>
+        <div id="outcomeByBand" style="display:grid;gap:13px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="g-footer"></footer>
+
+<script src="pitches.js?v=20261212v6"></script>
+<script src="who.js?v=20261212v6"></script>
+<script src="mistakes.js?v=20261212v6"></script>
+<script src="assets/motion.js?v=20261212v6"></script>
+<script>
+(function(){
+'use strict';
+var G = window.G, doc = document;
+function $(id){ return doc.getElementById(id); }
+function pc(x){ return '\u2066' + Math.round(x * 100) + '%\u2069'; }
+
+var P = (window.PITCHES || []).filter(function(p){ return p && p.rep === true; });
+var MK = window.MISTAKES || {};
+if($('dlCount')) $('dlCount').textContent = G.fmt(P.length);
+
+var BANDS = [
+  {k:'lt5', label:'أقل من 5 مليون جنيه', max:5e6, first:[], fin:[], outs:{}, yes:0, no:0, unc:0, n:0},
+  {k:'5_15', label:'5 – 15 مليون جنيه', max:15e6, first:[], fin:[], outs:{}, yes:0, no:0, unc:0, n:0},
+  {k:'15_30', label:'15 – 30 مليون جنيه', max:30e6, first:[], fin:[], outs:{}, yes:0, no:0, unc:0, n:0},
+  {k:'30_60', label:'30 – 60 مليون جنيه', max:60e6, first:[], fin:[], outs:{}, yes:0, no:0, unc:0, n:0},
+  {k:'60_100', label:'60 – 100 مليون جنيه', max:100e6, first:[], fin:[], outs:{}, yes:0, no:0, unc:0, n:0},
+  {k:'ge100', label:'100 مليون جنيه وأكتر', max:Infinity, first:[], fin:[], outs:{}, yes:0, no:0, unc:0, n:0}
+];
+function bandOf(v){ for(var i = 0; i < BANDS.length; i++) if(v < BANDS[i].max) return BANDS[i]; return BANDS[BANDS.length - 1]; }
+
+var allFirst = [], allFin = [], erList = [], laterUp = 0, laterN = 0, finAtAsk = 0;
+var perPitch = [0,0,0,0,0,0,0], offerPool = [], plainOffers = 0;
+var oneOff = {y:0, k:0, fv:[]}, multiOff = {y:0, k:0, fv:[]};
+var termDeal = {royalty:{y:0,k:0}, joint:{y:0,k:0}, plain:{y:0,k:0}};
+
+P.forEach(function(p){
+  var a = p.ask || {}, egp = a.currency === 'EGP';
+  var amt = egp && a.amount > 0 ? a.amount : null, eq = a.equity > 0 ? a.equity : null;
+  var av = amt && eq ? amt/eq*100 : (egp && a.valuation > 0 ? a.valuation : null);
+  var oc = p.cluster_outcome || p.outcome || 'unclear';
+  var b = av != null ? bandOf(av) : null;
+  if(b){
+    b.n++;
+    if(oc === 'yes') b.yes++; else if(oc === 'no') b.no++; else b.unc++;
+    (p.outs || []).forEach(function(u){
+      (u.cats || []).forEach(function(c){ if(c && c !== 'Other') b.outs[c] = (b.outs[c] || 0) + 1; });
+    });
+  }
+
+  var rawOffs = (p.offers || []).slice().sort(function(x, y){ return (x.t == null ? 1e9 : x.t) - (y.t == null ? 1e9 : y.t); });
+  perPitch[Math.min(6, rawOffs.length)]++;
+
+  var priced = [], pTags = {};
+  rawOffs.forEach(function(o){
+    var tags = o.tags || [];
+    offerPool.push(tags);
+    if(!tags.length) plainOffers++;
+    tags.forEach(function(t){ pTags[t] = 1; });
+    var oe = o.equity > 0 ? o.equity : null, oa = egp && o.amount > 0 ? o.amount : null;
+    if(oe && eq) erList.push(oe / eq);
+    if(oe && oa) priced.push({v: oa/oe*100, vr: av ? (oa/oe*100)/av : null});
+  });
+  if(rawOffs.length && (oc === 'yes' || oc === 'no')){
+    if(!Object.keys(pTags).length){ termDeal.plain.k++; if(oc === 'yes') termDeal.plain.y++; }
+    if(pTags.royalty){ termDeal.royalty.k++; if(oc === 'yes') termDeal.royalty.y++; }
+    if(pTags.joint){ termDeal.joint.k++; if(oc === 'yes') termDeal.joint.y++; }
+  }
+  if(priced.length >= 2){ laterN++; if(priced[priced.length - 1].v / priced[0].v > 1.02) laterUp++; }
+  if(priced.length && priced[0].vr != null){ allFirst.push(priced[0].vr); if(b) b.first.push(priced[0].vr); }
+  var fvr = null;
+  if(oc === 'yes' && p.final && egp && p.final.amount > 0 && p.final.equity > 0 && av){
+    fvr = (p.final.amount / p.final.equity * 100) / av;
+    allFin.push(fvr); if(b) b.fin.push(fvr);
+    if(fvr >= 0.999) finAtAsk++;
+  }
+  if(rawOffs.length === 1){
+    if(oc === 'yes' || oc === 'no'){ oneOff.k++; if(oc === 'yes') oneOff.y++; }
+    if(fvr != null) oneOff.fv.push(fvr);
+  } else if(rawOffs.length >= 3){
+    if(oc === 'yes' || oc === 'no'){ multiOff.k++; if(oc === 'yes') multiOff.y++; }
+    if(fvr != null) multiOff.fv.push(fvr);
+  }
+});
+
+var medEr = G.med(erList) || 2;
+var medFin = G.med(allFin) || 0.63;
+
+/* ---------- 0. 100% FACTUAL TIER BENCHMARKS (SLEEK DROPDOWN) ---------- */
+var OUT_AR = {
+  'Valuation':'التقييم عالي',
+  'Did not understand':'البيزنس مش واضح',
+  'Business model':'نموذج العمل',
+  'Not my field':'مش مجال الشارك',
+  'Competition / copyable':'سهل يتقلّد',
+  'Market / scale':'السوق صغير',
+  'Founder / team':'الفريق'
+};
+var selEl = $('bmSelect');
+selEl.innerHTML = BANDS.map(function(b, i){
+  return '<option value="' + i + '"' + (i === 2 ? ' selected' : '') + '>' + b.label + '</option>';
+}).join('');
+
+function showTier(idx){
+  var b = BANDS[idx] || BANDS[0];
+  var fm = G.med(b.first), dm = G.med(b.fin), known = b.yes + b.no;
+  $('bmFirst').textContent = fm != null ? pc(fm) : '—';
+  $('bmFin').textContent = dm != null ? pc(dm) : '—';
+  $('bmDeal').textContent = known ? pc(b.yes / known) : '—';
+
+  var outKeys = Object.keys(b.outs).filter(function(k){ return OUT_AR[k]; }).sort(function(x, y){ return b.outs[y] - b.outs[x]; });
+  $('bmOut').textContent = outKeys.length ? OUT_AR[outKeys[0]] : '—';
+
+  var pctNum = fm != null ? Math.min(100, Math.round(fm * 100)) : 0;
+  $('bmBar').style.width = pctNum + '%';
+  $('bmBarTxt').textContent = fm != null ? pc(fm) : '—';
+}
+selEl.addEventListener('change', function(){ showTier(+this.value); });
+var lowYes = BANDS[0].yes + BANDS[1].yes, lowKnown = BANDS[0].yes + BANDS[0].no + BANDS[1].yes + BANDS[1].no;
+var hiYes = BANDS[5].yes, hiKnown = BANDS[5].yes + BANDS[5].no;
+$('bmHeroLede').textContent = 'تحت 15 مليون ' + pc(lowYes / Math.max(1, lowKnown)) + ' بيقفلوا صفقة — وفوق 100 مليون النسبة بتنزل لـ ' + pc(hiYes / Math.max(1, hiKnown)) + ' بس. اختار شريحتك وشوف أرقامها.';
+showTier(2);
+
+/* ---------- 1. VALUATION GAP BY BAND ---------- */
+$('gapSub').innerHTML = 'في الفئات الصغيرة أول عرض بيوصل عادةً لـ <b>' + pc(G.med(BANDS[0].first)) + '</b>، وعند 100 مليون بينزل لـ <b>' + pc(G.med(BANDS[BANDS.length - 1].first)) + '</b>.';
+$('laterUpTxt').textContent = laterUp + ' من ' + laterN;
+
+function pos150(v){ return Math.max(0, Math.min(100, v / 1.5 * 100)); }
+$('gapRows').innerHTML = BANDS.map(function(b){
+  var fm = G.med(b.first), fq1 = G.qt(b.first, .25), fq3 = G.qt(b.first, .75), dm = G.med(b.fin);
+  var pAsk = pos150(1), pOff = pos150(fm), pDeal = dm != null ? pos150(dm) : null;
+  return '<div class="gap-row">' +
+    '<div class="gap-row__top"><span class="gap-row__name">' + b.label + '</span>' +
+    '<span class="gap-row__stats"><span>أول عرض: <b style="color:var(--g-off)">' + pc(fm) + '</b></span>' +
+    (dm != null ? '<span>الصفقة: <b>' + pc(dm) + '</b></span>' : '') + '</span></div>' +
+    '<div class="gap-line">' +
+      '<span class="gap-line__axis"></span>' +
+      '<span class="gap-line__iqr" style="left:' + pos150(fq1) + '%;width:' + Math.max(1, pos150(fq3) - pos150(fq1)) + '%"></span>' +
+      '<span class="gap-line__bridge" style="left:' + Math.min(pAsk, pOff) + '%;width:' + Math.abs(pAsk - pOff) + '%"></span>' +
+      '<span class="gap-dot gap-dot--ask" style="left:' + pAsk + '%"></span>' +
+      '<span class="gap-dot gap-dot--off" style="left:' + pOff + '%"></span>' +
+      (pDeal != null ? '<span class="gap-dot gap-dot--deal" style="left:' + pDeal + '%"></span>' : '') +
+    '</div></div>';
+}).join('');
+
+/* ---------- 2. EQUITY & FINAL DEAL (Clean Percentages) ---------- */
+function renderCols(el, items, cls){
+  var tot = items.reduce(function(s, x){ return s + x.v; }, 0) || 1;
+  var mx = Math.max.apply(null, items.map(function(x){ return x.v; }).concat([1]));
+  var hi = items.reduce(function(bi, x, i){ return x.v > items[bi].v ? i : bi; }, 0);
+  el.innerHTML = '<div class="col-chart">' + items.map(function(x, i){
+    var p = Math.round(x.v / tot * 100);
+    return '<div class="col-c' + (i === hi ? ' ' + (cls || 'is-hi') : '') + '"><b>' + p + '%</b><i style="height:' + Math.max(5, Math.round(x.v/mx*84)) + '%"></i></div>';
+  }).join('') + '</div><div class="col-labels">' + items.map(function(x){ return '<span>' + x.l + '</span>'; }).join('') + '</div>';
+}
+
+renderCols($('eqChart'), [
+  {l:'أقل من 1×', v:erList.filter(function(x){ return x < 0.99; }).length},
+  {l:'نفس الحصة', v:erList.filter(function(x){ return x >= 0.99 && x <= 1.05; }).length},
+  {l:'1–2×', v:erList.filter(function(x){ return x > 1.05 && x < 2; }).length},
+  {l:'2–3×', v:erList.filter(function(x){ return x >= 2 && x < 3; }).length},
+  {l:'3×+', v:erList.filter(function(x){ return x >= 3; }).length}
+], 'is-hi');
+$('eqCardTitle').textContent = 'الشارك بيطلب عادةً ' + (Math.abs(medEr - 2) < 0.15 ? 'ضعف حصتك (2×)' : (Math.round(medEr*10)/10) + '× حصتك');
+$('eqLede').textContent = 'الشاركس بيبدأوا عادةً بطلب ' + (Math.abs(medEr - 2) < 0.15 ? 'ضعف الحصة (2×)' : (Math.round(medEr*10)/10) + '× الحصة') + ' لقياس مرونتك — و' + pc(finAtAsk / Math.max(1, allFin.length)) + ' بس من الصفقات قفلت على تقييم الطلب أو أعلى، والباقي اتفق في النص عند ' + pc(medFin) + '.';
+
+renderCols($('dealChart'), [
+  {l:'<25%', v:allFin.filter(function(x){ return x < .25; }).length},
+  {l:'25–50%', v:allFin.filter(function(x){ return x >= .25 && x < .5; }).length},
+  {l:'50–75%', v:allFin.filter(function(x){ return x >= .5 && x < .75; }).length},
+  {l:'75–99%', v:allFin.filter(function(x){ return x >= .75 && x < .999; }).length},
+  {l:'100%+', v:allFin.filter(function(x){ return x >= .999; }).length}
+], 'is-ask');
+$('dealCardTitle').textContent = 'الصفقة بتقفل عادةً عند ' + pc(medFin) + ' من الطلب';
+
+/* ---------- 3. WHO ENTERS (Unified Percentages) ---------- */
+var W = window.WHO;
+if(W){
+  $('whoMedRev').textContent = G.money(W.size.median);
+  $('whoSellFig').innerHTML = '<bdi>' + pc(W.size.selling / Math.max(1, W.size.n_all)) + '</bdi><small>شركات بتبيع بالفعل</small>';
+  $('whoRevNote').textContent = pc(W.size.not_selling / Math.max(1, W.size.n_all)) + ' بس دخلوا قبل أول بيعة.';
+  var totRev = W.size.bands.reduce(function(s, x){ return s + x[1]; }, 0) || 1;
+  var mxRev = Math.max.apply(null, W.size.bands.map(function(x){ return x[1]; }));
+  $('whoRevBars').innerHTML = W.size.bands.map(function(b){
+    return '<div class="g-bar-row' + (b[1] === mxRev ? ' is-hi' : ' is-mute') + '"><div class="g-bar-row__top"><span class="g-bar-row__label">' + b[0] + '</span><span class="g-bar-row__val">' + pc(b[1] / totRev) + '</span></div>' +
+      '<div class="g-bar-row__track"><span class="g-bar-row__fill" style="--v:' + (b[1]/mxRev).toFixed(3) + '"></span></div></div>';
+  }).join('');
+
+  var WL = {EXPORT:'تصدير وأسواق برا مصر', PRODUCTION:'مصنع أو خط إنتاج', MARKETING:'تسويق', SHARK_EXPERTISE:'خبرة الشارك نفسه', BRANCHES:'فروع جديدة', WORKING_CAPITAL:'بضاعة وسيولة', SHARK_NETWORK:'علاقات الشارك وتوزيعه', TECH:'تطوير المنتج', TEAM:'تعيين فريق'};
+  $('whoWantsSub').textContent = pc(W.wants.shark_itself / Math.max(1, W.wants.n_stated)) + ' طلبوا الشارك نفسه وعلاقاته.';
+  if(W.wants.quote) $('whoQuote').innerHTML = '«' + W.wants.quote + '»<small>مؤسس شركة بتكبر</small>';
+
+  function renderWants(mode){
+    var src = mode === 'all' ? W.wants.all : mode === 'early' ? W.wants.early.top : W.wants.grow.top;
+    var base = mode === 'all' ? W.wants.n_stated : mode === 'early' ? W.wants.early.n : W.wants.grow.n;
+    var list = src.filter(function(x){ return WL[x[0]]; }).slice(0, 6);
+    var mx = Math.max.apply(null, list.map(function(x){ return x[1]; }).concat([1]));
+    var box = $('whoWantsBars');
+    box.innerHTML = list.map(function(w, i){
+      return '<div class="g-bar-row' + (/^SHARK_/.test(w[0]) || i === 0 ? ' is-hi is-off' : '') + '"><div class="g-bar-row__top"><span class="g-bar-row__label">' + WL[w[0]] + '</span><span class="g-bar-row__val">' + pc(w[1]/base) + '</span></div>' +
+        '<div class="g-bar-row__track"><span class="g-bar-row__fill" style="--v:' + (w[1]/mx).toFixed(3) + '"></span></div></div>';
+    }).join('');
+    box.classList.add('is-in');
+  }
+  renderWants('all');
+  $('wantsSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    [].forEach.call($('wantsSeg').children, function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+    renderWants(b.getAttribute('data-k'));
+  });
+}
+
+/* ---------- 4. OFFER DECODER ---------- */
+var TDEFS = [
+  ['plain','حصة فقط','كاش مقابل نسبة ملكية بدون شروط.'],
+  ['royalty','رويالتي','نسبة من كل بيعة حتى لو مفيش ربح.'],
+  ['control_50','50% أو أكتر','الشارك بيمسك نص الشركة أو السيطرة.'],
+  ['joint','عرض مشترك','شاركين أو أكتر بيتقاسموا العرض.'],
+  ['ratchet','حصة بتقل بالأهداف','لو حققت التارجت، بترجعلك أسهم.'],
+  ['in_kind','خدمات بدل كاش','جزء من العرض تصنيع أو توزيع أو دعاية.'],
+  ['loan','قرض','مبلغ سلفة لازم يرجع أو يتحوّل لحصة.'],
+  ['profit_share','نسبة من المكسب','نسبة إضافية من الأرباح أو الإدارة.'],
+  ['staged','على دفعات','الفلوس بتنزل على مراحل بأهداف.']
+];
+var nOff = offerPool.length, withTerms = nOff - plainOffers;
+var royRate = termDeal.royalty.k ? pc(termDeal.royalty.y / termDeal.royalty.k) : '—';
+var jntRate = termDeal.joint.k ? pc(termDeal.joint.y / termDeal.joint.k) : '—';
+$('termsLede').textContent = pc(withTerms/Math.max(1,nOff)) + ' من العروض فيها شرط إضافي — والمفاجأة إن «الرويالتي» (' + royRate + ') و«الشراكة بين شاركين» (' + jntRate + ') بيقفلوا صفقات أكتر لأنهم بيقرّبوا المسافة بين الطرفين.';
+$('poolN').textContent = G.fmt(nOff);
+
+var poolEl = $('poolDots');
+poolEl.innerHTML = offerPool.map(function(tags){ return '<i class="' + (tags.length ? '' : 'is-plain') + '"></i>'; }).join('');
+var pDots = poolEl.children, srcOf = {plain: []};
+offerPool.forEach(function(tags, i){ if(!tags.length) srcOf.plain.push(i); tags.forEach(function(k){ (srcOf[k] = srcOf[k] || []).push(i); }); });
+
+var termRows = TDEFS.map(function(d){ return {k:d[0], name:d[1], desc:d[2], n:(srcOf[d[0]]||[]).length}; })
+  .filter(function(r){ return r.n > 0; })
+  .sort(function(a, b){ if(a.k === 'plain') return -1; if(b.k === 'plain') return 1; return b.n - a.n; });
+
+var tcEl = $('termCards');
+tcEl.innerHTML = termRows.map(function(r){
+  var pctVal = r.n / Math.max(1, nOff);
+  var pctTxt = pctVal < 0.01 ? '<1%' : pc(pctVal);
+  return '<button type="button" class="term-card' + (r.k === 'plain' ? ' is-plain' : '') + '" data-tk="' + r.k + '">' +
+    '<div class="term-card__top"><span class="term-card__name">' + r.name + '</span><span class="term-card__n">' + pctTxt + '</span></div>' +
+    '<p class="term-card__desc">' + r.desc + '</p>' +
+  '</button>';
+}).join('');
+
+var activeTerm = null;
+function highlightTerm(k){
+  for(var i = 0; i < pDots.length; i++) pDots[i].classList.remove('is-lit');
+  [].forEach.call(tcEl.children, function(c){ c.classList.toggle('is-on', c.getAttribute('data-tk') === k); });
+  poolEl.classList.toggle('has-hot', !!k);
+  if(k && srcOf[k]) srcOf[k].forEach(function(idx){ if(pDots[idx]) pDots[idx].classList.add('is-lit'); });
+}
+tcEl.addEventListener('click', function(e){
+  var b = e.target.closest('.term-card'); if(!b) return;
+  var k = b.getAttribute('data-tk');
+  activeTerm = activeTerm === k ? null : k;
+  highlightTerm(activeTerm);
+});
+[].forEach.call(tcEl.children, function(card){
+  var k = card.getAttribute('data-tk');
+  card.addEventListener('pointerenter', function(e){ if(e.pointerType === 'touch') return; highlightTerm(k); });
+  card.addEventListener('pointerleave', function(e){ if(e.pointerType === 'touch') return; highlightTerm(activeTerm); });
+  card.addEventListener('focus', function(){ highlightTerm(k); });
+  card.addEventListener('blur', function(){ highlightTerm(activeTerm); });
+});
+
+/* ---------- 5. OFFERS PER PITCH & OUTCOMES ---------- */
+var oneMed = G.med(oneOff.fv), mulMed = G.med(multiOff.fv);
+var sub60Yes = BANDS[0].yes + BANDS[1].yes + BANDS[2].yes + BANDS[3].yes;
+var sub60Known = sub60Yes + BANDS[0].no + BANDS[1].no + BANDS[2].no + BANDS[3].no;
+var over60Yes = BANDS[4].yes + BANDS[5].yes;
+var over60Known = over60Yes + BANDS[4].no + BANDS[5].no;
+$('rhythmLede').textContent = 'الشاركس بيتخانقوا عليك لما تقييمك يكون تحت 60 مليون (' + pc(sub60Yes / Math.max(1, sub60Known)) + ' قفلوا صفقة)؛ أول ما تعدّي 60 مليون الترابيزة بتبرد وفرص الصفقة بتقع لـ ' + pc(over60Yes / Math.max(1, over60Known)) + '. والأهم: المنافسة بين الشاركس بترفع تقييمك النهائي بوضوح.';
+$('compDuo').innerHTML =
+  '<div class="comp-col is-low"><small>لما يجيلك عرض واحد بس</small><b>' + (oneMed != null ? pc(oneMed) : '—') + ' من تقييمك</b><span>نسبة إغلاق الصفقة ' + pc(oneOff.y / Math.max(1, oneOff.k)) + ' — الشارك بيكون ماسك الدفة لوحده.</span></div>' +
+  '<div class="comp-col is-win"><small>لما يتخانق عليك 3 عروض أو أكتر</small><b>' + (mulMed != null ? pc(mulMed) : '—') + ' من تقييمك</b><span>نسبة إغلاق الصفقة بتقفز لـ ' + pc(multiOff.y / Math.max(1, multiOff.k)) + ' — المنافسة بتكسر احتكار السعر لصالحك.</span></div>';
+renderCols($('perPitchChart'), [
+  {l:'0', v:perPitch[0]},{l:'1', v:perPitch[1]},{l:'2', v:perPitch[2]},
+  {l:'3', v:perPitch[3]},{l:'4', v:perPitch[4]},{l:'5', v:perPitch[5]},{l:'6+', v:perPitch[6]}
+], 'is-ask');
+
+$('outcomeByBand').innerHTML = BANDS.map(function(b){
+  var tot = Math.max(1, b.n), known = b.yes + b.no;
+  return '<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-block-end:5px">' +
+    '<b style="font-family:var(--g-f-head);font-weight:600">' + b.label.replace(' جنيه','') + '</b>' +
+    '<span style="color:var(--g-ask);font-family:var(--g-f-head);font-weight:700">' + (known ? pc(b.yes / known) + ' صفقة' : '—') + '</span></div>' +
+    '<div class="oc-stack"><span class="oc-stack__y" style="width:' + (b.yes/tot*100) + '%"></span><span class="oc-stack__n" style="width:' + (b.no/tot*100) + '%"></span><span class="oc-stack__u" style="width:' + (b.unc/tot*100) + '%"></span></div></div>';
+}).join('');
+
+if(G.reveal) G.reveal(doc);
+})();
+</script>
+</body>
+</html>

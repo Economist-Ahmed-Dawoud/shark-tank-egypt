@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="g">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الشاركس · الطلب والعرض</title>
+<meta name="description" content="دليل الشاركس في شارك تانك مصر: كل شارك بيدخل في أنهي مجالات، بيطلب حصة قد إيه، ومع مين بيتحالف، بالإضافة لخريطة الشبكة التفاعلية.">
+<meta name="theme-color" content="#091f28">
+<script>(function(h){h.classList.add('js');setTimeout(function(){if(!window.G||!window.G.loaded)h.classList.remove('js');},3000);})(document.documentElement);</script>
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/alexandria/Alexandria-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/readexpro/ReadexPro-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/system.css?v=20261212v12">
+<style>
+.sh-switch{margin-block-start:26px}
+
+/* Borderless Editorial Shark Directory */
+.sh-dir{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:start}
+@media (min-width:960px){ .sh-dir{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px} }
+
+.sh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:640px){ .sh-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px} }
+
+.sh-card{
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;
+  padding:16px 10px 14px;border-radius:18px;
+  background:transparent;
+  transition:transform 220ms var(--g-out), background-color 220ms, color 220ms;
+}
+.sh-card:hover{background:rgba(21,19,17,.04);transform:translateY(-2px)}
+.sh-card[aria-pressed="true"]{
+  background:linear-gradient(160deg, var(--g-night), #143f4f);
+  color:var(--g-night-ink);box-shadow:0 18px 40px -16px rgba(7,25,33,.45);
+}
+.sh-av{
+  inline-size:70px;block-size:70px;border-radius:50%;overflow:hidden;flex:none;
+  background:var(--g-ground-2);box-shadow:0 8px 20px -8px rgba(7,25,33,.22);
+  display:grid;place-items:center;font-family:var(--g-f-head);font-size:20px;font-weight:700;color:var(--g-ask);
+  transition:transform 260ms var(--g-spring);
+}
+.sh-card:hover .sh-av{transform:scale(1.04)}
+.sh-card[aria-pressed="true"] .sh-av{box-shadow:0 0 0 3px var(--g-sand)}
+.sh-av img{inline-size:100%;block-size:100%;object-fit:cover;object-position:top}
+.sh-card__name{font-family:var(--g-f-head);font-size:15px;font-weight:700;line-height:1.4}
+.sh-card__meta{font-size:12px;color:var(--g-ink-3);line-height:1.5}
+.sh-card[aria-pressed="true"] .sh-card__meta{color:var(--g-night-muted)}
+.sh-card__tag{
+  font-size:11.5px;color:var(--g-ask);font-weight:600;max-inline-size:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.sh-card[aria-pressed="true"] .sh-card__tag{color:var(--g-sand)}
+
+/* Borderless Editorial Spotlight Profile Panel */
+.sh-prof{
+  position:sticky;inset-block-start:calc(var(--g-nav-h) + 24px);
+  padding:clamp(22px,2.8vw,32px);border-radius:22px;
+  background:var(--g-ground-2);
+}
+@media (max-width:959px){ .sh-prof{position:static} }
+.sh-prof__head{display:flex;align-items:center;gap:16px;padding-block-end:20px;border-block-end:1px solid var(--g-hair)}
+.sh-prof__av{inline-size:76px;block-size:76px;border-radius:50%;overflow:hidden;background:var(--g-surface);flex:none;display:grid;place-items:center;font-family:var(--g-f-head);font-size:22px;font-weight:700;color:var(--g-ask);box-shadow:0 10px 24px -10px rgba(7,25,33,.28)}
+.sh-prof__av img{inline-size:100%;block-size:100%;object-fit:cover;object-position:top}
+.sh-prof__kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;padding-block:18px;border-block-end:1px solid var(--g-hair)}
+.sh-kpi b{display:block;font-family:var(--g-f-head);font-size:24px;font-weight:300;color:var(--g-ink);direction:ltr;unicode-bidi:isolate;text-align:right;line-height:1.15}
+.sh-kpi small{font-size:12px;color:var(--g-ink-3)}
+.sh-prof__sec{margin-block-start:20px}
+.sh-prof__sec h3{font-family:var(--g-f-head);font-size:13.5px;font-weight:700;color:var(--g-ink);margin-block-end:12px}
+.sh-allies{display:flex;flex-wrap:wrap;gap:8px}
+.sh-ally{
+  display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 7px;border-radius:var(--g-r-pill);
+  background:rgba(255,255,255,.72);font-family:var(--g-f-head);font-size:12.5px;font-weight:600;color:var(--g-ink);
+  transition:background-color 160ms, transform 160ms;
+}
+.sh-ally:hover{background:#fff;transform:translateY(-1px)}
+.sh-ally img{inline-size:24px;block-size:24px;border-radius:50%;object-fit:cover;object-position:top}
+.sh-ally bdi{color:var(--g-off);font-size:12px}
+.sh-cos{display:flex;flex-wrap:wrap;gap:6px 12px}
+.sh-cos span{font-size:13px;color:var(--g-ink-2);font-weight:500}
+
+/* Network Map Tab (Open Borderless Stage) */
+.nt-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block-end:16px}
+.nt-stage .g-net{overflow:hidden}
+.nt-side{padding-block-start:18px;border-block-start:2px solid var(--g-ink)}
+.nt-side ul{margin-block-start:12px;border-block-start:1px solid var(--g-hair)}
+.nt-side li{display:flex;justify-content:space-between;padding-block:9px;border-block-end:1px solid var(--g-hair-2);font-size:14px;color:var(--g-ink-2)}
+
+/* Borderless Alliances Band */
+.ally-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 36px}
+@media (min-width:720px){ .ally-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.ally-card{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-block-start:18px;border-block-start:1px solid var(--g-hair);
+}
+.ally-pair{display:flex;align-items:center;gap:12px}
+.ally-avs{display:flex;direction:ltr}
+.ally-avs img,.ally-avs span{inline-size:40px;block-size:40px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--g-ground-2);background:var(--g-surface);display:grid;place-items:center;font-family:var(--g-f-head);font-size:12px;font-weight:700}
+.ally-avs > :last-child{margin-inline-start:-11px}
+.ally-card b{font-family:var(--g-f-head);font-size:14px;color:var(--g-ink);display:block;line-height:1.4}
+.ally-card small{font-size:12px;color:var(--g-ink-3)}
+.ally-count{font-family:var(--g-f-head);font-size:22px;font-weight:300;color:var(--g-off);white-space:nowrap;display:inline-flex;align-items:baseline;gap:5px}
+.ally-count small{font-size:11.5px;color:var(--g-ink-3);font-weight:400}
+</style>
+</head>
+<body>
+<a class="g-skip" href="#main">روح للمحتوى</a>
+<header class="g-nav"></header>
+
+<main id="main" class="g-main">
+
+<!-- HERO -->
+<section class="g-page-hero g-page-hero--night">
+  <div class="g-wrap">
+    <p class="g-kicker g-kicker--light" data-g-in>ملفات المستثمرين · بالأرقام</p>
+    <h1 class="g-h1" data-g-in style="--g-d:60ms">اعرف دماغ كل شارك… قبل ما تقف قدامه.</h1>
+    <p class="g-lede" data-g-in style="--g-d:120ms">كل شارك ليه ملعبه وأسلوبه في الفصال — وتلت العروض تقريبًا بتحصل بتحالف بين شاركين، يعني إقناع واحد ممكن يشد التاني معاه.</p>
+    <div class="g-page-hero__stats" data-g-in style="--g-d:160ms">
+      <div class="g-stat-pill"><b id="stNSharks">13</b><span>شارك</span></div>
+      <div class="g-stat-pill"><b id="stJointPct">0%</b><span>عروض مشتركة</span></div>
+      <div class="g-stat-pill"><b id="stNetCos">0</b><span>شركة</span></div>
+    </div>
+    <div class="sh-switch" data-g-in style="--g-d:200ms">
+      <div class="g-seg" id="viewSeg" role="group" aria-label="طريقة العرض">
+        <button type="button" data-view="dir" aria-pressed="true">دليل الشاركس بالصور</button>
+        <button type="button" data-view="net" aria-pressed="false">خريطة الشبكة التفاعلية</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW 1: SHARK DIRECTORY + SPOTLIGHT PROFILE -->
+<section class="g-sec" id="dirView" aria-label="دليل الشاركس">
+  <div class="g-wrap">
+    <div class="sh-dir">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-block-end:16px">
+          <h2 class="g-h3">اختار شارك</h2>
+          <span class="g-small">ترتيب أبجدي</span>
+        </div>
+        <div class="sh-grid" id="sharkGrid"></div>
+      </div>
+
+      <aside class="sh-prof" id="sharkProf" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW 2: INTERACTIVE NETWORK GRAPH -->
+<section class="g-sec" id="netView" hidden aria-label="خريطة الشبكة التفاعلية">
+  <div class="g-wrap">
+    <div class="g-grid">
+      <div class="g-s8">
+        <div class="nt-stage">
+          <div class="nt-tools">
+            <button class="g-btn" type="button" id="zin" aria-label="تقريب">+</button>
+            <button class="g-btn" type="button" id="zout" aria-label="تبعيد">−</button>
+            <button class="g-btn" type="button" id="zreset">الشكل الأصلي</button>
+            <span class="g-small">دوس على أي شارك أو مجال، أو اسحب أي نقطة.</span>
+          </div>
+          <div class="g-net" id="netHost"></div>
+          <div class="g-key" style="margin-block-start:12px">
+            <span><i class="k-off k-dot"></i>شارك</span>
+            <span><i class="k-ask k-dot"></i>شركة</span>
+            <span><i class="k-ask k-line"></i>صفقة اتقفلت</span>
+          </div>
+        </div>
+      </div>
+      <aside class="g-s4">
+        <div class="nt-side" id="netPanel" aria-live="polite"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- TOP SHARK ALLIANCES -->
+<section class="g-sec g-sec--alt" id="alliances" aria-labelledby="h-ally">
+  <div class="g-wrap">
+    <header class="g-sec-head" data-g-in>
+      <p class="g-kicker">أقوى الثنائيات</p>
+      <h2 class="g-h2" id="h-ally">مين الشاركس اللي بيحبوا يدخلوا مع بعض؟</h2>
+      <p class="g-lede" id="allyLede"></p>
+    </header>
+    <div class="ally-grid" id="allyGrid" data-g-in></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="g-footer"></footer>
+
+<script src="pitches.js?v=20261212v4"></script>
+<script src="assets/motion.js?v=20261212v4"></script>
+<script src="assets/network.js?v=20261212v4"></script>
+<script>
+(function(){
+'use strict';
+var G = window.G, doc = document;
+function $(id){ return doc.getElementById(id); }
+
+var P = (window.PITCHES || []).filter(function(p){ return p && p.rep === true; });
+var NET = window.V2Net.build(window.PITCHES);
+var BK = G.AR.bucket, SN = G.AR.shark, SL = G.AR.sharkSlug;
+
+function photoOf(enName){
+  var slug = SL[enName];
+  return slug ? 'assets/img/sharks/' + slug + '.jpg' : null;
+}
+function iniOf(arName){
+  var ps = arName.split(' ');
+  return ps[0].charAt(0) + (ps[1] ? ps[1].charAt(0) : '');
+}
+
+/* ---------- Compute Per-Shark Deep Metrics + Co-Investor Pairs ---------- */
+var SMap = {}, pairs = {}, clearOffers = 0, jointOffers = 0;
+NET.sharks.forEach(function(s){
+  SMap[s.name] = {
+    name: s.name, ar: s.ar, nInv: s.nInv, nDeal: s.nDeal, buckets: s.buckets,
+    nOff: 0, nJoint: 0, eqs: [], ers: [], allies: {}, cos: []
+  };
+});
+NET.cos.forEach(function(c){
+  if(!c.name) return;
+  Object.keys(c.sh).forEach(function(sn){ if(SMap[sn]) SMap[sn].cos.push(c.name); });
+});
+
+P.forEach(function(p){
+  var a = p.ask || {}, aEq = a.equity > 0 ? a.equity : null;
+  (p.offers || []).forEach(function(o){
+    if(!(o.sharks || []).length || (o.conf !== 'high' && o.conf !== 'medium')) return;
+    clearOffers++;
+    var isJ = o.sharks.length >= 2 || o.n_sharks >= 2;
+    if(isJ) jointOffers++;
+    var uniqueSharks = o.sharks.filter(function(v, i, arr){ return arr.indexOf(v) === i && SMap[v]; });
+    uniqueSharks.forEach(function(sn){
+      var m = SMap[sn]; m.nOff++; if(isJ) m.nJoint++;
+      if(o.equity > 0){ m.eqs.push(o.equity); if(aEq) m.ers.push(o.equity / aEq); }
+    });
+    for(var i = 0; i < uniqueSharks.length; i++){
+      for(var j = i + 1; j < uniqueSharks.length; j++){
+        var a1 = uniqueSharks[i], b1 = uniqueSharks[j];
+        SMap[a1].allies[b1] = (SMap[a1].allies[b1] || 0) + 1;
+        SMap[b1].allies[a1] = (SMap[b1].allies[a1] || 0) + 1;
+        var pk = a1 < b1 ? a1 + '|' + b1 : b1 + '|' + a1;
+        pairs[pk] = (pairs[pk] || 0) + 1;
+      }
+    }
+  });
+});
+
+var SHARKS = Object.keys(SMap).map(function(k){ return SMap[k]; }).sort(function(a, b){ return a.ar.localeCompare(b.ar, 'ar'); });
+
+$('stNSharks').textContent = SHARKS.length;
+$('stJointPct').textContent = clearOffers ? Math.round(jointOffers / clearOffers * 100) + '%' : '—';
+$('stNetCos').textContent = NET.cos.length;
+
+/* ---------- Render Directory Cards ---------- */
+var grid = $('sharkGrid');
+function renderCards(activeName){
+  grid.innerHTML = SHARKS.map(function(s){
+    var ph = photoOf(s.name);
+    var topB = Object.keys(s.buckets).sort(function(a, b){ return s.buckets[b].inv - s.buckets[a].inv; })[0];
+    return '<button type="button" class="sh-card" data-sn="' + G.esc(s.name) + '" aria-pressed="' + (s.name === activeName ? 'true' : 'false') + '">' +
+      '<div class="sh-av">' + (ph ? '<img src="' + ph + '" alt="" loading="lazy">' : G.esc(iniOf(s.ar))) + '</div>' +
+      '<span class="sh-card__name">' + G.esc(s.ar) + '</span>' +
+      (topB ? '<span class="sh-card__tag">' + G.esc(BK[topB] || topB) + '</span>' : '') +
+    '</button>';
+  }).join('');
+}
+
+function showProfile(enName, scrollToPanel){
+  var s = SMap[enName] || SHARKS[0]; if(!s) return;
+  renderCards(s.name);
+  var ph = photoOf(s.name);
+  var medEq = s.eqs.length >= 3 ? Math.round(G.med(s.eqs)) + '%' : '—';
+  var medEr = s.ers.length >= 3 ? (Math.round(G.med(s.ers) * 10)/10) + '×' : '—';
+  var jPct = s.nOff ? Math.round(s.nJoint / s.nOff * 100) + '%' : '0%';
+  var bKeys = Object.keys(s.buckets).sort(function(a, b){ return s.buckets[b].inv - s.buckets[a].inv; });
+  var mxB = bKeys.length ? s.buckets[bKeys[0]].inv : 1;
+  var allyList = Object.keys(s.allies).sort(function(a, b){ return s.allies[b] - s.allies[a]; }).slice(0, 4);
+  var cos = s.cos.slice().sort();
+
+  var prof = $('sharkProf');
+  prof.innerHTML =
+    '<div class="sh-prof__head">' +
+      '<div class="sh-prof__av">' + (ph ? '<img src="' + ph + '" alt="">' : G.esc(iniOf(s.ar))) + '</div>' +
+      '<div><h2 class="g-h3">' + G.esc(s.ar) + '</h2><p class="g-small">' + s.nOff + ' عرض واضح على ' + s.nInv + ' شركة</p></div>' +
+    '</div>' +
+    '<div class="sh-prof__kpis">' +
+      '<div class="sh-kpi"><b>' + s.nDeal + '</b><small>صفقة</small></div>' +
+      '<div class="sh-kpi"><b>' + medEq + '</b><small>الحصة المعتادة</small></div>' +
+      '<div class="sh-kpi"><b>' + medEr + '</b><small>مضاعف الحصة</small></div>' +
+      '<div class="sh-kpi"><b>' + jPct + '</b><small>عروض مشتركة</small></div>' +
+    '</div>' +
+    '<div class="sh-prof__sec"><h3>تركيزه في المجالات</h3><div class="g-bars is-in">' +
+      bKeys.slice(0, 5).map(function(bk, i){
+        var d = s.buckets[bk];
+        var pctB = Math.round(d.inv / Math.max(1, s.nInv) * 100);
+        return '<div class="g-bar-row' + (i === 0 ? ' is-hi' : '') + '"><div class="g-bar-row__top"><span class="g-bar-row__label">' + G.esc(BK[bk] || bk) + '</span><span class="g-bar-row__val">\u2066' + pctB + '%\u2069</span></div>' +
+          '<div class="g-bar-row__track"><span class="g-bar-row__fill" style="--v:' + (d.inv/mxB).toFixed(3) + '"></span></div></div>';
+      }).join('') +
+    '</div></div>' +
+    (allyList.length ? '<div class="sh-prof__sec"><h3>أكتر شاركس اتحالف معاهم</h3><div class="sh-allies">' +
+      allyList.map(function(an){
+        var p2 = photoOf(an), ar2 = SMap[an] ? SMap[an].ar : an;
+        return '<button type="button" class="sh-ally" data-jump="' + G.esc(an) + '">' + (p2 ? '<img src="' + p2 + '" alt="">' : '') + '<span>' + G.esc(ar2) + '</span><bdi>(' + s.allies[an] + ')</bdi></button>';
+      }).join('') + '</div></div>' : '') +
+    (cos.length ? '<div class="sh-prof__sec"><h3>أبرز الشركات اللي عرض عليها</h3><div class="sh-cos" translate="no">' +
+      cos.slice(0, 10).map(function(c){ return '<span>' + G.esc(c) + '</span>'; }).join('') +
+      (cos.length > 10 ? '<span style="color:var(--g-ink-3)">+' + (cos.length - 10) + ' غيرهم</span>' : '') +
+      '</div></div>' : '');
+
+  if(scrollToPanel && window.innerWidth < 960){
+    prof.scrollIntoView({behavior: G.reduced ? 'auto' : 'smooth', block: 'nearest'});
+  }
+}
+
+grid.addEventListener('click', function(e){
+  var b = e.target.closest('.sh-card'); if(b) showProfile(b.getAttribute('data-sn'), true);
+});
+$('sharkProf').addEventListener('click', function(e){
+  var b = e.target.closest('[data-jump]'); if(b) showProfile(b.getAttribute('data-jump'), false);
+});
+showProfile(SHARKS[0] ? SHARKS[0].name : null, false);
+
+/* ---------- Top Alliances Band ---------- */
+var topPairs = Object.keys(pairs).map(function(k){ var ab = k.split('|'); return {a:ab[0], b:ab[1], n:pairs[k]}; })
+  .sort(function(x, y){ return y.n - x.n; }).slice(0, 6);
+$('allyLede').textContent = Math.round(jointOffers/Math.max(1,clearOffers)*100) + '% من العروض كانت شراكة بين شاركين أو أكتر — عادةً لتقسيم المخاطرة أو دمج السيولة مع شبكة توزيع وخبرة صناعية.';
+$('allyGrid').innerHTML = topPairs.map(function(pr){
+  var pa = photoOf(pr.a), pb = photoOf(pr.b), aa = SMap[pr.a] ? SMap[pr.a].ar : pr.a, bb = SMap[pr.b] ? SMap[pr.b].ar : pr.b;
+  return '<div class="ally-card"><div class="ally-pair"><div class="ally-avs">' +
+    (pa ? '<img src="' + pa + '" alt="" loading="lazy">' : '<span>' + G.esc(iniOf(aa)) + '</span>') +
+    (pb ? '<img src="' + pb + '" alt="" loading="lazy">' : '<span>' + G.esc(iniOf(bb)) + '</span>') +
+    '</div><div><b>' + G.esc(aa) + ' + ' + G.esc(bb) + '</b></div></div>' +
+    '<span class="ally-count"><bdi>' + pr.n + '</bdi><small>عرض</small></span></div>';
+}).join('');
+
+/* ---------- View 2: Interactive Network Graph (Lazy Mounted) ---------- */
+var netInst = null;
+function renderNetPanel(n){
+  var p = $('netPanel');
+  if(!n){
+    var topB = NET.buckets.slice().sort(function(a, b){ return b.cos.length - a.cos.length; }).slice(0, 5);
+    p.innerHTML = '<h3 class="g-h3">أكبر المجالات في الشبكة</h3><p class="g-small" style="margin-block:4px 12px">دوس على أي شارك أو مجال جوه الخريطة عشان تنوّر علاقاته.</p><ul>' +
+      topB.map(function(b){ return '<li><span>' + G.esc(b.ar) + '</span><b>' + b.cos.length + ' شركة</b></li>'; }).join('') + '</ul>';
+  } else if(n.type === 'shark'){
+    var s = n.d, bs = Object.keys(s.buckets).sort(function(a, b){ return s.buckets[b].inv - s.buckets[a].inv; });
+    p.innerHTML = '<h3 class="g-h3">' + G.esc(s.ar) + '</h3><p class="g-small">' + s.nInv + ' شركة عرض عليها · ' + s.nDeal + ' صفقة اتقفلت</p><ul>' +
+      bs.map(function(k){ return '<li><span>' + G.esc(BK[k] || k) + '</span><b>' + s.buckets[k].inv + ' (' + s.buckets[k].deal + ' صفقة)</b></li>'; }).join('') + '</ul>';
+  } else if(n.type === 'sector'){
+    var b = n.d;
+    p.innerHTML = '<h3 class="g-h3">' + G.esc(b.ar) + '</h3><p class="g-small">' + b.cos.length + ' شركة في الشبكة من ' + b.nPitch + ' بيتش</p><ul>' +
+      b.sharks.map(function(s){ return '<li><span>' + G.esc(s.ar) + '</span><b>' + s.buckets[b.b].inv + ' عرض</b></li>'; }).join('') + '</ul>';
+  }
+}
+function mountNet(){
+  var host = $('netHost'); if(!host || !host.clientWidth) return;
+  netInst = window.V2Net.mount(host, NET, {
+    interactive: true,
+    height: function(w){ return w >= 700 ? Math.min(600, w * 0.65) : Math.round(Math.min(w * 1.45, 520)); },
+    onSelect: renderNetPanel,
+    label: 'شبكة الشاركس والشركات'
+  });
+  renderNetPanel(null);
+}
+$('zin').addEventListener('click', function(){ netInst && netInst.zoomBy(1.45); });
+$('zout').addEventListener('click', function(){ netInst && netInst.zoomBy(1/1.45); });
+$('zreset').addEventListener('click', function(){ if(netInst){ netInst.reset(); mountNet(); } });
+
+/* View Switcher */
+$('viewSeg').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  var v = b.getAttribute('data-view');
+  [].forEach.call($('viewSeg').children, function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+  $('dirView').hidden = v !== 'dir';
+  $('netView').hidden = v !== 'net';
+  if(v === 'net' && !netInst) setTimeout(mountNet, 30);
+});
+
+if(G.reveal) G.reveal(doc);
+})();
+</script>
+</body>
+</html>
