@@ -236,13 +236,14 @@ G.tip = (function(){
 
 G.swap = function(fn){ if(G.reduced || !doc.startViewTransition){ fn(); return null; } return doc.startViewTransition(fn); };
 
-/* ---------- Unified 5-Page Architecture ---------- */
+/* ---------- Unified 6-Page Architecture ---------- */
 G.ROUTES = [
   {href: 'index.html', t: 'الرئيسية', short: 'الرئيسية', i: '<path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/>'},
   {href: 'deals.html', t: 'الأرقام والعروض', short: 'العروض', i: '<path d="M4 20V11M10 20V5M16 20v-8M21 20v-5"/>'},
   {href: 'playbook.html', t: 'دليل النجاة', short: 'النجاة', i: '<path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z"/><path d="M9.5 12.2l1.8 1.8 3.6-3.8"/>'},
   {href: 'sharks.html', t: 'الشاركس', short: 'الشاركس', i: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5"/><circle cx="16.5" cy="9" r="2.3"/><path d="M15.5 14c2.8.3 5 2.5 5 5.5"/>'},
-  {href: 'tape.html', t: 'المفاوضة لايف', short: 'لايف', i: '<path d="M3 12h3.5l2.5-6 4 12 2.5-6H21"/>'}
+  {href: 'tape.html', t: 'المفاوضة لايف', short: 'لايف', i: '<path d="M3 12h3.5l2.5-6 4 12 2.5-6H21"/>'},
+  {href: 'learn.html', t: 'دليل المبتدئ', short: 'تعلّم', i: '<path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H11a2 2 0 0 1 2 2v13.5a1.5 1.5 0 0 0-1.5-1.5H5.5A2.5 2.5 0 0 1 3 15.5z"/><path d="M21 6.5A2.5 2.5 0 0 0 18.5 4H13a2 2 0 0 0-2 2v13.5a1.5 1.5 0 0 1 1.5-1.5h6A2.5 2.5 0 0 0 21 15.5z"/>'}
 ];
 
 /* ---------- Unified Header, Mobile Dock, Footer & Credits ---------- */

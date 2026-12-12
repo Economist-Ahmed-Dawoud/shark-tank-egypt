@@ -280,9 +280,9 @@ html.g svg .is-focus,html.g svg :focus-visible > .g-ring{stroke:var(--g-ask);str
   .g-brand__word{font-size:16px}
 
   .g-dock{
-    display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
-    position:fixed;inset-inline:10px;inset-block-end:calc(10px + env(safe-area-inset-bottom,0px));z-index:80;
-    padding:6px 5px;border-radius:22px;
+    display:grid;grid-template-columns:repeat(6,1fr);gap:2px;
+    position:fixed;inset-inline:8px;inset-block-end:calc(10px + env(safe-area-inset-bottom,0px));z-index:80;
+    padding:6px 4px;border-radius:22px;
     background:rgba(7,25,33,.94);
     -webkit-backdrop-filter:blur(20px) saturate(1.6);
     backdrop-filter:blur(20px) saturate(1.6);
@@ -290,12 +290,12 @@ html.g svg .is-focus,html.g svg :focus-visible > .g-ring{stroke:var(--g-ask);str
   }
   .g-dock a{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-    min-block-size:52px;padding:4px 2px;border-radius:16px;
-    font-family:var(--g-f-head);font-size:10.5px;font-weight:500;line-height:1.2;
+    min-block-size:50px;padding:4px 1px;border-radius:14px;
+    font-family:var(--g-f-head);font-size:9.5px;font-weight:500;line-height:1.2;
     color:rgba(252,246,239,.66);
     transition:color 180ms var(--g-out), background-color 200ms var(--g-out), transform 140ms var(--g-out);
   }
-  .g-dock svg{inline-size:20px;block-size:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform 220ms var(--g-spring)}
+  .g-dock svg{inline-size:18px;block-size:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform 220ms var(--g-spring)}
   .g-dock a[aria-current="page"]{
     color:#fff;
     background:linear-gradient(135deg, rgba(79,208,232,.22), rgba(236,185,155,.18));
